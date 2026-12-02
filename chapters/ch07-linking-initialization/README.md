@@ -1,6 +1,12 @@
 # 第 7 章运行说明
 
-Java 开发工具包（Java Development Kit，JDK）25.0.5.0.2、Maven 3.10.0、macOS AArch64。命令均在项目根目录执行；本机工具路径按公共基线明确给出。正式正文为 [chapter.html](chapter.html)，源码阅读副本为 [sources.html](sources.html)。
+Java 开发工具包（Java Development Kit，JDK）25.0.5.0.2、Maven 3.10.0、macOS AArch64。这里记录案例的原始环境。正式正文为 [chapter.html](chapter.html)，源码阅读副本为 [sources.html](sources.html)。
+
+<h2 id="first-run">第一次跟读</h2>
+
+在项目根目录执行以下各节命令。新开的终端也先按[附录 F 的 Java 25 环境设置](../../appendices/f-environments/appendix.html#sec-f-java25)确认 `java -version` 和 `mvn -version` 都使用 25。
+
+普通 `InitializationJourney` 收尾时会打印 `field=1 virtual=2`。隔离库故障演示中四次非零退出是预期现象，先确认兼容库输出 `library-v1`，再读每个错误的第一行。
 
 | 示例 | 性质、入口及对应节 | 输入、上限与结束 |
 | --- | --- | --- |
@@ -14,11 +20,12 @@ Java 开发工具包（Java Development Kit，JDK）25.0.5.0.2、Maven 3.10.0、
 ## 主编译与三组执行
 
 ```sh
-task_jdk=/opt/homebrew/Cellar/openjdk@25/25.0.5.0.2/libexec/openjdk.jdk/Contents/Home
-JAVA_HOME="$task_jdk" mvn -f code/pom.xml -B -ntp -pl :ch07-linking-initialization -am compile
-"$task_jdk/bin/java" -Xms32m -Xmx128m -Xlog:class+load=info,class+init=debug:file=chapters/ch07-linking-initialization/evidence/runs/ch07-20261103-01/journey-class.log -cp code/chapters/ch07-linking-initialization/target/classes org.example.jvminternals.ch07.InitializationJourney
-"$task_jdk/bin/java" -Xms32m -Xmx128m -Xlog:class+load=info,class+init=debug:file=chapters/ch07-linking-initialization/evidence/runs/ch07-20261103-01/failure-class.log -cp code/chapters/ch07-linking-initialization/target/classes org.example.jvminternals.ch07.InitializationFailure
-"$task_jdk/bin/java" -Xms32m -Xmx128m -Xlog:class+init=debug:file=chapters/ch07-linking-initialization/evidence/runs/ch07-20261103-01/race-class.log -cp code/chapters/ch07-linking-initialization/target/classes org.example.jvminternals.ch07.InitializationRace 25
+mvn -f code/pom.xml -B -ntp -pl :ch07-linking-initialization -am compile
+run_dir=$(mktemp -d code/chapters/ch07-linking-initialization/target/run.XXXXXX)
+printf '本次输出目录 %s\n' "$run_dir"
+java -Xms32m -Xmx128m "-Xlog:class+load=info,class+init=debug:file=${run_dir:?请先创建本次运行目录}/journey-class.log" -cp code/chapters/ch07-linking-initialization/target/classes org.example.jvminternals.ch07.InitializationJourney
+java -Xms32m -Xmx128m "-Xlog:class+load=info,class+init=debug:file=${run_dir:?请先创建本次运行目录}/failure-class.log" -cp code/chapters/ch07-linking-initialization/target/classes org.example.jvminternals.ch07.InitializationFailure
+java -Xms32m -Xmx128m "-Xlog:class+init=debug:file=${run_dir:?请先创建本次运行目录}/race-class.log" -cp code/chapters/ch07-linking-initialization/target/classes org.example.jvminternals.ch07.InitializationRace 25
 ```
 
 E02 本轮进程号 21261；它只是历史身份，不可直接用于新运行。实际窗口内执行 `"$task_jdk/bin/jcmd" 21261 Thread.print -l` 并保存快照。沙箱内启动会限制附加所需本机套接字，本轮启动与只读附加都在批准的本机权限下进行，没有改系统配置。
@@ -28,17 +35,16 @@ E02 本轮进程号 21261；它只是历史身份，不可直接用于新运行�
 同名 Api 分别输出，客户端只针对 v1 编译一次。按顺序运行下列五条命令，每条是新进程；缺类组故意不放库目录，不创建“空库”夹具。
 
 ```sh
-task_jdk=/opt/homebrew/Cellar/openjdk@25/25.0.5.0.2/libexec/openjdk.jdk/Contents/Home
 for variant in v1 missing-method private-method instance-method; do
-  "$task_jdk/bin/javac" --release 25 -g -parameters -d "code/chapters/ch07-linking-initialization/target/binary/$variant" "code/chapters/ch07-linking-initialization/variants/binary/$variant/org/example/jvminternals/ch07/library/Api.java"
+  javac --release 25 -g -parameters -d "code/chapters/ch07-linking-initialization/target/binary/$variant" "code/chapters/ch07-linking-initialization/variants/binary/$variant/org/example/jvminternals/ch07/library/Api.java"
 done
-"$task_jdk/bin/javac" --release 25 -g -parameters -cp code/chapters/ch07-linking-initialization/target/binary/v1 -d code/chapters/ch07-linking-initialization/target/binary/client code/chapters/ch07-linking-initialization/variants/binary/client/org/example/jvminternals/ch07/client/BinaryClient.java
+javac --release 25 -g -parameters -cp code/chapters/ch07-linking-initialization/target/binary/v1 -d code/chapters/ch07-linking-initialization/target/binary/client code/chapters/ch07-linking-initialization/variants/binary/client/org/example/jvminternals/ch07/client/BinaryClient.java
 
-"$task_jdk/bin/java" -Xms32m -Xmx128m -cp code/chapters/ch07-linking-initialization/target/binary/client:code/chapters/ch07-linking-initialization/target/binary/v1 org.example.jvminternals.ch07.client.BinaryClient
-"$task_jdk/bin/java" -Xms32m -Xmx128m -cp code/chapters/ch07-linking-initialization/target/binary/client org.example.jvminternals.ch07.client.BinaryClient
-"$task_jdk/bin/java" -Xms32m -Xmx128m -cp code/chapters/ch07-linking-initialization/target/binary/client:code/chapters/ch07-linking-initialization/target/binary/missing-method org.example.jvminternals.ch07.client.BinaryClient
-"$task_jdk/bin/java" -Xms32m -Xmx128m -cp code/chapters/ch07-linking-initialization/target/binary/client:code/chapters/ch07-linking-initialization/target/binary/private-method org.example.jvminternals.ch07.client.BinaryClient
-"$task_jdk/bin/java" -Xms32m -Xmx128m -cp code/chapters/ch07-linking-initialization/target/binary/client:code/chapters/ch07-linking-initialization/target/binary/instance-method org.example.jvminternals.ch07.client.BinaryClient
+java -Xms32m -Xmx128m -cp code/chapters/ch07-linking-initialization/target/binary/client:code/chapters/ch07-linking-initialization/target/binary/v1 org.example.jvminternals.ch07.client.BinaryClient
+java -Xms32m -Xmx128m -cp code/chapters/ch07-linking-initialization/target/binary/client org.example.jvminternals.ch07.client.BinaryClient
+java -Xms32m -Xmx128m -cp code/chapters/ch07-linking-initialization/target/binary/client:code/chapters/ch07-linking-initialization/target/binary/missing-method org.example.jvminternals.ch07.client.BinaryClient
+java -Xms32m -Xmx128m -cp code/chapters/ch07-linking-initialization/target/binary/client:code/chapters/ch07-linking-initialization/target/binary/private-method org.example.jvminternals.ch07.client.BinaryClient
+java -Xms32m -Xmx128m -cp code/chapters/ch07-linking-initialization/target/binary/client:code/chapters/ch07-linking-initialization/target/binary/instance-method org.example.jvminternals.ch07.client.BinaryClient
 ```
 
 这些是用户明确授权的故障教学输入，不用于自动通过／失败判断，不要把四条非零退出改成断言。库方法和客户端未加入默认类路径。
@@ -46,8 +52,8 @@ done
 ## 反汇编与实际记录
 
 ```sh
-"$task_jdk/bin/javap" -v -p -c -classpath code/chapters/ch07-linking-initialization/target/classes org.example.jvminternals.ch07.InitializationJourney 'org.example.jvminternals.ch07.InitializationJourney$Values' 'org.example.jvminternals.ch07.InitializationJourney$Recursive' 'org.example.jvminternals.ch07.InitializationJourney$Child'
-"$task_jdk/bin/javap" -v -p -c -classpath code/chapters/ch07-linking-initialization/target/binary/client org.example.jvminternals.ch07.client.BinaryClient
+javap -v -p -c -classpath code/chapters/ch07-linking-initialization/target/classes org.example.jvminternals.ch07.InitializationJourney 'org.example.jvminternals.ch07.InitializationJourney$Values' 'org.example.jvminternals.ch07.InitializationJourney$Recursive' 'org.example.jvminternals.ch07.InitializationJourney$Child'
+javap -v -p -c -classpath code/chapters/ch07-linking-initialization/target/binary/client org.example.jvminternals.ch07.client.BinaryClient
 ```
 
 本轮命令重定向、时间、退出及摘要见 [ch07-20261103-01](evidence/runs/ch07-20261103-01/记录.md)。原始类加载／初始化日志保留在该目录。预期关注常量没有 getstatic、非恒定值触发、相关父类型、递归默认值及同类失败状态；实际结果按记录读取，不以源码排列猜测线程打印顺序。

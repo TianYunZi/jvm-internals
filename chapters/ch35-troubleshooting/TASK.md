@@ -52,3 +52,7 @@
 ## 当前交接
 
 本章C01—C08已按用户同意的本轮范围完成。下一步交公共P09结项；P10另待用户指令，不重跑已固定案例。JDK飞行记录器（JDK Flight Recorder，JFR）的Linux实验性处理器时间画像、容器真实配额／终止及本地真实崩溃不冒充已实测；长期稳定性能与跨平台外推仍不在本轮。2026-11-03，Asia/Shanghai。
+
+## 2026 年 12 月 2 日诊断走读补充
+
+35.1 增加公开 JGroups 堆转储报告的持有关系和读图步骤。图 35-5 用 Mermaid 重绘，图源和本地导出在 `figures/ch35-f05-heap-root.mmd` 与 `figures/ch35-f05-heap-root.svg`。35.4 新增真实历史控制组终止的日志判读。历史有界案例继续作为计量对照，真实故障复核登记在补充验证计划。[堆转储走读](chapter.html#heap-dump-walkthrough) · [来源索引](evidence/索引.md)

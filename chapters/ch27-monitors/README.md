@@ -2,6 +2,12 @@
 
 Java开发工具包（Java Development Kit，JDK）25.0.5.0.2，HotSpot、macOS AArch64。容量单位采用兆二进制字节（mebibyte，MiB），每个教学进程堆上限128 MiB。
 
+<h2 id="first-run">第一次跟读</h2>
+
+在项目根目录执行以下各节命令。新开的终端也先按[附录 F 的 Java 25 环境设置](../../appendices/f-environments/appendix.html#sec-f-java25)确认 `java -version` 和 `mvn -version` 都使用 25。
+
+先看 `holdCount=2`，理解同一线程重入两次。随后从事件记录找 `jdk.JavaMonitorEnter` 与 `jdk.JavaMonitorWait`，分辨竞争进入和等待。
+
 ## 示例、性质与边界
 
 CH27-E01：MonitorJourney，包org.example.jvminternals.ch27。正式源码在code/chapters/ch27-monitors/src/main/java，阅读副本从正式文件生成；用户“执行P07”授权普通教学源码与有界观察，无测试、断言、并发压力或性能基准。
@@ -10,15 +16,15 @@ CH27-E01：MonitorJourney，包org.example.jvminternals.ch27。正式源码在co
 
 ## 可复制命令
 
-在项目根目录执行。先编译普通示例；预览模块与本地编译只在各自命令中显式选择。命令运行按顺序等待本轮进程结束。新运行输出放target，保留本轮精选证据。
+在项目根目录执行。先编译普通示例；预览模块与本地编译只在各自命令中显式选择。命令运行按顺序等待本轮进程结束。生成文件的位置见下列命令。
 
 ```bash
-export JAVA_HOME=/opt/homebrew/Cellar/openjdk@25/25.0.5.0.2/libexec/openjdk.jdk/Contents/Home
-export PATH="$JAVA_HOME/bin:/opt/homebrew/bin:$PATH"
 mvn -f code/pom.xml -B -ntp -pl :ch27-monitors -am compile
-jfr configure --input profile --output code/chapters/ch27-monitors/target/monitors.jfc 'jdk.JavaMonitorEnter#enabled=true' 'jdk.JavaMonitorEnter#threshold=0ms' 'jdk.JavaMonitorWait#enabled=true' 'jdk.JavaMonitorWait#threshold=0ms' 'jdk.JavaMonitorInflate#enabled=true'
-java -Xmx128m -XX:+StartAttachListener -XX:StartFlightRecording=settings=code/chapters/ch27-monitors/target/monitors.jfc,filename=code/chapters/ch27-monitors/target/monitors.jfr,dumponexit=true '-Xlog:monitorinflation=trace:file=code/chapters/ch27-monitors/target/monitorinflation.log:uptimemillis,level,tags' -cp code/chapters/ch27-monitors/target/classes org.example.jvminternals.ch27.MonitorJourney
-jfr print --events jdk.JavaMonitorEnter,jdk.JavaMonitorWait,jdk.JavaMonitorInflate code/chapters/ch27-monitors/target/monitors.jfr
+run_dir=$(mktemp -d code/chapters/ch27-monitors/target/run.XXXXXX)
+printf '本次输出目录 %s\n' "$run_dir"
+jfr configure --input profile --output "${run_dir:?请先创建本次运行目录}/monitors.jfc" 'jdk.JavaMonitorEnter#enabled=true' 'jdk.JavaMonitorEnter#threshold=0ms' 'jdk.JavaMonitorWait#enabled=true' 'jdk.JavaMonitorWait#threshold=0ms' 'jdk.JavaMonitorInflate#enabled=true'
+java -Xmx128m -XX:+StartAttachListener "-XX:StartFlightRecording=settings=${run_dir:?请先创建本次运行目录}/monitors.jfc,filename=${run_dir:?请先创建本次运行目录}/monitors.jfr,dumponexit=true" "-Xlog:monitorinflation=trace:file=${run_dir:?请先创建本次运行目录}/monitorinflation.log:uptimemillis,level,tags" -cp code/chapters/ch27-monitors/target/classes org.example.jvminternals.ch27.MonitorJourney
+jfr print --events jdk.JavaMonitorEnter,jdk.JavaMonitorWait,jdk.JavaMonitorInflate "${run_dir:?请先创建本次运行目录}/monitors.jfr"
 javap -c -p -classpath code/chapters/ch27-monitors/target/classes org.example.jvminternals.ch27.MonitorJourney
 java -Xmx128m -XX:+UnlockDiagnosticVMOptions -XX:+PrintFlagsFinal -version
 java -Xmx128m -XX:+UnlockDiagnosticVMOptions -XX:+UseCompactObjectHeaders -XX:+PrintFlagsFinal -version
@@ -28,7 +34,8 @@ java -Xmx128m -XX:+UnlockDiagnosticVMOptions -XX:+UseCompactObjectHeaders -XX:+P
 
 ```bash
 # 在教学进程的观察窗口内，从其输出取得本次pid。
-read task_pid
+printf '输入本次进程号\n'
+read -r task_pid
 jcmd "$task_pid" Thread.print -l
 ```
 

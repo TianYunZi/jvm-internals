@@ -8,21 +8,12 @@
 
 源文件入口为 `../../code/chapters/ch01-architecture/src/main/java/org/example/jvminternals/ch01/ProgramJourney.java`，阅读页为 [CH01 源码](../ch01-architecture/sources.html)。没有变更。原编译为 CH01-O01，当前源与类文件摘要复核见本章 evidence/runs/ch09-20261103-01/。复用既有编译和观测，不用一次重新编译来冒充旧进程的输入。
 
-原进程堆初始 32、上限 128 兆二进制字节（mebibyte，MiB），只增加一个教学工作线程，观察窗口 60 秒后自然退出。命令工作目录为项目根目录：
+<h2 id="first-run">第一次跟读</h2>
 
-```sh
-task_jdk=/opt/homebrew/Cellar/openjdk@25/25.0.5.0.2/libexec/openjdk.jdk/Contents/Home
-JAVA_HOME="$task_jdk" mvn -f code/pom.xml -B -ntp -pl :ch01-architecture -am compile
-"$task_jdk/bin/java" -Xms32m -Xmx128m -XX:NativeMemoryTracking=detail -cp code/chapters/ch01-architecture/target/classes org.example.jvminternals.ch01.ProgramJourney code/chapters/ch01-architecture/src/main/resources/message.txt 60
-# 从上述程序的阶段输出取得实际进程号，用它替换 TASK_PID；不要重用历史 15216。
-ps -p TASK_PID -o pid,ppid,%cpu,rss,vsz,etime,command
-vmmap -summary TASK_PID
-vmmap TASK_PID
-"$task_jdk/bin/jcmd" TASK_PID GC.heap_info
-"$task_jdk/bin/jcmd" TASK_PID VM.native_memory detail scale=KB
-"$task_jdk/bin/jcmd" TASK_PID VM.flags
-```
+按[附录 F 的 Java 25 环境设置](../../appendices/f-environments/appendix.html#sec-f-java25)完成工具选择。两个终端都打开在项目根目录，确认 `java -version` 和 `mvn -version` 均使用 25。 已完成第 2 章采集时，可直接用同一组输出。需要重做时，按[第 2 章启动、取进程号和采集说明](../ch02-computer-basics/README.html#first-run)重新获得一组。原始教学进程的堆初始为 32 兆二进制字节（mebibyte，MiB），上限为 128 MiB，60 秒后自然退出。
 
-本地内存跟踪（Native Memory Tracking，NMT）必须从启动启用；附加需要本机权限。原运行还启用了线程日志并采集线程，完整历史命令以 [CH02-O02](../ch02-computer-basics/evidence/runs/ch02-20261103-02/记录.md) 为准。预期比较的是不同账目范围，不预设数值或驻留比例；本轮实值、时间和限制见[本章复核记录](evidence/runs/ch09-20261103-01/记录.md)。提前停止只针对自己新启动的进程，不操作历史编号或其他 Java 程序。
+先在 `GC.heap_info` 找 `used`，再在同一窗口的 `ps` 找 `RSS` 列。12 月 2 日核验中，堆已用为 5246 千二进制字节（kibibyte，KiB），系统记录的驻留集大小（Resident Set Size，RSS）为 62192 KiB。这两个数的统计范围和采样时刻都不同。直接相减无法把差额归到本地泄漏，要继续核对堆页、类、线程和系统映射。[12 月 2 日核验摘录](../../执行记录/evidence/逐章核验-20261202/命令与输出.txt)
 
-容器终止、资源耗尽和栈溢出本轮仅解释机制，没有编写或运行故障代码。这里也没有压力、性能基准、断言或测试脚本。
+启用了本地内存跟踪（Native Memory Tracking，NMT）的进程，可从第 2 章的 `VM.native_memory` 输出查看分类。附加需要本机权限。原运行的记录、时间和限制仍由以下两份材料提供。[第 2 章采集记录](../ch02-computer-basics/evidence/runs/ch02-20261103-02/记录.md) · [本章复核记录](evidence/runs/ch09-20261103-01/记录.md)
+
+容器终止、资源耗尽和栈溢出用故障证据讲解。[正文中的异常分类](chapter.html#sec-9-5)

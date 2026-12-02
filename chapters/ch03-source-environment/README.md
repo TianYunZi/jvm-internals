@@ -2,25 +2,30 @@
 
 正文见 [chapter.html](chapter.html)。本章复用 [CH01 ProgramJourney](../ch01-architecture/README.md) 的正式源码与编译产物；目标诊断能力明确复用 [CH02-O02](../ch02-computer-basics/evidence/runs/ch02-20261103-02/记录.md)，不新增同质 Java 程序或空构建模块。
 
+<h2 id="first-run">第一次跟读</h2>
+
+在项目根目录执行以下各节命令。新开的终端也先按[附录 F 的 Java 25 环境设置](../../appendices/f-environments/appendix.html#sec-f-java25)确认 `java -version` 和 `mvn -version` 都使用 25。
+
+先按第 1 章编译贯穿程序。解释模式结束时会打印 `stage=main-return`。进入调试器后，先确认断点停在 `JNI_CreateJavaVM`，再看调用栈顶部和另外两个断点。
+
 ## 授权与条件
 
 用户已明确授权执行 P03。本章使用现有工具读取参数、记录事件并在自己的普通进程上观察三个本地断点；没有测试框架、断言或基准。实际 Java 开发工具包（Java Development Kit，JDK）为 Homebrew 25.0.5.0.2，主平台 macOS AArch64，产品构建 release。
 
 先按第 1 章在项目根目录编译，选择同一工具目录：
 
-```sh
-CH03_JDK=/opt/homebrew/Cellar/openjdk@25/25.0.5.0.2/libexec/openjdk.jdk/Contents/Home
-```
-
 ## 普通解释配置与工具帮助
 
 本轮在项目根目录执行：
 
 ```sh
-"$CH03_JDK/bin/java" -Xint -XX:-UseTLAB -Xms32m -Xmx128m -Xlog:class+load=info:file=chapters/ch03-source-environment/evidence/runs/ch03-20261103-01/class-load.log:uptime,level,tags -cp code/chapters/ch01-architecture/target/classes org.example.jvminternals.ch01.ProgramJourney code/chapters/ch01-architecture/src/main/resources/message.txt 0
-"$CH03_JDK/bin/java" -XX:+PrintFlagsFinal -version
-"$CH03_JDK/bin/java" -XX:+UnlockDiagnosticVMOptions -XX:+UnlockExperimentalVMOptions -XX:+PrintFlagsFinal -version
-"$CH03_JDK/bin/java" -Xlog:help
+mkdir -p code/chapters/ch03-source-environment/target
+run_dir=$(mktemp -d code/chapters/ch03-source-environment/target/run.XXXXXX)
+printf '本次输出目录 %s\n' "$run_dir"
+java -Xint -XX:-UseTLAB -Xms32m -Xmx128m "-Xlog:class+load=info:file=${run_dir:?请先创建本次运行目录}/class-load.log:uptime,level,tags" -cp code/chapters/ch01-architecture/target/classes org.example.jvminternals.ch01.ProgramJourney code/chapters/ch01-architecture/src/main/resources/message.txt 0
+java -XX:+PrintFlagsFinal -version
+java -XX:+UnlockDiagnosticVMOptions -XX:+UnlockExperimentalVMOptions -XX:+PrintFlagsFinal -version
+java -Xlog:help
 ```
 
 实际输出分别保存在本轮记录的 program.txt、default-flags.txt、unlocked-flags.txt、log-help.txt。再次留证应选择新目录，避免覆盖正式日志。两个参数表来自独立的 `-version` 进程，不与 CH02 的显式堆配置混用。
@@ -40,7 +45,7 @@ lldb --batch --no-lldbinit \
   -o 'breakpoint disable 2' \
   -o 'breakpoint set --name InterpreterRuntime::_new' -o continue -o 'bt 6' \
   -o 'breakpoint disable 3' -o continue \
-  -- "$CH03_JDK/bin/java" -Xint -XX:-UseTLAB -Xms32m -Xmx128m \
+  -- "$JAVA_HOME/bin/java" -Xint -XX:-UseTLAB -Xms32m -Xmx128m \
   -cp code/chapters/ch01-architecture/target/classes \
   org.example.jvminternals.ch01.ProgramJourney \
   code/chapters/ch01-architecture/src/main/resources/message.txt 0

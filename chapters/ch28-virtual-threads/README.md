@@ -2,6 +2,12 @@
 
 Java开发工具包（Java Development Kit，JDK）25.0.5.0.2，HotSpot、macOS AArch64。容量单位采用兆二进制字节（mebibyte，MiB），每个教学进程堆上限128 MiB。
 
+<h2 id="first-run">第一次跟读</h2>
+
+在项目根目录执行以下各节命令。新开的终端也先按[附录 F 的 Java 25 环境设置](../../appendices/f-environments/appendix.html#sec-f-java25)确认 `java -version` 和 `mvn -version` 都使用 25。
+
+先比较两次“探针执行”出现在“阻塞结束”之前还是之后。再读本地回调记录里的 `jdk.VirtualThreadPinned`，用事件原因解释载体为什么没腾出来。
+
 ## 示例、性质与边界
 
 CH28-E01：VirtualJourney，包org.example.jvminternals.ch28。正式源码在code/chapters/ch28-virtual-threads/src/main/java，阅读副本从正式文件生成；用户“执行P07”授权普通教学源码与有界观察，无测试、断言、并发压力或性能基准。
@@ -10,27 +16,30 @@ CH28-E01：VirtualJourney，包org.example.jvminternals.ch28。正式源码在co
 
 ## 可复制命令
 
-在项目根目录执行。先编译普通示例；预览模块与本地编译只在各自命令中显式选择。命令运行按顺序等待本轮进程结束。新运行输出放target，保留本轮精选证据。
+在项目根目录执行。先编译普通示例；预览模块与本地编译只在各自命令中显式选择。命令运行按顺序等待本轮进程结束。生成文件的位置见下列命令。
 
 ```bash
-export JAVA_HOME=/opt/homebrew/Cellar/openjdk@25/25.0.5.0.2/libexec/openjdk.jdk/Contents/Home
-export PATH="$JAVA_HOME/bin:/opt/homebrew/bin:$PATH"
 mvn -f code/pom.xml -B -ntp -pl :ch28-virtual-threads -am compile
+run_dir=$(mktemp -d code/chapters/ch28-virtual-threads/target/run.XXXXXX)
+printf '本次输出目录 %s\n' "$run_dir"
 javac -h code/chapters/ch28-virtual-threads/target -d code/chapters/ch28-virtual-threads/target/classes code/chapters/ch28-virtual-threads/src/main/java/org/example/jvminternals/ch28/VirtualJourney.java
 /usr/bin/clang -dynamiclib -I "$JAVA_HOME/include" -I "$JAVA_HOME/include/darwin" -o code/chapters/ch28-virtual-threads/target/libcarrierjourney.dylib code/chapters/ch28-virtual-threads/native/carrierjourney.c
-jfr configure --input profile --output code/chapters/ch28-virtual-threads/target/virtual.jfc 'jdk.VirtualThreadPinned#enabled=true' 'jdk.VirtualThreadPinned#threshold=0ms' 'jdk.VirtualThreadStart#enabled=true' 'jdk.VirtualThreadEnd#enabled=true'
-java -Xmx128m --enable-native-access=ALL-UNNAMED -XX:+StartAttachListener -Djdk.virtualThreadScheduler.parallelism=1 -Djdk.virtualThreadScheduler.maxPoolSize=1 -Djava.library.path=code/chapters/ch28-virtual-threads/target -XX:StartFlightRecording=settings=code/chapters/ch28-virtual-threads/target/virtual.jfc,filename=code/chapters/ch28-virtual-threads/target/monitor.jfr,dumponexit=true -cp code/chapters/ch28-virtual-threads/target/classes org.example.jvminternals.ch28.VirtualJourney monitor
-java -Xmx128m --enable-native-access=ALL-UNNAMED -XX:+StartAttachListener -Djdk.virtualThreadScheduler.parallelism=1 -Djdk.virtualThreadScheduler.maxPoolSize=1 -Djava.library.path=code/chapters/ch28-virtual-threads/target -XX:StartFlightRecording=settings=code/chapters/ch28-virtual-threads/target/virtual.jfc,filename=code/chapters/ch28-virtual-threads/target/native.jfr,dumponexit=true -cp code/chapters/ch28-virtual-threads/target/classes org.example.jvminternals.ch28.VirtualJourney native
-jfr print --events jdk.VirtualThreadPinned,jdk.VirtualThreadStart,jdk.VirtualThreadEnd code/chapters/ch28-virtual-threads/target/native.jfr
+jfr configure --input profile --output "${run_dir:?请先创建本次运行目录}/virtual.jfc" 'jdk.VirtualThreadPinned#enabled=true' 'jdk.VirtualThreadPinned#threshold=0ms' 'jdk.VirtualThreadStart#enabled=true' 'jdk.VirtualThreadEnd#enabled=true'
+java -Xmx128m --enable-native-access=ALL-UNNAMED -XX:+StartAttachListener -Djdk.virtualThreadScheduler.parallelism=1 -Djdk.virtualThreadScheduler.maxPoolSize=1 -Djava.library.path=code/chapters/ch28-virtual-threads/target "-XX:StartFlightRecording=settings=${run_dir:?请先创建本次运行目录}/virtual.jfc,filename=${run_dir:?请先创建本次运行目录}/monitor.jfr,dumponexit=true" -cp code/chapters/ch28-virtual-threads/target/classes org.example.jvminternals.ch28.VirtualJourney monitor
+java -Xmx128m --enable-native-access=ALL-UNNAMED -XX:+StartAttachListener -Djdk.virtualThreadScheduler.parallelism=1 -Djdk.virtualThreadScheduler.maxPoolSize=1 -Djava.library.path=code/chapters/ch28-virtual-threads/target "-XX:StartFlightRecording=settings=${run_dir:?请先创建本次运行目录}/virtual.jfc,filename=${run_dir:?请先创建本次运行目录}/native.jfr,dumponexit=true" -cp code/chapters/ch28-virtual-threads/target/classes org.example.jvminternals.ch28.VirtualJourney native
+jfr print --events jdk.VirtualThreadPinned,jdk.VirtualThreadStart,jdk.VirtualThreadEnd "${run_dir:?请先创建本次运行目录}/native.jfr"
 ```
 
-在第二个终端同样设置上述工具环境，按提示输入刚打印的进程号；历史进程号不能复用。
+在第二个终端同样设置上述工具环境，按提示输入终端一打印的本次运行目录及进程号。两次运行各用自己的进程号，转储文件名会包含它。
 
 ```bash
 # 在教学进程的观察窗口内，从其输出取得本次pid。
-read task_pid
+printf '输入终端一打印的本次运行目录\n'
+read -r capture_dir
+printf '输入本次进程号\n'
+read -r task_pid
 jcmd "$task_pid" Thread.print -l
-jcmd "$task_pid" Thread.dump_to_file -format=json "$PWD/code/chapters/ch28-virtual-threads/target/threads.json"
+jcmd "$task_pid" Thread.dump_to_file -format=json "$PWD/${capture_dir:?请先录入本次运行目录}/threads-$task_pid.json"
 ```
 
 ## 实际观察和清理

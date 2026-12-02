@@ -1,0 +1,126 @@
+{
+  "stage": "reading-20261202",
+  "reportDirectory": "执行记录/evidence/运行与阅读修订-20261202",
+  "shikiVersion": "4.6.0",
+  "theme": "github-light",
+  "languages": [
+    "java",
+    "bash",
+    "xml",
+    "json",
+    "cpp",
+    "c",
+    "asm"
+  ],
+  "plainTextLanguage": "text",
+  "chapters": [],
+  "pages": [
+    {
+      "path": "appendices/f-environments/appendix.html"
+    },
+    {
+      "path": "chapters/ch02-computer-basics/chapter.html",
+      "folder": "ch02-computer-basics"
+    },
+    {
+      "path": "chapters/ch04-classfile/chapter.html",
+      "folder": "ch04-classfile"
+    },
+    {
+      "path": "chapters/ch06-classloaders-modules/chapter.html",
+      "folder": "ch06-classloaders-modules"
+    },
+    {
+      "path": "chapters/ch09-runtime-memory/chapter.html",
+      "folder": "ch09-runtime-memory"
+    },
+    {
+      "path": "chapters/ch12-native-memory/chapter.html",
+      "folder": "ch12-native-memory"
+    },
+    {
+      "path": "chapters/ch18-deoptimization/chapter.html",
+      "folder": "ch18-deoptimization"
+    },
+    {
+      "path": "chapters/ch29-scoped-concurrency/chapter.html",
+      "folder": "ch29-scoped-concurrency"
+    },
+    {
+      "path": "chapters/ch30-startup-sharing/chapter.html",
+      "folder": "ch30-startup-sharing"
+    },
+    {
+      "path": "chapters/ch32-native-interop/chapter.html",
+      "folder": "ch32-native-interop"
+    },
+    {
+      "path": "chapters/ch35-troubleshooting/chapter.html",
+      "folder": "ch35-troubleshooting"
+    }
+  ],
+  "readmes": [
+    "ch01-architecture",
+    "ch02-computer-basics",
+    "ch03-source-environment",
+    "ch04-classfile",
+    "ch05-bytecode-verification",
+    "ch06-classloaders-modules",
+    "ch07-linking-initialization",
+    "ch08-type-metadata",
+    "ch09-runtime-memory",
+    "ch10-object-layout",
+    "ch11-allocation",
+    "ch12-native-memory",
+    "ch13-interpreter",
+    "ch14-dispatch",
+    "ch15-dynamic-invocation",
+    "ch16-tiered-compilation",
+    "ch17-compiler-optimizations",
+    "ch18-deoptimization",
+    "ch19-gc-foundations",
+    "ch20-safepoints-barriers",
+    "ch21-basic-collectors",
+    "ch22-g1",
+    "ch23-zgc",
+    "ch24-shenandoah",
+    "ch25-memory-model",
+    "ch26-platform-threads",
+    "ch27-monitors",
+    "ch28-virtual-threads",
+    "ch29-scoped-concurrency",
+    "ch30-startup-sharing",
+    "ch31-aot-cache",
+    "ch32-native-interop",
+    "ch33-observability",
+    "ch34-flight-recorder",
+    "ch35-troubleshooting",
+    "ch36-performance-cases"
+  ],
+  "readmeSourceLinks": [
+    "ch13-interpreter",
+    "ch14-dispatch",
+    "ch15-dynamic-invocation",
+    "ch16-tiered-compilation",
+    "ch17-compiler-optimizations",
+    "ch18-deoptimization",
+    "ch19-gc-foundations",
+    "ch20-safepoints-barriers",
+    "ch21-basic-collectors",
+    "ch22-g1",
+    "ch23-zgc",
+    "ch24-shenandoah",
+    "ch25-memory-model",
+    "ch26-platform-threads",
+    "ch27-monitors",
+    "ch28-virtual-threads",
+    "ch29-scoped-concurrency",
+    "ch30-startup-sharing",
+    "ch31-aot-cache",
+    "ch32-native-interop",
+    "ch33-observability",
+    "ch34-flight-recorder",
+    "ch35-troubleshooting",
+    "ch36-performance-cases"
+  ]
+}

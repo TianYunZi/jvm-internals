@@ -1,40 +1,48 @@
 # 第 2 章观察说明
 
-正文见 [chapter.html](chapter.html)。本章复用[第 1 章贯穿程序](../ch01-architecture/README.md)和其编译产物，不新增 Java 源码或空 Maven 模块。用户已授权执行 P03；本章只观察有界正常程序，不编写测试、断言或压力负载。
+本章复用[第 1 章贯穿程序](../ch01-architecture/README.md)和同一份编译产物。历史观察使用 Java 开发工具包（Java Development Kit，JDK）25.0.5.0.2、macOS AArch64。[第 2 章正文](chapter.html)
 
-## 环境与命令
+<h2 id="first-run">第一次采集</h2>
 
-实际环境为 macOS 27.2、AArch64、Homebrew Java 开发工具包（Java Development Kit，JDK）25.0.5.0.2。先在项目根目录按第 1 章完成编译，选择工具路径：
+按[附录 F 的 Java 25 环境设置](../../appendices/f-environments/appendix.html#sec-f-java25)完成工具选择。两个终端都打开在项目根目录，确认 `java -version` 和 `mvn -version` 均使用 25。
 
-```sh
-CH02_JDK=/opt/homebrew/Cellar/openjdk@25/25.0.5.0.2/libexec/openjdk.jdk/Contents/Home
-```
-
-在允许诊断本进程的终端 A 中启动 60 秒窗口：
+**终端一启动程序。** 先编译，再启动 60 秒观察窗口。看到 `pid=… observation_seconds=60` 时，记下等号后面的本次进程号。程序会自然退出。
 
 ```sh
-"$CH02_JDK/bin/java" -Xms32m -Xmx128m -XX:NativeMemoryTracking=detail -cp code/chapters/ch01-architecture/target/classes org.example.jvminternals.ch01.ProgramJourney code/chapters/ch01-architecture/src/main/resources/message.txt 60
+mvn -f code/pom.xml -B -ntp -pl :ch01-architecture -am compile
+java -Xms32m -Xmx128m -XX:+StartAttachListener -XX:NativeMemoryTracking=detail \
+  -cp code/chapters/ch01-architecture/target/classes \
+  org.example.jvminternals.ch01.ProgramJourney \
+  code/chapters/ch01-architecture/src/main/resources/message.txt 60
 ```
 
-程序打印实际进程号。另一个终端在相同项目根目录和工具选择下，把本轮示例值替换为**当前实际进程号**，例如：
+**终端二采一份堆快照。** 粘贴下列三行，出现提示时再输入终端一的进程号。读 `used` 和 `committed`，分别是当时堆已用量和已提交量。不同收集器的输出字段可能略有差别。
 
 ```sh
-CH02_PID=15216
-ps -p "$CH02_PID" -o pid,ppid,%cpu,rss,vsz,etime,command
-ps -M -p "$CH02_PID"
-vmmap -summary "$CH02_PID"
-vmmap "$CH02_PID"
-"$CH02_JDK/bin/jcmd" "$CH02_PID" Thread.print -l
-"$CH02_JDK/bin/jcmd" "$CH02_PID" GC.heap_info
-"$CH02_JDK/bin/jcmd" "$CH02_PID" VM.native_memory detail scale=KB
+printf '输入本次进程号\n'
+read -r task_pid
+jcmd "${task_pid:?请先输入本次进程号}" GC.heap_info
 ```
 
-15216 是已结束的本轮进程，不可直接照抄为新观察目标。原样实际命令含日志和输出路径，完整保存在 [O02 记录](evidence/runs/ch02-20261103-02/记录.md)。诊断应在窗口内完成；窗口到期自然释放工作线程，堆上限 128 兆二进制字节（mebibyte，MiB），不代表进程总内存限额。
+## 补看线程、映射与本地分类
+
+同一进程仍在窗口内时，可以在终端二逐项执行。附加由运行该示例的同一账号发起。若程序已退出，重新开一个窗口并输入新的进程号。若出现 `Operation not permitted`，先确认工具是否被沙箱限制，以及两个终端是否属于同一账号。附加失败不提供堆的数据。
+
+```sh
+jcmd "${task_pid:?请先输入本次进程号}" Thread.print -l
+jcmd "${task_pid:?请先输入本次进程号}" VM.native_memory detail scale=KB
+ps -p "${task_pid:?请先输入本次进程号}" -o pid,ppid,%cpu,rss,vsz,etime,command
+```
+
+下面两条用于 macOS 的线程列表和内存映射。
+
+```sh
+ps -M -p "${task_pid:?请先输入本次进程号}"
+vmmap -summary "${task_pid:?请先输入本次进程号}"
+```
 
 ## 实际证据
 
-[O01](evidence/runs/ch02-20261103-01/记录.md) 保留受限环境中的附加失败；[O02](evidence/runs/ch02-20261103-02/记录.md) 在调整启动权限后成功采集映射、系统／Java 线程、堆和本地内存跟踪（Native Memory Tracking，NMT）等信息。两次源码与教学输入相同，不混用不同进程的地址。
+[首次观察](evidence/runs/ch02-20261103-01/记录.md)保留受限环境下的附加失败。[成功观察](evidence/runs/ch02-20261103-02/记录.md)采集了映射、系统与 Java 线程、堆和本地内存跟踪（Native Memory Tracking，NMT）信息。堆上限 128 兆二进制字节（mebibyte，MiB），进程驻留值还涵盖其他资源。各命令的采样时刻不同，附加与记录也会带来开销。
 
-关注几组不同口径：ps 的驻留与虚拟大小、vmmap 的区域和物理归账、收集器的堆预留／提交／已用、NMT 的跟踪分类。不是同一时刻的原子采样；附加与 NMT 本身有开销，不能据此比较性能。
-
-页大小和缓存行大小是本机查询结果；架构调用、原子操作与屏障差异另见[来源索引](evidence/索引.md)。x86-64 只完成资料与实现研究，未声称该架构已经实测。源码、编译身份仍以 CH01 的正式文件为准。
+页大小、缓存行和调用约定需要结合平台理解。x86-64 部分为规范和实现对照。[来源索引](evidence/索引.md)

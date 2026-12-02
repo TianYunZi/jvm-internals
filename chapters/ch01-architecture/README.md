@@ -10,20 +10,38 @@ CH01-E01 对应 1.1—1.5：读取小文本、创建普通对象、调用方法�
 
 主线程和一个工作线程参与协作，另登记一个正常关闭钩子线程；工作对象含 1024 字节小数组。输入为本章固定文本。观察窗口必须在 0—60 秒，准备等待上限 5 秒，工作线程自身等待也有独立上限；退出时释放等待并有界 join，中断被正确传播或恢复。`-Xmx128m` 只是 Java 堆上限，不是进程总内存上限。正常运行自然结束，人工异常滞留可用终端中断键停止。
 
-## 编译与本次运行
+<h2 id="first-run">第一次运行</h2>
 
-所有命令在项目根目录执行。选择已核对工具：
+先按[附录 F 的 Java 25 环境设置](../../appendices/f-environments/appendix.html#sec-f-java25)确认 `java -version` 和 `mvn -version` 都使用 25。在项目根目录编译。看到 `BUILD SUCCESS` 后继续。
 
 ```sh
-CH01_JDK=/opt/homebrew/Cellar/openjdk@25/25.0.5.0.2/libexec/openjdk.jdk/Contents/Home
-JAVA_HOME="$CH01_JDK" mvn -f code/pom.xml --offline --batch-mode --no-transfer-progress -pl :ch01-architecture -am compile
-"$CH01_JDK/bin/java" -Xms32m -Xmx128m -Xlog:class+load=info:file=chapters/ch01-architecture/evidence/runs/ch01-20261103-01/class-load.log:uptime,level,tags -cp code/chapters/ch01-architecture/target/classes org.example.jvminternals.ch01.ProgramJourney code/chapters/ch01-architecture/src/main/resources/message.txt 0
-"$CH01_JDK/bin/javap" -c -p -classpath code/chapters/ch01-architecture/target/classes org.example.jvminternals.ch01.ProgramJourney 'org.example.jvminternals.ch01.ProgramJourney$Payload'
+mvn -f code/pom.xml -B -ntp -pl :ch01-architecture -am compile
 ```
 
-上述为本次实际命令的同参数形式；实际程序标准输出和错误合并保存于 `program.txt`，反汇编保存于 `program.javap.txt`。重复命令会重写同名日志，另行留证时先选择新的记录目录，不覆盖本轮正式证据。首次无插件缓存可去掉 `--offline` 联网取得相同固定版本插件；本轮没有重新下载插件。
+在同一终端执行下面这段。`mktemp -d` 为本次运行创建一个新目录。程序最后的参数为 `0`，表示工作线程就绪后直接收尾。
 
-实际结果：1 个源文件编译成功；进程退出 0，记录了 main、工作线程和关闭钩子阶段；本次日志加载了入口类、Payload 及任务相关生成类。相对时钟从本类初始化开始，不能直接当作启动器开始的进程启动耗时。
+```sh
+run_dir=$(mktemp -d code/chapters/ch01-architecture/target/run.XXXXXX)
+printf '本次输出目录 %s\n' "$run_dir"
+java -Xms32m -Xmx128m \
+  "-Xlog:class+load=info:file=${run_dir:?请先创建本次运行目录}/class-load.log:uptime,level,tags" \
+  -cp code/chapters/ch01-architecture/target/classes \
+  org.example.jvminternals.ch01.ProgramJourney \
+  code/chapters/ch01-architecture/src/main/resources/message.txt 0
+```
+
+在终端找 `stage=worker-ready` 和 `stage=main-return`。前一行说明工作线程已读到数据并通知主线程，后一行标在主线程等工作线程结束、即将从入口返回时。随后出现的 `stage=shutdown-hook` 属于正常关闭阶段。每次运行的耗时和进程号会变。[原始输出](evidence/runs/ch01-20261103-01/program.txt)
+
+## 查看类加载日志和字节码
+
+类加载事件保存在刚打印的目录中的 `class-load.log`。在同一终端反汇编入口类和它的内部类。
+
+```sh
+javap -c -p -classpath code/chapters/ch01-architecture/target/classes \
+  org.example.jvminternals.ch01.ProgramJourney 'org.example.jvminternals.ch01.ProgramJourney$Payload'
+```
+
+历史记录中，源文件编译成功，进程退出 0，类加载日志出现入口类、`Payload` 和任务相关生成类。阶段日志的时钟从入口类初始化开始，测量完整进程启动时间需要另选起点。
 
 ## 后续复用
 
