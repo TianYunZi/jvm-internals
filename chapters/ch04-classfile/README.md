@@ -2,6 +2,12 @@
 
 本章解释类文件怎样表达结构、类型与行为。正文使用超文本标记语言（Hypertext Markup Language，HTML），入口为 [chapter.html](chapter.html)；教学源码、原始观察与图解均在本目录。
 
+<h2 id="first-run">第一次跟读</h2>
+
+在项目根目录执行以下各节命令。新开的终端也先按[附录 F 的 Java 25 环境设置](../../appendices/f-environments/appendix.html#sec-f-java25)确认 `java -version` 和 `mvn -version` 都使用 25。
+
+编译后先执行“反汇编、反射与模型读取”中的第一条命令。在详细输出中找 `major version: 69` 和 `Constant pool`，分别确认它是 Java 25 类文件，并找到供类文件其他结构引用的常量表。
+
 浏览器完整源码入口为 [sources.html](sources.html)，由四份正式源文件生成；正式编译输入仍是 `code/chapters/ch04-classfile/src/main/java/`，以后修改源文件时须同步重新生成阅读副本。该安排使读者无需浏览器直接处理 Java 文件的媒体类型即可阅读全文。
 
 ## 环境与输入
@@ -9,12 +15,6 @@
 本轮实际环境为 Homebrew Java 开发工具包（Java Development Kit，JDK）25.0.5.0.2、Maven 3.10.0、macOS AArch64。详细身份、源码提交与发行版差异见[公共基线](../../执行记录/基线与约定.md)。普通源码不启用预览，没有第三方运行依赖。
 
 以下命令都在**项目根目录**执行。先选择本轮已核对的工具目录：
-
-```sh
-CH04_JDK=/opt/homebrew/Cellar/openjdk@25/25.0.5.0.2/libexec/openjdk.jdk/Contents/Home
-```
-
-这个本机路径仅是本轮环境选择。其他机器先选择自身已核查的 JDK 25，将 `CH04_JDK` 赋为该工具包的完整主目录；不直接依赖 macOS `java_home` 的默认结果。书稿链接使用相对路径，可搬移阅读。
 
 ## 示例清单
 
@@ -36,27 +36,23 @@ E02 输出反射元数据；E03 只解析指定小型本章文件，不加载目
 本轮使用已有本地插件缓存，实际命令为：
 
 ```sh
-JAVA_HOME="$CH04_JDK" mvn -f code/pom.xml --offline --batch-mode --no-transfer-progress -pl :ch04-classfile -am compile
+mvn -f code/pom.xml --batch-mode --no-transfer-progress -pl :ch04-classfile -am compile
 ```
 
 退出 0，4 个源文件编译成功，见 [compile.txt](evidence/runs/ch04-20261103-01/compile.txt)。产物目录为 `code/chapters/ch04-classfile/target/classes/`。
 
-初次使用、缺少本地缓存时，采用同一构建的联网形式；本轮未重新联网下载插件：
-
-```sh
-JAVA_HOME="$CH04_JDK" mvn -f code/pom.xml --batch-mode --no-transfer-progress -pl :ch04-classfile -am compile
-```
+缺少依赖缓存时，Maven 会获取相同的固定版本插件。已有依赖缓存时可以添加 `--offline`。
 
 ## 反汇编、反射与模型读取
 
 以下为本轮已执行命令的同参数形式；这里直接显示结果，本轮正式原始输出另存于证据目录。
 
 ```sh
-"$CH04_JDK/bin/javap" -v -p -classpath code/chapters/ch04-classfile/target/classes org.example.jvminternals.ch04.structure.ClassfileSubject
+javap -v -p -classpath code/chapters/ch04-classfile/target/classes org.example.jvminternals.ch04.structure.ClassfileSubject
 xxd -g 1 -l 32 code/chapters/ch04-classfile/target/classes/org/example/jvminternals/ch04/structure/ClassfileSubject.class
-"$CH04_JDK/bin/javap" -v -p -classpath code/chapters/ch04-classfile/target/classes 'org.example.jvminternals.ch04.modern.ModernShapes$Point' 'org.example.jvminternals.ch04.modern.ModernShapes$Shape' 'org.example.jvminternals.ch04.modern.ModernShapes$Member' org.example.jvminternals.ch04.modern.ModernShapes
-"$CH04_JDK/bin/java" -Xmx128m -cp code/chapters/ch04-classfile/target/classes org.example.jvminternals.ch04.modern.ModernShapes
-"$CH04_JDK/bin/java" -Xmx128m -cp code/chapters/ch04-classfile/target/classes org.example.jvminternals.ch04.model.ClassfileExplorer code/chapters/ch04-classfile/target/classes/org/example/jvminternals/ch04/structure/ClassfileSubject.class
+javap -v -p -classpath code/chapters/ch04-classfile/target/classes 'org.example.jvminternals.ch04.modern.ModernShapes$Point' 'org.example.jvminternals.ch04.modern.ModernShapes$Shape' 'org.example.jvminternals.ch04.modern.ModernShapes$Member' org.example.jvminternals.ch04.modern.ModernShapes
+java -Xmx128m -cp code/chapters/ch04-classfile/target/classes org.example.jvminternals.ch04.modern.ModernShapes
+java -Xmx128m -cp code/chapters/ch04-classfile/target/classes org.example.jvminternals.ch04.model.ClassfileExplorer code/chapters/ch04-classfile/target/classes/org/example/jvminternals/ch04/structure/ClassfileSubject.class
 ```
 
 本轮观察为：主版本 69、次版本 0；泛型字段描述符为 `Number`，另有 `TT;` 签名；方法有两个栈映射帧；反射显示运行期注解、记录组件及允许子类型。具体索引与偏移以本轮完整输出为准。
@@ -69,9 +65,9 @@ xxd -g 1 -l 32 code/chapters/ch04-classfile/target/classes/org/example/jvmintern
 
 ```sh
 CH04_OUTPUT="$(mktemp -d code/chapters/ch04-classfile/target/ch04-reader.XXXXXX)/classfiles"
-"$CH04_JDK/bin/java" -Xmx128m -cp code/chapters/ch04-classfile/target/classes org.example.jvminternals.ch04.transform.ClassfileWorkshop "$CH04_OUTPUT"
-"$CH04_JDK/bin/javap" -v -p "$CH04_OUTPUT/original/GeneratedNumber.class"
-"$CH04_JDK/bin/javap" -v -p "$CH04_OUTPUT/transformed/GeneratedNumber.class"
+java -Xmx128m -cp code/chapters/ch04-classfile/target/classes org.example.jvminternals.ch04.transform.ClassfileWorkshop "$CH04_OUTPUT"
+javap -v -p "$CH04_OUTPUT/original/GeneratedNumber.class"
+javap -v -p "$CH04_OUTPUT/transformed/GeneratedNumber.class"
 ```
 
 本轮两份产物均为 190 字节；整数立即数由 ±7 改为 ±9，分支和栈映射形状相同。精选字节已保存在 [classfiles/](evidence/runs/ch04-20261103-01/classfiles/)，不依赖被忽略的 `target/` 长期存在。这里只证明生成与工具观察，未证明类加载、执行或业务正确性。

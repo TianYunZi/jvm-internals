@@ -2,6 +2,12 @@
 
 Java 开发工具包（Java Development Kit，JDK）25.0.5.0.2、Maven3.10.0、macOS AArch64；无外部库或预览要求。教学源码及有界普通观察随用户“执行P04”授权，没有测试、断言、压力、故障或性能基准。
 
+<h2 id="first-run">第一次跟读</h2>
+
+在项目根目录执行以下各节命令。新开的终端也先按[附录 F 的 Java 25 环境设置](../../appendices/f-environments/appendix.html#sec-f-java25)确认 `java -version` 和 `mvn -version` 都使用 25。
+
+先看两次 `局部对象结束`。业务结果一致时，再比较同一行的近似分配字节，随后到编译与分配记录查找依据。
+
 | 示例／入口 | 对应节与目的 | 输入与结束 |
 | --- | --- | --- |
 | CH11-E01 AllocationJourney | 11.1—11.3、11.5；观察局部与逃逸对象、分配字节、编译与缓冲区 | 两入口各2万预备调用，随后各20万调用，单主线程，只保留最后一个Pair，最后请求一次回收并退出 |
@@ -11,16 +17,17 @@ Java 开发工具包（Java Development Kit，JDK）25.0.5.0.2、Maven3.10.0、m
 
 ## 编译与分配观察
 
-工作目录为项目根目录，目录已由本次任务创建：
+第一次练习从生成记录配置开始。下面的命令会创建新目录，将日志和飞行记录放到其中。
 
 ```sh
-task_jdk=/opt/homebrew/Cellar/openjdk@25/25.0.5.0.2/libexec/openjdk.jdk/Contents/Home
-JAVA_HOME="$task_jdk" mvn -f code/pom.xml -B -ntp -pl :ch11-allocation -am compile
-"$task_jdk/bin/jfr" configure --input profile.jfc +jdk.ObjectAllocationInNewTLAB#enabled=true +jdk.ObjectAllocationOutsideTLAB#enabled=true --output chapters/ch11-allocation/evidence/runs/ch11-20261103-01/allocation.jfc
-"$task_jdk/bin/java" -Xms32m -Xmx128m -XX:-TieredCompilation -Xbatch -XX:CompileThreshold=5000 -XX:CompileCommand=dontinline,org.example.jvminternals.ch11.AllocationJourney::localSum -XX:CompileCommand=dontinline,org.example.jvminternals.ch11.AllocationJourney::escapedSum -XX:+UnlockDiagnosticVMOptions -XX:+LogCompilation -XX:LogFile=artifacts/ch11/ch11-20261103-01/compilation.xml -XX:StartFlightRecording=settings=chapters/ch11-allocation/evidence/runs/ch11-20261103-01/allocation.jfc,filename=artifacts/ch11/ch11-20261103-01/allocation.jfr -Xlog:gc+tlab=trace,gc=info:file=chapters/ch11-allocation/evidence/runs/ch11-20261103-01/tlab.log -cp code/chapters/ch11-allocation/target/classes org.example.jvminternals.ch11.AllocationJourney
-"$task_jdk/bin/java" -Xms32m -Xmx128m -XX:-TieredCompilation -Xbatch -XX:CompileThreshold=5000 -XX:-DoEscapeAnalysis -XX:CompileCommand=dontinline,org.example.jvminternals.ch11.AllocationJourney::localSum -XX:CompileCommand=dontinline,org.example.jvminternals.ch11.AllocationJourney::escapedSum -XX:+UnlockDiagnosticVMOptions -XX:+LogCompilation -XX:LogFile=artifacts/ch11/ch11-20261103-01/no-ea-compilation.xml -Xlog:gc+tlab=debug,gc=info:file=chapters/ch11-allocation/evidence/runs/ch11-20261103-01/no-ea-tlab.log -cp code/chapters/ch11-allocation/target/classes org.example.jvminternals.ch11.AllocationJourney
-"$task_jdk/bin/jfr" print --events jdk.ObjectAllocationInNewTLAB,jdk.ObjectAllocationOutsideTLAB,jdk.ObjectAllocationSample --stack-depth 12 artifacts/ch11/ch11-20261103-01/allocation.jfr
-"$task_jdk/bin/javap" -p -c -classpath code/chapters/ch11-allocation/target/classes org.example.jvminternals.ch11.AllocationJourney
+mvn -f code/pom.xml -B -ntp -pl :ch11-allocation -am compile
+run_dir=$(mktemp -d code/chapters/ch11-allocation/target/run.XXXXXX)
+printf '本次输出目录 %s\n' "$run_dir"
+jfr configure --input profile.jfc +jdk.ObjectAllocationInNewTLAB#enabled=true +jdk.ObjectAllocationOutsideTLAB#enabled=true --output "${run_dir:?请先创建本次运行目录}/allocation.jfc"
+java -Xms32m -Xmx128m -XX:-TieredCompilation -Xbatch -XX:CompileThreshold=5000 -XX:CompileCommand=dontinline,org.example.jvminternals.ch11.AllocationJourney::localSum -XX:CompileCommand=dontinline,org.example.jvminternals.ch11.AllocationJourney::escapedSum -XX:+UnlockDiagnosticVMOptions -XX:+LogCompilation "-XX:LogFile=${run_dir:?请先创建本次运行目录}/compilation.xml" "-XX:StartFlightRecording=settings=${run_dir:?请先创建本次运行目录}/allocation.jfc,filename=${run_dir:?请先创建本次运行目录}/allocation.jfr" "-Xlog:gc+tlab=trace,gc=info:file=${run_dir:?请先创建本次运行目录}/tlab.log" -cp code/chapters/ch11-allocation/target/classes org.example.jvminternals.ch11.AllocationJourney
+java -Xms32m -Xmx128m -XX:-TieredCompilation -Xbatch -XX:CompileThreshold=5000 -XX:-DoEscapeAnalysis -XX:CompileCommand=dontinline,org.example.jvminternals.ch11.AllocationJourney::localSum -XX:CompileCommand=dontinline,org.example.jvminternals.ch11.AllocationJourney::escapedSum -XX:+UnlockDiagnosticVMOptions -XX:+LogCompilation "-XX:LogFile=${run_dir:?请先创建本次运行目录}/no-ea-compilation.xml" "-Xlog:gc+tlab=debug,gc=info:file=${run_dir:?请先创建本次运行目录}/no-ea-tlab.log" -cp code/chapters/ch11-allocation/target/classes org.example.jvminternals.ch11.AllocationJourney
+jfr print --events jdk.ObjectAllocationInNewTLAB,jdk.ObjectAllocationOutsideTLAB,jdk.ObjectAllocationSample --stack-depth 12 "${run_dir:?请先创建本次运行目录}/allocation.jfr"
+javap -p -c -classpath code/chapters/ch11-allocation/target/classes org.example.jvminternals.ch11.AllocationJourney
 ```
 
 飞行记录器（JDK Flight Recorder，JFR）记录的线程本地分配缓冲区（Thread-Local Allocation Buffer，TLAB）事件不是每次对象分配的全量追踪。线程分配接口是近似计数；编译入口可能经历不同形态。预期要关联阶段、转换记录和分配数据，不预设所有版本都为零。两配置观测设置不同，不用于计时或吞吐比较。
@@ -28,8 +35,8 @@ JAVA_HOME="$task_jdk" mvn -f code/pom.xml -B -ntp -pl :ch11-allocation -am compi
 ## 字符串观察
 
 ```sh
-"$task_jdk/bin/java" -Xms32m -Xmx128m --add-opens java.base/java.lang=ALL-UNNAMED -XX:-UseStringDeduplication '-Xlog:stringdedup*=debug,gc=info:file=chapters/ch11-allocation/evidence/runs/ch11-20261103-01/string-no-dedup.log' -cp code/chapters/ch11-allocation/target/classes org.example.jvminternals.ch11.StringJourney
-"$task_jdk/bin/java" -Xms32m -Xmx128m --add-opens java.base/java.lang=ALL-UNNAMED -XX:+UseStringDeduplication -XX:StringDeduplicationAgeThreshold=1 '-Xlog:stringdedup*=debug,gc=info:file=chapters/ch11-allocation/evidence/runs/ch11-20261103-01/string-dedup.log' -cp code/chapters/ch11-allocation/target/classes org.example.jvminternals.ch11.StringJourney
+java -Xms32m -Xmx128m --add-opens java.base/java.lang=ALL-UNNAMED -XX:-UseStringDeduplication "-Xlog:stringdedup*=debug,gc=info:file=${run_dir:?请先创建本次运行目录}/string-no-dedup.log" -cp code/chapters/ch11-allocation/target/classes org.example.jvminternals.ch11.StringJourney
+java -Xms32m -Xmx128m --add-opens java.base/java.lang=ALL-UNNAMED -XX:+UseStringDeduplication -XX:StringDeduplicationAgeThreshold=1 "-Xlog:stringdedup*=debug,gc=info:file=${run_dir:?请先创建本次运行目录}/string-dedup.log" -cp code/chapters/ch11-allocation/target/classes org.example.jvminternals.ch11.StringJourney
 ```
 
 引号避免zsh把星号当作文件匹配。开放java.lang只为此进程的只读教学反射；不修改String内部字段。去重是异步操作，两次请求后未出现也应记录实际结果，不能循环施压追求预设现象。字符串包装身份与内容数组共享分别观察。

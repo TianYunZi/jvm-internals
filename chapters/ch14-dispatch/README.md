@@ -2,6 +2,12 @@
 
 Java开发工具包（Java Development Kit，JDK）25.0.5.0.2、HotSpot、macOS AArch64；工具显式选用下列目录。源码位于 code/chapters/ch14-dispatch/src/main/java，页面阅读副本为[sources.html](sources.html)。
 
+<h2 id="first-run">第一次跟读</h2>
+
+在项目根目录执行以下各节命令。新开的终端也先按[附录 F 的 Java 25 环境设置](../../appendices/f-environments/appendix.html#sec-f-java25)确认 `java -version` 和 `mvn -version` 都使用 25。
+
+先读“单接收者”“四接收者”两段和最后的结果。再在编译日志搜索 `DispatchJourney::call`，区分程序输出与编译器对同一调用点的记录。
+
 ## 示例与授权
 
 CH14-E01 DispatchJourney：普通四种调用与接收者分布观察；100000＋200000次，单线程、64兆二进制字节（mebibyte，MiB）堆，未计时、正常结束。
@@ -11,10 +17,10 @@ CH14-E01 DispatchJourney：普通四种调用与接收者分布观察；100000�
 ## 完整命令
 
 ```sh
-export JAVA_HOME=/opt/homebrew/Cellar/openjdk@25/25.0.5.0.2/libexec/openjdk.jdk/Contents/Home
-export PATH="$JAVA_HOME/bin:/opt/homebrew/bin:$PATH"
 mvn -f code/pom.xml -B -ntp -pl :ch14-dispatch -am compile
-java -Xms16m -Xmx64m -Xbatch -XX:+UnlockDiagnosticVMOptions -XX:+LogCompilation -XX:LogFile=chapters/ch14-dispatch/evidence/runs/ch14-20261103-01/compilation.xml -XX:+PrintCompilation -XX:+PrintInlining '-XX:CompileCommand=dontinline,org.example.jvminternals.ch14.DispatchJourney::call' '-XX:CompileCommand=print,org.example.jvminternals.ch14.DispatchJourney::call' -cp code/chapters/ch14-dispatch/target/classes org.example.jvminternals.ch14.DispatchJourney
+run_dir=$(mktemp -d code/chapters/ch14-dispatch/target/run.XXXXXX)
+printf '本次输出目录 %s\n' "$run_dir"
+java -Xms16m -Xmx64m -Xbatch -XX:+UnlockDiagnosticVMOptions -XX:+LogCompilation "-XX:LogFile=${run_dir:?请先创建本次运行目录}/compilation.xml" -XX:+PrintCompilation -XX:+PrintInlining '-XX:CompileCommand=dontinline,org.example.jvminternals.ch14.DispatchJourney::call' '-XX:CompileCommand=print,org.example.jvminternals.ch14.DispatchJourney::call' -cp code/chapters/ch14-dispatch/target/classes org.example.jvminternals.ch14.DispatchJourney
 javap -c -v -p -classpath code/chapters/ch14-dispatch/target/classes org.example.jvminternals.ch14.DispatchJourney 'org.example.jvminternals.ch14.DispatchJourney$First'
 ```
 

@@ -66,3 +66,7 @@ E01 为贯穿教学程序 ProgramJourney，源文件在 `src/main/java/org/examp
 | sec-1-5-1 | CH01-F03 | Mermaid图源及同源矢量导出 | figures/ch01-f03-lifecycle.mmd；figures/ch01-f03-lifecycle.svg |
 
 本章软件关系／流程／交互图已补齐Mermaid维护源并重新导出；当前图、三视口和正式正文打印已实读。第5章另补实际栈槽矢量并修复图表打印续页。代码文本、教学源码与运行输入未改；历史实验不重跑。详细分类、修订、页面与打印证据见[公共P11审计](../../执行记录/evidence/p11-20261103/内容与交付审计.md)和[页面与离线验收](../../执行记录/evidence/p11-20261103/页面与离线验收.md)。当前适用C06／C07／C08达到最终范围；补充环境边界沿原记录。
+
+## 2026 年 12 月 2 日运行说明修订
+
+首次运行采用[公共 Java 25 环境](../../appendices/f-environments/appendix.html#sec-f-java25)。从排除旧编译产物的副本执行新命令，构建通过，程序依次出现工作线程就绪、主入口返回与关闭钩子。类加载日志落入新建的章节运行目录。[修订运行页](README.html#first-run)

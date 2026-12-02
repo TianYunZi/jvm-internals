@@ -2,6 +2,12 @@
 
 Java开发工具包（Java Development Kit，JDK）25.0.5.0.2、HotSpot、macOS AArch64；工具显式选用下列目录。源码位于 code/chapters/ch18-deoptimization/src/main/java，页面阅读副本为[sources.html](sources.html)。
 
+<h2 id="first-run">第一次跟读</h2>
+
+在项目根目录执行以下各节命令。新开的终端也先按[附录 F 的 Java 25 环境设置](../../appendices/f-environments/appendix.html#sec-f-java25)确认 `java -version` 和 `mvn -version` 都使用 25。
+
+先在程序输出确认“更换接收者”和“正常结束”。再到事件输出中找 `RecoveryJourney.evaluate` 同一事件内的 `class_check` 与 `maybe_recompile`。
+
 ## 示例与授权
 
 CH18-E01 RecoveryJourney.evaluate：100000次局部接收者后50000次发布接收者；CH18-E02 longLoop：单次3000000轮；均单线程、64兆二进制字节（mebibyte，MiB）堆，无计时、测试或故障耗尽。
@@ -11,11 +17,11 @@ CH18-E01 RecoveryJourney.evaluate：100000次局部接收者后50000次发布接
 ## 完整命令
 
 ```sh
-export JAVA_HOME=/opt/homebrew/Cellar/openjdk@25/25.0.5.0.2/libexec/openjdk.jdk/Contents/Home
-export PATH="$JAVA_HOME/bin:/opt/homebrew/bin:$PATH"
 mvn -f code/pom.xml -B -ntp -pl :ch18-deoptimization -am compile
-java -Xms16m -Xmx64m -Xbatch -XX:+UnlockDiagnosticVMOptions -XX:+LogCompilation -XX:LogFile=chapters/ch18-deoptimization/evidence/runs/ch18-20261103-01/compilation.xml -XX:+PrintCompilation -XX:+PrintInlining '-XX:CompileCommand=dontinline,org.example.jvminternals.ch18.RecoveryJourney::evaluate' '-XX:CompileCommand=dontinline,org.example.jvminternals.ch18.RecoveryJourney::longLoop' -XX:StartFlightRecording=filename=chapters/ch18-deoptimization/evidence/runs/ch18-20261103-01/recovery.jfr,settings=profile,dumponexit=true -cp code/chapters/ch18-deoptimization/target/classes org.example.jvminternals.ch18.RecoveryJourney
-jfr print --events jdk.Deoptimization chapters/ch18-deoptimization/evidence/runs/ch18-20261103-01/recovery.jfr
+run_dir=$(mktemp -d code/chapters/ch18-deoptimization/target/run.XXXXXX)
+printf '本次输出目录 %s\n' "$run_dir"
+java -Xms16m -Xmx64m -Xbatch -XX:+UnlockDiagnosticVMOptions -XX:+LogCompilation "-XX:LogFile=${run_dir:?请先创建本次运行目录}/compilation.xml" -XX:+PrintCompilation -XX:+PrintInlining '-XX:CompileCommand=dontinline,org.example.jvminternals.ch18.RecoveryJourney::evaluate' '-XX:CompileCommand=dontinline,org.example.jvminternals.ch18.RecoveryJourney::longLoop' "-XX:StartFlightRecording=filename=${run_dir:?请先创建本次运行目录}/recovery.jfr,settings=profile,dumponexit=true" -cp code/chapters/ch18-deoptimization/target/classes org.example.jvminternals.ch18.RecoveryJourney
+jfr print --events jdk.Deoptimization "${run_dir:?请先创建本次运行目录}/recovery.jfr"
 javap -c -v -p -classpath code/chapters/ch18-deoptimization/target/classes org.example.jvminternals.ch18.RecoveryJourney
 ```
 

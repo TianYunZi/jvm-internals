@@ -57,3 +57,7 @@ chapter.html为唯一正式正文；sources.html为正式源码阅读副本。RE
 完整编译日志原输出为本目录compilation.xml（约7MiB）及stdout.txt（约2.1MiB），采集后原样移入项目artifacts/ch18-20261103-01；当前精选为compilation-selected.txt与stdout-selected.txt，原始文件和飞行记录摘要见input-sha256.txt。逐对象物化未直接追踪，正文明确以源码解释；未主动填满代码缓存，未实测purge时刻。两实现预先创建，不能归因新类加载。
 
 本章C01—C08已完成。当前页面与打印依据见evidence/browser/记录.md；Shiki版本、44个片段的文本复制核对及共用代码样式阅读见[Shiki验收](../../执行记录/evidence/p05-20261103/Shiki验收.md)，篇级出口见[完成验收](../../执行记录/evidence/p05-20261103/完成验收.md)。后续按上述跨章职责承接，不重跑当前充分的编译与观察。更新时间：2026-11-03，Asia/Shanghai。
+
+## 2026 年 12 月 2 日去优化跟读入口
+
+在证据段先读一个已捕获的事件。按新运行命令取得的记录在 `RecoveryJourney.evaluate` 中再次显示 `class_check` 和 `maybe_recompile`。后续可再按编译编号解释失效和重新编译。[证据与复做](chapter.html#observe)
