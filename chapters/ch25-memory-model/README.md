@@ -2,6 +2,12 @@
 
 Java开发工具包（Java Development Kit，JDK）25.0.5.0.2，HotSpot、macOS AArch64。容量单位采用兆二进制字节（mebibyte，MiB），每个教学进程堆上限128 MiB。
 
+<h2 id="first-run">第一次跟读</h2>
+
+在项目根目录执行以下各节命令。新开的终端也先按[附录 F 的 Java 25 环境设置](../../appendices/f-environments/appendix.html#sec-f-java25)确认 `java -version` 和 `mvn -version` 都使用 25。
+
+先看 `payload=42 final=7`，再看 `count=2 ready=true`。把这两行对回代码的发布和收尾动作，理解一次运行怎样对应外部可见结果。
+
 ## 示例、性质与边界
 
 CH25-E01：PublicationJourney，包org.example.jvminternals.ch25。正式源码在code/chapters/ch25-memory-model/src/main/java，阅读副本从正式文件生成；用户“执行P07”授权普通教学源码与有界观察，无测试、断言、并发压力或性能基准。
@@ -10,11 +16,9 @@ CH25-E01：PublicationJourney，包org.example.jvminternals.ch25。正式源码�
 
 ## 可复制命令
 
-在项目根目录执行。先编译普通示例；预览模块与本地编译只在各自命令中显式选择。命令运行按顺序等待本轮进程结束。新运行输出放target，保留本轮精选证据。
+在项目根目录执行。先编译普通示例；预览模块与本地编译只在各自命令中显式选择。命令运行按顺序等待本轮进程结束。生成文件的位置见下列命令。
 
 ```bash
-export JAVA_HOME=/opt/homebrew/Cellar/openjdk@25/25.0.5.0.2/libexec/openjdk.jdk/Contents/Home
-export PATH="$JAVA_HOME/bin:/opt/homebrew/bin:$PATH"
 mvn -f code/pom.xml -B -ntp -pl :ch25-memory-model -am compile
 java -Xmx128m -cp code/chapters/ch25-memory-model/target/classes org.example.jvminternals.ch25.PublicationJourney
 javap -c -p -classpath code/chapters/ch25-memory-model/target/classes org.example.jvminternals.ch25.PublicationJourney

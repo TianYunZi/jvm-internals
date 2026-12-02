@@ -10,13 +10,26 @@
 <a class="skip-link" href="#reading">跳到阅读目录</a>
 <header class="book-header">Java 虚拟机原理</header>
 <main class="home" id="reading">
-  <p class="eyebrow">原理 · 源码 · 图解 · 证据</p>
   <h1>从类文件到运行时</h1>
   <p class="lead">以 Java 虚拟机（Java Virtual Machine，JVM）的运行机制为线索，理解程序如何被加载、执行、优化、暂停与回收。</p>
-  <p>本书面向具备 Java 编程基础、了解线程与集合的读者。技术基线为 Java 开发工具包（Java Development Kit，JDK）25 与 OpenJDK HotSpot；规范、具体实现和本机观察分别说明。</p>
-  <p>可从<a href="chapters/ch01-architecture/chapter.html">第 1 章贯穿程序</a>开始，沿第一篇建立运行和源码观察方法，再在第二篇追踪类文件、验证、身份、初始化与元数据存活，进入第三篇理解进程内存、对象布局、分配和本地资源所有权，再沿第四篇追踪调用、编译、优化与恢复，并在第五篇连接安全点、屏障与各收集器的实际工作，继而在第六篇依据同步关系解释线程、监视器、虚拟线程与任务作用域，再在第七篇分析启动共享、缓存训练和本地资源边界，最后在第八篇串联诊断接口、事件时间线、故障推理与性能口径。也可从<a href="chapters/ch04-classfile/chapter.html">第 4 章类文件样章</a>独立阅读。全书由八篇、三十六章与六个附录组成，可按章顺读，也可沿附录中的路线阅读。</p>
-  <div class="note"><p>本轮示例使用 Homebrew OpenJDK 25.0.5.0.2，macOS AArch64。书内必要图文和代码片段支持本地离线阅读；外部规范与源码链接用于追溯。普通构建见<a href="chapters/ch04-classfile/README.html">第 4 章运行说明</a>；含布局章的聚合构建先按<a href="chapters/ch10-object-layout/README.html">第 10 章说明</a>安装随书固定布局工具。</p></div>
-  <nav aria-label="分篇导航"><p><a href="#part-1">运行基础</a> · <a href="#part-2">类与类型</a> · <a href="#part-3">内存与对象</a> · <a href="#part-4">执行与编译</a> · <a href="#part-5">垃圾收集</a> · <a href="#part-6">并发与线程</a> · <a href="#part-7">启动与本地边界</a> · <a href="#part-8">观测与实践</a></p></nav>
+  <nav class="reading-start" aria-label="开始阅读">
+    <a href="chapters/ch01-architecture/chapter.html">从第 1 章开始</a>
+    <a href="chapters/ch04-classfile/chapter.html">阅读第 4 章样章</a>
+    <a href="appendices/f-environments/appendix.html#sec-f-java25">配置 Java 25</a>
+  </nav>
+  <p>本书面向具备 Java 编程基础、了解线程与集合的读者。技术基线为 Java 开发工具包（Java Development Kit，JDK）25 与 OpenJDK HotSpot。八篇、三十六章及六个附录均可离线阅读。</p>
+  <nav aria-label="分篇导航">
+    <ul class="part-links">
+      <li><a href="#part-1">运行基础</a></li>
+      <li><a href="#part-2">类与类型</a></li>
+      <li><a href="#part-3">内存与对象</a></li>
+      <li><a href="#part-4">执行与编译</a></li>
+      <li><a href="#part-5">垃圾收集</a></li>
+      <li><a href="#part-6">并发与线程</a></li>
+      <li><a href="#part-7">启动与本地边界</a></li>
+      <li><a href="#part-8">观测与实践</a></li>
+    </ul>
+  </nav>
   <div class="parts">
     <section id="part-1"><h2>第一篇 从 Java 程序到虚拟机</h2><ol>
       <li><a href="chapters/ch01-architecture/chapter.html">JVM 的职责与整体架构</a></li>

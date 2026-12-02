@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>第 1 章 Java 虚拟机的职责与整体架构</title><link rel="stylesheet" href="../../assets/book.css"></head><body>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>第 1 章 Java 虚拟机的职责与整体架构</title><link rel="stylesheet" href="../../assets/book.css"><script defer src="../../assets/book-reading.js"></script></head><body>
 <a class="skip-link" href="#chapter">跳到正文</a><header class="book-header"><a href="../../index.html">Java 虚拟机原理 / 第一篇</a></header><div class="book-layout">
 <nav class="toc" aria-label="本章目录"><strong>第 1 章 · 运行主线</strong><ol><li><a href="#question">从贯穿程序出发</a></li><li><a href="#sec-1-1">1.1 从源码到机器指令</a></li><li><a href="#sec-1-2">1.2 运行环境的分工</a></li><li><a href="#sec-1-3">1.3 子系统协作</a></li><li><a href="#sec-1-4">1.4 规范与可移植性</a></li><li><a href="#sec-1-5">1.5 启动到退出</a></li><li><a href="#review">回顾与思考</a></li><li><a href="#sources">来源与证据</a></li></ol></nav>
 <main id="chapter"><p class="eyebrow">第一篇 · 第 1 章 · Java Virtual Machine（JVM）</p><h1>JVM 的职责与整体架构</h1>
-<p class="lead">一份 Java 源码经过哪些环节，最终成为处理器执行的指令？先建立运行主线，再逐步拆开其中的机制。</p>
+<p class="lead">一份 Java 源码经过哪些环节，最终成为处理器执行的指令？先建立运行主线，再逐步拆开其中的机制。</p><p class="chapter-start"><a href="README.html#first-run">动手跟读</a></p>
 <p>JVM 定义了一台执行类文件的抽象机器。Java 开发工具包（Java Development Kit，JDK）还包含编译器、启动器、标准类库和诊断工具。理解这两个名称的边界，是把源码、运行现象与操作系统联系起来的第一步。</p>
 <p>本章以 Java 平台标准版（Java Platform, Standard Edition，Java SE）25 为规范，以锁定版本的 OpenJDK HotSpot 为实现对象。本次观察来自 Homebrew OpenJDK 25.0.5.0.2、macOS AArch64；不是对其他实现、平台或所有调度顺序的实测。窄屏中的图、表和长代码可在各自区域横向滚动。</p>
 <section id="question"><h2>先看一次正常程序的生命周期</h2>

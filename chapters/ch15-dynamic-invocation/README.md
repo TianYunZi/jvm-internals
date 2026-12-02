@@ -2,6 +2,12 @@
 
 Java开发工具包（Java Development Kit，JDK）25.0.5.0.2、HotSpot、macOS AArch64；工具显式选用下列目录。源码位于 code/chapters/ch15-dynamic-invocation/src/main/java，页面阅读副本为[sources.html](sources.html)。
 
+<h2 id="first-run">第一次跟读</h2>
+
+在项目根目录执行以下各节命令。新开的终端也先按[附录 F 的 Java 25 环境设置](../../appendices/f-environments/appendix.html#sec-f-java25)确认 `java -version` 和 `mvn -version` 都使用 25。
+
+运行后先找“动态调用首次”和“动态调用更新”。两行分别给出初始目标及更新后的目标，再去反汇编查相应调用点。
+
 ## 示例与授权
 
 CH15-E01 DynamicJourney包含句柄、Lambda／拼接及反射／代理；CH15-E02由同一源generateClass生成真实动态调用／常量类。均为普通教学，单线程、少量固定调用、堆128兆二进制字节（mebibyte，MiB），正常结束。
@@ -11,10 +17,10 @@ CH15-E01 DynamicJourney包含句柄、Lambda／拼接及反射／代理；CH15-E
 ## 完整命令
 
 ```sh
-export JAVA_HOME=/opt/homebrew/Cellar/openjdk@25/25.0.5.0.2/libexec/openjdk.jdk/Contents/Home
-export PATH="$JAVA_HOME/bin:/opt/homebrew/bin:$PATH"
 mvn -f code/pom.xml -B -ntp -pl :ch15-dynamic-invocation -am compile
-(cd code && java -Xms16m -Xmx128m -Xlog:class+load=info:file=../chapters/ch15-dynamic-invocation/evidence/runs/ch15-20261103-01/classes.log:uptime,level,tags -cp chapters/ch15-dynamic-invocation/target/classes org.example.jvminternals.ch15.DynamicJourney)
+run_dir=$(mktemp -d "$PWD/code/chapters/ch15-dynamic-invocation/target/run.XXXXXX")
+printf '本次输出目录 %s\n' "$run_dir"
+(cd code && java -Xms16m -Xmx128m "-Xlog:class+load=info:file=${run_dir:?请先创建本次运行目录}/classes.log:uptime,level,tags" -cp chapters/ch15-dynamic-invocation/target/classes org.example.jvminternals.ch15.DynamicJourney)
 javap -c -v -p code/chapters/ch15-dynamic-invocation/target/generated/GeneratedLinkage.class
 javap -c -v -p -classpath code/chapters/ch15-dynamic-invocation/target/classes org.example.jvminternals.ch15.DynamicJourney
 ```

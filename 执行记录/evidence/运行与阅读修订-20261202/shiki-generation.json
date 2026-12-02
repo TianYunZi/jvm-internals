@@ -1,0 +1,3257 @@
+{
+  "version": "4.6.0",
+  "theme": "github-light",
+  "languages": [
+    "java",
+    "bash",
+    "xml",
+    "json",
+    "cpp",
+    "c",
+    "asm"
+  ],
+  "plainTextLanguage": "text",
+  "records": [
+    {
+      "page": "appendices/f-environments/appendix.html",
+      "id": "code-001",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "953babcf3b55f4c7e17d75ca09934ceb18141db6ca88593ffca2d1d1e8966e05"
+    },
+    {
+      "page": "appendices/f-environments/appendix.html",
+      "id": "code-002",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "d6a1ad46a8bcbdfc0aeb25a900c584c3e3fcf0f866b9e9a6112a04e72b1fcc7c"
+    },
+    {
+      "page": "appendices/f-environments/appendix.html",
+      "id": "code-003",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "e087f2e9b3d423a9c0467e684e03c8689331f3ddf0f329da79530c09b4271798"
+    },
+    {
+      "page": "appendices/f-environments/appendix.html",
+      "id": "code-004",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "cb3c206a26c5d5ebfc23af441cbf4a1d7106c344a7665aae9d95559226a1f3dd"
+    },
+    {
+      "page": "appendices/f-environments/appendix.html",
+      "id": "code-005",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "0eb547304658805aad788d320f10bf1f292797b5e6d745a3bf617584da017051"
+    },
+    {
+      "page": "appendices/f-environments/appendix.html",
+      "id": "code-006",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "4baf235dd7b00fb14ae4473942622ceed409dbed554d3f043baaaf9ba4c2f5a2"
+    },
+    {
+      "page": "appendices/f-environments/appendix.html",
+      "id": "code-007",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "761fdccf17f6da98f6d28ce5b6152040781ec7b589b3e9c242545f4fde9b6f81"
+    },
+    {
+      "page": "appendices/f-environments/appendix.html",
+      "id": "code-008",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "d28ec4429c0997b6cfc24600da77af959ceb7cd54c916573d51b8793c83c8e20"
+    },
+    {
+      "page": "appendices/f-environments/appendix.html",
+      "id": "code-009",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "5793238ac42b25637a59c27ce620fec8a10dcd8b1fc97cf8d42a1b3612f9ca91"
+    },
+    {
+      "page": "appendices/f-environments/appendix.html",
+      "id": "code-010",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "761fdccf17f6da98f6d28ce5b6152040781ec7b589b3e9c242545f4fde9b6f81"
+    },
+    {
+      "page": "appendices/f-environments/appendix.html",
+      "id": "code-011",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "91e32e7c7446da0e17ef5bc0a3a783065c4476613ea4a7c24dee14aa889c6ddd"
+    },
+    {
+      "page": "chapters/ch02-computer-basics/chapter.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "block",
+      "sha256": "af9f78d405169e41028a5aa271c6814d4ba6dee8c6c8b56dcc23567f60e38b06"
+    },
+    {
+      "page": "chapters/ch02-computer-basics/chapter.html",
+      "id": "code-002",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "25e9f5a3f6f7eb523add9829e350c726b03cf67646cb8983442fd1ec972eafd2"
+    },
+    {
+      "page": "chapters/ch02-computer-basics/chapter.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "6527c9361a2f469c5275afcb5d06e53013367cd231995de13dc7218711388382"
+    },
+    {
+      "page": "chapters/ch02-computer-basics/chapter.html",
+      "id": "code-004",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "cb67f4c5ae6d05fbf271482cf8d8b847fba12f4dbf8c2b789bca9b650e3cefb7"
+    },
+    {
+      "page": "chapters/ch02-computer-basics/chapter.html",
+      "id": "code-005",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "ec3612f7532c97b43c8fdd095dcecd68dcbb27f5a8d129b8722c706a21fef1ed"
+    },
+    {
+      "page": "chapters/ch02-computer-basics/chapter.html",
+      "id": "code-006",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "3760b58d893e2fc55e2f42d0130d7a89dce6970672050a79340868d474ca7d4a"
+    },
+    {
+      "page": "chapters/ch02-computer-basics/chapter.html",
+      "id": "code-007",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "cf92d852bc748e22842bec35e78176645388884da2643a5fe1dcdd7f0718f95d"
+    },
+    {
+      "page": "chapters/ch02-computer-basics/chapter.html",
+      "id": "code-008",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9e725278aa9db8c65e110ed5157ebf41f010dabcc7b163aed696f3915a74322a"
+    },
+    {
+      "page": "chapters/ch02-computer-basics/chapter.html",
+      "id": "code-009",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "c4c035571e2a96d4ce1c467c32a866d8e0e3226083e89bab72e3a09a7f07a201"
+    },
+    {
+      "page": "chapters/ch02-computer-basics/chapter.html",
+      "id": "code-010",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9a28cbfaf271bc2dcfc7142f739445d8dc755b1e465b399ad96ba02e87fc9927"
+    },
+    {
+      "page": "chapters/ch02-computer-basics/chapter.html",
+      "id": "code-011",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "71062ce505b2ed82f8eb14a7b7cf60668cbb3ece0b8088bedd1d07c2ef5b15db"
+    },
+    {
+      "page": "chapters/ch02-computer-basics/chapter.html",
+      "id": "code-012",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "ecbb986756df6945aa1f37ba6e481e698e8b16aa4dcd2e02f0cc26938d74bacf"
+    },
+    {
+      "page": "chapters/ch02-computer-basics/chapter.html",
+      "id": "code-013",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "b1242a2af493ba085144a6dfa6969ffadd008dd204b7ff73f4e35a2792feb402"
+    },
+    {
+      "page": "chapters/ch02-computer-basics/chapter.html",
+      "id": "code-014",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "6bc82bf0491a7a6a09c8871ca8e27442e74fc2b1bcd49075d9e77e0bd208a8fb"
+    },
+    {
+      "page": "chapters/ch02-computer-basics/chapter.html",
+      "id": "code-015",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "d0789d9182650a006729b9e70dc5ad8c5ecac2ad32b2629eaf1a799f24a83205"
+    },
+    {
+      "page": "chapters/ch02-computer-basics/chapter.html",
+      "id": "code-016",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "241c9ecbb7f35844da7c633b92977529c65a379f3609ce438ff568465007f71e"
+    },
+    {
+      "page": "chapters/ch02-computer-basics/chapter.html",
+      "id": "code-017",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "52bc4cc8c09031b5da6e13cc715c49a452330e1201edbcf9eddb857e0311f1ce"
+    },
+    {
+      "page": "chapters/ch02-computer-basics/chapter.html",
+      "id": "code-018",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f839161355091fcd9e33f571e0b11c60217a5009f9973e769c13d7858db162cc"
+    },
+    {
+      "page": "chapters/ch02-computer-basics/chapter.html",
+      "id": "code-019",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "cc962289af2873dd6dad32931554372a7d2d2de5bd5859c8265eb58b5197a88e"
+    },
+    {
+      "page": "chapters/ch02-computer-basics/chapter.html",
+      "id": "code-020",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "6527c9361a2f469c5275afcb5d06e53013367cd231995de13dc7218711388382"
+    },
+    {
+      "page": "chapters/ch02-computer-basics/chapter.html",
+      "id": "code-021",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9e725278aa9db8c65e110ed5157ebf41f010dabcc7b163aed696f3915a74322a"
+    },
+    {
+      "page": "chapters/ch02-computer-basics/chapter.html",
+      "id": "code-022",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "ec3612f7532c97b43c8fdd095dcecd68dcbb27f5a8d129b8722c706a21fef1ed"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-001",
+      "language": "java",
+      "kind": "block",
+      "sha256": "435fe5bb46c0708627e79f23b097ed1808baf94de8de197aaabe875d516f2c89"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "block",
+      "sha256": "6761c6f05473cb0ddb6fdcc28d2f8496272ef7ef6d9e05bbb7c40eb3921caace"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "block",
+      "sha256": "652c76cdf5ad8784a4af19e0fafddc81075dcc0d0d7165a6f95991ca377f8dab"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-004",
+      "language": "java",
+      "kind": "block",
+      "sha256": "ecb6f8d4361bfa75a1b4227e682d9701c386dd4258a7372d1c0317598909d168"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-005",
+      "language": "text",
+      "kind": "block",
+      "sha256": "2ea3cfb88e1ce60ceceec7482955fb5c37616f37b598ff58e18adbdddbce3301"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-006",
+      "language": "text",
+      "kind": "block",
+      "sha256": "3a94246ff2bb4259051531432af4cb25bd7d563f2e3de4ce7e9d8470861bc88e"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-007",
+      "language": "java",
+      "kind": "block",
+      "sha256": "523f771d5336e096c0e93e53acfbb0b8a2402e3b39ba7d68b551ea535bd43dd4"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-008",
+      "language": "java",
+      "kind": "block",
+      "sha256": "eb5a009af85ab968cf3912cbcac1b0c7ab486257ec20d241dec8cccdda8573f3"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-009",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "4db7e8f2a8e219ecdde700f08e0102a017533377eea7e1ed19fc4161b80e61fc"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-010",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "4c73e487e0db40c74ce7b04237ff941073c638389e48dc5c48ebe7b876d84b4e"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-011",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "dd6402c044a93980a96ca7c36b2ae10e8cb94c1ad0e7a9818f98e9a7eb6bf3e6"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-012",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "cb3c206a26c5d5ebfc23af441cbf4a1d7106c344a7665aae9d95559226a1f3dd"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-013",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "79eb1d4d2892120df5e5e2224475443de3c8b0da6381181a06c41d87af6fef52"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-014",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "e632b7095b0bf32c260fa4c539e9fd7b852d0de454e9be26f24d0d6f91d069d3"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-015",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "bd82cf16699be29ec05cbb763199c12f0dced428dde8381dbdd31c1d5dd0e8d4"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-016",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "e632b7095b0bf32c260fa4c539e9fd7b852d0de454e9be26f24d0d6f91d069d3"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-017",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f1a73e2204a114077f988c9da98d7f8b604ab250496f25aeb3cbd153f5369c83"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-018",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "340f463033e0fd5ddeabb922df4d4f1b5747494d0f5ed9894f13b6e13ca831f5"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-019",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "bb82030dbc2bcaba32a90bf2e207a84a856fc5f033b77c480836ab6f77f40f19"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-020",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "6ca202c88e549dff68c09bfafbfc60b2fac074debc1e6777e9ba4b6c703ed114"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-021",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "e9c981a479986215bab0bf6c32efefa14852534b138c3509d8369edd510363da"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-022",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "3be7a505483c0050243c5cbad4700da13925aa4137a55e9e33efd8bc4d05850f"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-023",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9a069651e33c537efdc091dc8ef242ba2d569340755c4082ac217543c77eaf4b"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-024",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "797d5b9022fd9095e2dbe13b0524b78a76ff3e1db41f8e8d53a7cfe3df19477e"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-025",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "5031a215b6f8523552b9f00d8e993a9c8de38ce3d14d0ac39fe7ea06a65beec6"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-026",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "abab9a97529ef40561d1363e4b406f76f6831d9dc1f706f1971b38ecae533ffa"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-027",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "abab9a97529ef40561d1363e4b406f76f6831d9dc1f706f1971b38ecae533ffa"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-028",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "e7ca6c1d088129ed0f2153160eecdf019630707d9ff2412b791d91d088680194"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-029",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "340f463033e0fd5ddeabb922df4d4f1b5747494d0f5ed9894f13b6e13ca831f5"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-030",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "b2d7da50ce9ad432c1ac5febf709d834a84db529b7acf0fa69d7d3f8ae6b7e81"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-031",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "d411e0359eba8b3ca75c07e90b27c383dc5d675ebd60de804af3c090de2c39bf"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-032",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "a6987bbe2f9d67ee8631699c5d2781c7805fac255a3a8c7458914b5dbfc489fb"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-033",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9484a8f90e94f0993d7b6214fce51d676bc5771bda754018d8d2d565594dcc22"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-034",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "953d1c3999b96c234f0d3ef0071d761e6af4d27163c42b870faef7590c90683b"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-035",
+      "language": "cpp",
+      "kind": "inline",
+      "sha256": "d534ec2cf3b7e76f4993baeee308402df5f95a10e07af52a31fbf9082e87f23d"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-036",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "4c2029f3f4e7368d8188f98bd8f0f3316e0b367194654e1095d367e7aab2e783"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-037",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "27d6c9467f2237b3c572c9b6d78b1273efcb74d77c7bb9a6660d2722a6e47696"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-038",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "dd6402c044a93980a96ca7c36b2ae10e8cb94c1ad0e7a9818f98e9a7eb6bf3e6"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-039",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "4f3a9bd003974a5ed8c9ad65d4aeda3b8a0db6fd903e36e83a3a950624b09bbd"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-040",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "3ab5d2f222a5de63fba45616251d98a290c2d8e8119f364345e1462a4395324b"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-041",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f784b17d3b69abfb33ad07ae39323368e41359c69991c3d96504f119ee087901"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-042",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "62a6da8735c18e2d66fe5de3dc5440252a1da49e3cbaa7c1d2d5068ad73ffba0"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-043",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "fc66f021c67d064c1490a12b5a4d4d2f5167ca692a16ca12f1f3a4cda29a6fa9"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-044",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "2ce06a9e7f8c3e6bf85a6067d0b220fb0ad03de983053942a90c43e73ec76f89"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-045",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "dd06fdaff38dc9bc9f356866e1b162607208d8e67048e328ebf0cb32b2043c27"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-046",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "ccc73f58fe138e100a2b73d881fe5cd9948ce21fa61a4798b3d29e297f60b514"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-047",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "b2ef230e7f4f315a28cdcc863028da31f7110f3209feb76e76fed0f37b3d8580"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-048",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "3c37c181a52bb3900c24197432b63ed68be85016043a6b379beb7a718b59e610"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-049",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9da7bac016db63662f56b5e949a0078010ee954f3f4a076a2c22ae5817207877"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-050",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "28f5b604679c72b793138929ca08b35cf1d8cfb41ccd147aa146872bfe64e3ba"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-051",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "c92118c1f27ac5b17c75bce50e71823af564f891d2625ee49b455fcdd1b9115b"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-052",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "2f485d5ba3ab9e7dafecc4534e1eb4fdd6a7914e9702519f1912dd51383ec593"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-053",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "da8c82d5d4030588e2a67b1a25ad09d678e03e02b7d22a6f7b214e880ccb0c1c"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-054",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "cd42404d52ad55ccfa9aca4adc828aa5800ad9d385a0671fbcbf724118320619"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-055",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9da7bac016db63662f56b5e949a0078010ee954f3f4a076a2c22ae5817207877"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-056",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f1a73e2204a114077f988c9da98d7f8b604ab250496f25aeb3cbd153f5369c83"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-057",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "cf71de672b6550f0fe2077b1e5b666ca53431e681c534728659679f20ea55892"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-058",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "81ed26c2726c021ad5aed13e42a9b9f7727c14ff804e3dbf2205d5c626b23e93"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-059",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "81e9491e1444a67173721a07e68dc87ccf2e521bd4acf424b7399b0a7fa215e8"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-060",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "38119c94db9f31c1d590cec845f8a76b25cf28e6f3788b88fbfb362b58f638f5"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-061",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f1a73e2204a114077f988c9da98d7f8b604ab250496f25aeb3cbd153f5369c83"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-062",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "e632b7095b0bf32c260fa4c539e9fd7b852d0de454e9be26f24d0d6f91d069d3"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-063",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "0d6fda019c2504de9240206f3a7936e49a1190354fb65f8e1c171683b476d2cf"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-064",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "e3304a5e2a3dce5ca0ae54b95c1836191da74b9fd0bccfc067dc86a252dad10c"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-065",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "340f463033e0fd5ddeabb922df4d4f1b5747494d0f5ed9894f13b6e13ca831f5"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-066",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "ac724ac949c7f09e945dddd0d22321990511972dddbe8afeb7c3403e03846024"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-067",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "fc8c37d1850638cdf7ad86c747b43d1815cd0e52008d1286545f250f7e2749fb"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-068",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "fc66f021c67d064c1490a12b5a4d4d2f5167ca692a16ca12f1f3a4cda29a6fa9"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-069",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "2ce06a9e7f8c3e6bf85a6067d0b220fb0ad03de983053942a90c43e73ec76f89"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-070",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "340f463033e0fd5ddeabb922df4d4f1b5747494d0f5ed9894f13b6e13ca831f5"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-071",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "a2df87f8c7a0093ca5197b420d39fc8f8711b943f82c891b76ac25a94aed80f3"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-072",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "1eb79602411ef02cf6fe117897015fff89f80face4eccd50425c45149b148408"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-073",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "e08f33d18f222dd4fe59241f5ed2426f52379897262be459a157b6901aefb111"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-074",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "d5eacdb9fc41ee0cf800e6c3dcefed9f0b7b4769e20f057f4f2541f88f66bbc9"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-075",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "c466f17a4d036bd0e9a86c1477330db0c34020285b5c6c08e5b14a0b7f9bc68e"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-076",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9f925cdc4feedda4d9ae06f2e1b476680f4781ac2e0fb95fcc819be70328453d"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-077",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "09e1c4efb1b844b30a2d8d7697d021bfcabbabd06d8a7bc9b38e53ef65807910"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-078",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "dcad552bb3e59d039b464cc8f5d5d1cfaf7e75d00110bf29b67be9483a2a8755"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-079",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "dc7081b5856032e4f1076f3fe4ca6b830f0a6ee9d58d9151bcea4e269a12089f"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-080",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "d99e628320b85eba54116be257e8940ac9c4a9e79ead61136ee3233fb5cdeb29"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-081",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f1730b3113de1be9e06804fb45aae2a76921b6bc9e2dca8da448c3cebf0fa0a7"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-082",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "ce1ee090b5d931a6d242b9afb2bde73f570603408206a1d149d910fc502cde52"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-083",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "23a2f52d5bdd85976c24e277d17fb92352c5c5cc1d1ceb8cb657e77a45819b71"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-084",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "493ffe9e4446e0cae407f96b0af0ef7a6517b52fd5d122b7f2c8da3e920f24ff"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-085",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "c901a9f8c760b70fa68e57d40ec2770cf58a5ddec532d781b2856edabb9dc7db"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-086",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "ecc85270e302ed7e08119122b0cd2b96829a0345169bafd2f8f82e8d00e0640d"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-087",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "09fc96082d34c2dfc1295d92073b5ea1dc8ef8da95f14dfded011ffb96d3e54b"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-088",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "bfdd510698ef3ccbf17f2c67fc47790e1ba72894fb74fe284bbc136b47ef73e6"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-089",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "d3d101b7b17a747f7dd39c601dc9658f5404924e774110be02c7b8f6bce6e0d0"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-090",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "ee8a8e3c3d1cded54843e2b0d37ca37850d6fba4889acb1e5825e30a00d4b3d2"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-091",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "d1912e0813a33cc8aaf109895e512b97d7cd74d883c856207fa695c20e807af1"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-092",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "4c73e487e0db40c74ce7b04237ff941073c638389e48dc5c48ebe7b876d84b4e"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-093",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "4a9f2924e53651c9333eb481fcc7beb33983ebce9df5d6ba09a9707e9e25d895"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-094",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "e27e9564a9aef619a94a60fac853d3c778948ee8f5d135b6f42a769a62fc5364"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-095",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "16d530752906a95f5764582239f6d2df020c6445bd82c60a4b0bd57a06189993"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-096",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "bed527081ba69081a27c1e7c85f3d157bf49881697c7ba3f137f1618244bd1a5"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-097",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9f65506204bbbb05f0a033f20565a903ba71d34444a151e07e71c37e0590b272"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-098",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "e8229d2240838187d54b024ee95db0822b464fd37af1ee7c21210b7604b5edcb"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-099",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "30c471f6aafbca7085640653eeef555e85eb0df1602c98a662814c27767d1188"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-100",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "04ac3f8b896f1849688c3b160a2c5d45de767ee5a44bfc23515226ce1e2fe9ff"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-101",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "30c471f6aafbca7085640653eeef555e85eb0df1602c98a662814c27767d1188"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-102",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "00d7071fac19ee40588e14185304241ad7b68814263cd130b4d6c08331bc0ae3"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-103",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "2a1575ccde51b48c7c4bb0c611908022f418dfb5e0730a374530c1d967435909"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-104",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "105981d60ce38d456d06701c1313a2d943c2096eaac2ca1efa1bbc6951d15709"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-105",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "71719292a4dcbe7e67a5e4d318fdf01894d4036e7b560040844523ff1fc39dc1"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-106",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9db9cf298cfae83f39d64095174184b7c2bdb36e3ae80ac1d2db168c0c55618b"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-107",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "ae879dc4b264dbd6815dfdae561aae44d90edc503b28dcca958c02a557e34f73"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-108",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "8f33c32b4b06ec6880bf3f0267f797a9d90f53a53648b5c4237bd2ee34ed1a2e"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-109",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "b83a08fdaa780471d037860c2290ca8285d91d70afd780bbabc24827913f1e12"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-110",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "cd0c5a41560d72caacc200f5a9c46f70cec01ddb104e511901c54648b43e5750"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-111",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "d8e48bef2ab4b1bec993bf951d24050a1c85ed1378d123fdf5f820a8f8292b98"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-112",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "68d57b9da4e7578adb6b906300d282b2b552374753588fd94eccc582741f0c69"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-113",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "4988dec7dcd99eebb454b08e23860468a5ad98cfbd4bd012298d2af92b5f204c"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-114",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "42584bbc91bc362d06d0a40a417920bc31cb36ec8bedf2fa14fb2565cc409489"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-115",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "4c73e487e0db40c74ce7b04237ff941073c638389e48dc5c48ebe7b876d84b4e"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-116",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "04ac3f8b896f1849688c3b160a2c5d45de767ee5a44bfc23515226ce1e2fe9ff"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-117",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "225d39b9053853a32e2a1fe3561985e597923baeafb153e16f8b64d2e0d08436"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-118",
+      "language": "cpp",
+      "kind": "inline",
+      "sha256": "564e7a4d360f655c2eb2e2bf9fa348a31e0a6093dfdc4b1a1032a07163dfdd64"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-119",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "3da623d8220fe568e1273d395478060b29e8d3c57921dafcb2b1efc8f0cda185"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-120",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "cc14b4df310f28f5011c94acf29012444200acef79134ac81b960de5d5bf4ac9"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-121",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "a5074276bca12c199dfc26731add2a376e4b617f3ffe07933a8a53e1113bfc7b"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-122",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "4c73e487e0db40c74ce7b04237ff941073c638389e48dc5c48ebe7b876d84b4e"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-123",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "aff7d00b56394f5a96dca22be6856e0950b37524abb5b2ef434d27981a0586f1"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-124",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "81cd63cfa733db27763c5f25d61452940976a1c5b74c630fbe8c1df559aa5905"
+    },
+    {
+      "page": "chapters/ch04-classfile/chapter.html",
+      "id": "code-125",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "81ed26c2726c021ad5aed13e42a9b9f7727c14ff804e3dbf2205d5c626b23e93"
+    },
+    {
+      "page": "chapters/ch06-classloaders-modules/chapter.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "block",
+      "sha256": "ff14b5d5c288fa0c47e1ff16fd02a2851c76d2ecb0d5b786b3ba5d869003b149"
+    },
+    {
+      "page": "chapters/ch06-classloaders-modules/chapter.html",
+      "id": "code-002",
+      "language": "java",
+      "kind": "block",
+      "sha256": "8b06f9c215a35643081b308a710cdbe25bdded1562841aa3de3ccaa852404f49"
+    },
+    {
+      "page": "chapters/ch06-classloaders-modules/chapter.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "block",
+      "sha256": "831154f46fc6349be637a1f96de9d527abd53190521aa913610ab700058a8660"
+    },
+    {
+      "page": "chapters/ch06-classloaders-modules/chapter.html",
+      "id": "code-004",
+      "language": "java",
+      "kind": "block",
+      "sha256": "0f319c906c8bb5e31ce507cc948008e9a3785d81011ba88e48e74bae9bdd3138"
+    },
+    {
+      "page": "chapters/ch06-classloaders-modules/chapter.html",
+      "id": "code-005",
+      "language": "text",
+      "kind": "block",
+      "sha256": "a2d8a8bc72e74f06ee51b131903a0f43ad2c04edf0189039f59e3e22da59ccfc"
+    },
+    {
+      "page": "chapters/ch06-classloaders-modules/chapter.html",
+      "id": "code-006",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "54d92766d588bfdf28106ec19ebffca43347962ed88e0be2188dac716843a314"
+    },
+    {
+      "page": "chapters/ch06-classloaders-modules/chapter.html",
+      "id": "code-007",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "d294fcce0cc88587843099d85dd805aeef1b09a63b0db1dd3e4dc62a343c1db5"
+    },
+    {
+      "page": "chapters/ch06-classloaders-modules/chapter.html",
+      "id": "code-008",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "a172cedcae47474b615c54d510a5d84a8dea3032e958587430b413538be3f333"
+    },
+    {
+      "page": "chapters/ch06-classloaders-modules/chapter.html",
+      "id": "code-009",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "98cb31e3675511910b0b38d8cc8bf8e63722e2282452b630b40cba80bfed205e"
+    },
+    {
+      "page": "chapters/ch06-classloaders-modules/chapter.html",
+      "id": "code-010",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "1ccda41684917aa1a91b627c747fd8ac9dc1e89eea08c6add0fbf157fbc0d1f8"
+    },
+    {
+      "page": "chapters/ch06-classloaders-modules/chapter.html",
+      "id": "code-011",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "1862acd74fc6e25f37350a0f4ba96d8a77c9113b02fcdd96e3738dc556b3cca0"
+    },
+    {
+      "page": "chapters/ch06-classloaders-modules/chapter.html",
+      "id": "code-012",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "d22e6498ee888c9ba4b674bc1780eba7b05620b7654b59c54ecfd9f6ed924d47"
+    },
+    {
+      "page": "chapters/ch06-classloaders-modules/chapter.html",
+      "id": "code-013",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f480ffb2979d188849ef6ddeb7cefe0aec4406a459adc51df4808a3545d7095c"
+    },
+    {
+      "page": "chapters/ch06-classloaders-modules/chapter.html",
+      "id": "code-014",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "b0268fa71bc6e96caf5ad1007ca8719ad0c66b37fc692d7c2c364259d7c60b97"
+    },
+    {
+      "page": "chapters/ch09-runtime-memory/chapter.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "031597143755a2e186b11399e1e409a75ecea129d2a265c2b6b20b62259df39f"
+    },
+    {
+      "page": "chapters/ch09-runtime-memory/chapter.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "3866b61a2deb1749dfc2049b90baf0c95a52baa880799f7d40e4e8ffa199049b"
+    },
+    {
+      "page": "chapters/ch09-runtime-memory/chapter.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "ea89a4b9bc030bbed935bc3f62637c9204d8cc0e4c25bc963e7eac3d8a0f00f5"
+    },
+    {
+      "page": "chapters/ch09-runtime-memory/chapter.html",
+      "id": "code-004",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "62ed81df1fd1a5b0dd053daf1e374c1e5dc8d085078c5ce56a4f42d094c18cb5"
+    },
+    {
+      "page": "chapters/ch12-native-memory/chapter.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "block",
+      "sha256": "d5015f7cac05b8f2a6f27fd2c41982c49591ae9d14726c56a31f8a60a50d8741"
+    },
+    {
+      "page": "chapters/ch12-native-memory/chapter.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "3ac5cd0af3b3c3afb80c71b8343a7f885157de1423c324b83472848f6c603e7e"
+    },
+    {
+      "page": "chapters/ch12-native-memory/chapter.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "ef19be9187de44fa5778805408042e10467f4db0c0b378e72c4c9dbeb0ff9d2c"
+    },
+    {
+      "page": "chapters/ch12-native-memory/chapter.html",
+      "id": "code-004",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "50f6d0898665022758e75eacf0114764b84ac0b19bb5571c82007f9a373c65e2"
+    },
+    {
+      "page": "chapters/ch12-native-memory/chapter.html",
+      "id": "code-005",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "54ea8597fa7461f74e9d477134d781b87c6a791789fffe9a7c77302b80721afe"
+    },
+    {
+      "page": "chapters/ch12-native-memory/chapter.html",
+      "id": "code-006",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "2919ddd0e1fd1ee2f0bc0d0eb0cf8098b97cea05b9df974f4a102beb08704bae"
+    },
+    {
+      "page": "chapters/ch12-native-memory/chapter.html",
+      "id": "code-007",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f745a15153c4dacf0ea4bbf57265e73283941f8335939b33c693975315cf5916"
+    },
+    {
+      "page": "chapters/ch12-native-memory/chapter.html",
+      "id": "code-008",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "7c9f28e8cfed4a28ee88e934d28a764fe282deeda08f79fe8c24502bf7ee6164"
+    },
+    {
+      "page": "chapters/ch18-deoptimization/chapter.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "3c80a32fdfc032b83ae8f8c9c0604c75f71df7780c69b035e4aeab9c6fe9eeb2"
+    },
+    {
+      "page": "chapters/ch18-deoptimization/chapter.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "edd59b24fd84b95090626bffc9be1f3b24b52cad46287759f83fcadc00debcaf"
+    },
+    {
+      "page": "chapters/ch18-deoptimization/chapter.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "939a23423bd7248505f16904fbeb214873957a6f2f188fe666df0e8d58544bc0"
+    },
+    {
+      "page": "chapters/ch29-scoped-concurrency/chapter.html",
+      "id": "code-001",
+      "language": "java",
+      "kind": "block",
+      "sha256": "efe18788ea5a6664e9ed8795d0e3c27aab7dd71c1fe1583b3f9bf37bcdb5d6ba"
+    },
+    {
+      "page": "chapters/ch29-scoped-concurrency/chapter.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "def4c7890d49957e6dce363f818763671f0657ee63f94f5138e81abef00e3552"
+    },
+    {
+      "page": "chapters/ch29-scoped-concurrency/chapter.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "58393216032be6257784ac0c6a73efb2a084e27b4cfff1e6acee7b7e6ab93b10"
+    },
+    {
+      "page": "chapters/ch29-scoped-concurrency/chapter.html",
+      "id": "code-004",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "58393216032be6257784ac0c6a73efb2a084e27b4cfff1e6acee7b7e6ab93b10"
+    },
+    {
+      "page": "chapters/ch29-scoped-concurrency/chapter.html",
+      "id": "code-005",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "07fb669e9e07d5495d07503eae54c555e0091ec531d867bda0148ab4f0de269d"
+    },
+    {
+      "page": "chapters/ch29-scoped-concurrency/chapter.html",
+      "id": "code-006",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "58393216032be6257784ac0c6a73efb2a084e27b4cfff1e6acee7b7e6ab93b10"
+    },
+    {
+      "page": "chapters/ch29-scoped-concurrency/chapter.html",
+      "id": "code-007",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "310ff200149b44a32f124023d7caba19a1a890763a980606813d3a3d4a085d36"
+    },
+    {
+      "page": "chapters/ch29-scoped-concurrency/chapter.html",
+      "id": "code-008",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "205c3e16c66ff0b845700155d0394219f64e9eb6ed9db9f7758382bb4106eb11"
+    },
+    {
+      "page": "chapters/ch30-startup-sharing/chapter.html",
+      "id": "code-001",
+      "language": "java",
+      "kind": "block",
+      "sha256": "0bff331fdbdebd696cd73a5acd03da359ae681d4c83369fd2c92b68a23688d76"
+    },
+    {
+      "page": "chapters/ch30-startup-sharing/chapter.html",
+      "id": "code-002",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "fd38dd3d5715ad316850cd0d615b9aa8cc103062bd2dc03c5e0326173e00a4bf"
+    },
+    {
+      "page": "chapters/ch32-native-interop/chapter.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "block",
+      "sha256": "416b8f3a50ef22733ed992172d661c4402a5bcc52b7299ac68ff9f10663b2dd2"
+    },
+    {
+      "page": "chapters/ch32-native-interop/chapter.html",
+      "id": "code-002",
+      "language": "c",
+      "kind": "block",
+      "sha256": "eb079a3af3f102eb2eb2312593865a7c2f861e0885219f2eb29308674d8cfb13"
+    },
+    {
+      "page": "chapters/ch32-native-interop/chapter.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "ed877fd0bbadc99a6e36e28f673c6c4b2519969e131a71a664b929f6356c9214"
+    },
+    {
+      "page": "chapters/ch32-native-interop/chapter.html",
+      "id": "code-004",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "6da5786b666a0840ece345a66d77d1d616e2f3159ec5fb0e016a9d3264e2f9e0"
+    },
+    {
+      "page": "chapters/ch32-native-interop/chapter.html",
+      "id": "code-005",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "3b9c358f36f0a31b6ad3e14f309c7cf198ac9246e8316f9ce543d5b19ac02b80"
+    },
+    {
+      "page": "chapters/ch32-native-interop/chapter.html",
+      "id": "code-006",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f6e97f37644ea06cd7a763f8b4996f8f6a402ec1cdfc72738548ef3de97f8247"
+    },
+    {
+      "page": "chapters/ch35-troubleshooting/chapter.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "c5d3dbfc94759ad2ecfcda4ef037721f5b25e6c746c68dc68d5fea2b76f25a6a"
+    },
+    {
+      "page": "chapters/ch35-troubleshooting/chapter.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "ae42896af3787cb1813f0fa7ba46fc9ea623f7c8b80200e30b394eadb83006c9"
+    },
+    {
+      "page": "chapters/ch35-troubleshooting/chapter.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "38a0963a6364b09ad867aa9a66c6d009673c21e182015461da236ec361877f77"
+    },
+    {
+      "page": "chapters/ch01-architecture/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f613bb762bb947da97d3c1c4e602cfc2e46059fc3ec7745d62f2d720b0cfc740"
+    },
+    {
+      "page": "chapters/ch01-architecture/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "b1e3a2f7155108b0e5a54e9362bd1c55933e06a2596401478483b5e26ba3231f"
+    },
+    {
+      "page": "chapters/ch01-architecture/README.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch01-architecture/README.html",
+      "id": "code-004",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch01-architecture/README.html",
+      "id": "code-005",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "913288ac2e575d9f6707226abb36664fe169cb4ee7e999941eb39133aee200e8"
+    },
+    {
+      "page": "chapters/ch01-architecture/README.html",
+      "id": "code-006",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "b2ba419d63aea3298d01c73da1edad88821df443b83c5043c08e79f66e534330"
+    },
+    {
+      "page": "chapters/ch01-architecture/README.html",
+      "id": "code-007",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "8af54aedb9b27614dd63a82c8a7a37f29253eceda97f1c8e7efbfb78944bf952"
+    },
+    {
+      "page": "chapters/ch01-architecture/README.html",
+      "id": "code-008",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "page": "chapters/ch01-architecture/README.html",
+      "id": "code-009",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "d009b409397dfca57f7791a6d94f18301729ccd070a1a561e1aee3bb689be57b"
+    },
+    {
+      "page": "chapters/ch01-architecture/README.html",
+      "id": "code-010",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9e1d1a6c05f9b6ddcac9fe1eabe4fe3a47e465abc15b1d355307104c41119336"
+    },
+    {
+      "page": "chapters/ch01-architecture/README.html",
+      "id": "code-011",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "ffdfec6bcc5d51f592dce616394950fff878ad394ea393db7975088a56b61740"
+    },
+    {
+      "page": "chapters/ch01-architecture/README.html",
+      "id": "code-012",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "d4782e5f340b42e5a9c22771944e757c14159c7b0f9df8e3c793119c4fa8b40c"
+    },
+    {
+      "page": "chapters/ch01-architecture/README.html",
+      "id": "code-013",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "a9c284b5f15e50e53a62d6e160a578773d921355031844e246595c14cf5ab87a"
+    },
+    {
+      "page": "chapters/ch01-architecture/README.html",
+      "id": "code-014",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "aa8bbcf83497e85a969eccde458d6880cf1f5ef824ce91ec95b013c2fd3e6f8a"
+    },
+    {
+      "page": "chapters/ch01-architecture/README.html",
+      "id": "code-015",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "99733344956dde482674bdb7ee44a5a2f203569c8a0a5c7a10284f97cd5d65c8"
+    },
+    {
+      "page": "chapters/ch02-computer-basics/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch02-computer-basics/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch02-computer-basics/README.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "c9cc105432120efe51eeeed7fdd68aa99a4274eb2c6d64ef3a69324e5e3dfea6"
+    },
+    {
+      "page": "chapters/ch02-computer-basics/README.html",
+      "id": "code-004",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "66760fcd2174c89787b82499f81e9206dc478963c57b58b58e257ecf22dcc4be"
+    },
+    {
+      "page": "chapters/ch02-computer-basics/README.html",
+      "id": "code-005",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f839161355091fcd9e33f571e0b11c60217a5009f9973e769c13d7858db162cc"
+    },
+    {
+      "page": "chapters/ch02-computer-basics/README.html",
+      "id": "code-006",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "cc962289af2873dd6dad32931554372a7d2d2de5bd5859c8265eb58b5197a88e"
+    },
+    {
+      "page": "chapters/ch02-computer-basics/README.html",
+      "id": "code-007",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "d27a6cc837a3cf8d9a7fed3c5fd4c0b052d19ea7bc63d88b4af1f886cac4ffa2"
+    },
+    {
+      "page": "chapters/ch02-computer-basics/README.html",
+      "id": "code-008",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "a2e44fe4aa7c794126c78da9b35009cb6c471508449a6494e425c44a16fc91a0"
+    },
+    {
+      "page": "chapters/ch02-computer-basics/README.html",
+      "id": "code-009",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "f5145ac60e8aac75acca48ccc2561f05e3c0b9452fe8a066a31bf4947d233e76"
+    },
+    {
+      "page": "chapters/ch02-computer-basics/README.html",
+      "id": "code-010",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "3b12cc74ea0047f7b94be13e31c5d545162c1e74272f43d81a28db5f15c598ee"
+    },
+    {
+      "page": "chapters/ch03-source-environment/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch03-source-environment/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch03-source-environment/README.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "ffdfec6bcc5d51f592dce616394950fff878ad394ea393db7975088a56b61740"
+    },
+    {
+      "page": "chapters/ch03-source-environment/README.html",
+      "id": "code-004",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "46658a33d617b68536d3f49de0b448ea657bf3d80f29ca0bfab846105c8cfd76"
+    },
+    {
+      "page": "chapters/ch03-source-environment/README.html",
+      "id": "code-005",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "9108828fdee605e884dcfd3d79446ac57fe0541bc31997a5e586e9274b006d5f"
+    },
+    {
+      "page": "chapters/ch03-source-environment/README.html",
+      "id": "code-006",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "87d820047f71d2f100b51c39e7f0118ae1d7635559385b94d1c49fb88e9474ec"
+    },
+    {
+      "page": "chapters/ch03-source-environment/README.html",
+      "id": "code-007",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "106a5842fc5fce6f663176285ed1516dbb1e3d15c05abab12fdca46d60b539b7"
+    },
+    {
+      "page": "chapters/ch03-source-environment/README.html",
+      "id": "code-008",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "87b4ff72193ca25aed4e0d735b2409146082702072e54d36d8bbc66d331f902a"
+    },
+    {
+      "page": "chapters/ch03-source-environment/README.html",
+      "id": "code-009",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "37732c180e392c92127b9dd30f851473831ae4380af2f5481bc1fedf17765212"
+    },
+    {
+      "page": "chapters/ch04-classfile/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch04-classfile/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch04-classfile/README.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "ea35e0241bd5d70976504e9e72614aedf27c6e76ff9e3440efe571e68e09da7a"
+    },
+    {
+      "page": "chapters/ch04-classfile/README.html",
+      "id": "code-004",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "b288bc3368785d1179bdea986aace9a218225dbe42815d752420175ad369f30b"
+    },
+    {
+      "page": "chapters/ch04-classfile/README.html",
+      "id": "code-005",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "d57a7ef78ba73a645a39be4d9640404161f7890e0c466bbf2099ad208efae11c"
+    },
+    {
+      "page": "chapters/ch04-classfile/README.html",
+      "id": "code-006",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "0d6e4079e36703ebd37c00722f5891d28b0e2811dc114b129215123adcce3605"
+    },
+    {
+      "page": "chapters/ch04-classfile/README.html",
+      "id": "code-007",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "0d6e4079e36703ebd37c00722f5891d28b0e2811dc114b129215123adcce3605"
+    },
+    {
+      "page": "chapters/ch04-classfile/README.html",
+      "id": "code-008",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "0d6e4079e36703ebd37c00722f5891d28b0e2811dc114b129215123adcce3605"
+    },
+    {
+      "page": "chapters/ch04-classfile/README.html",
+      "id": "code-009",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "83cffa68bcc8179ac683eae5b0474735ef490e8f2feeb871330c0eef690044bd"
+    },
+    {
+      "page": "chapters/ch04-classfile/README.html",
+      "id": "code-010",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "dd6402c044a93980a96ca7c36b2ae10e8cb94c1ad0e7a9818f98e9a7eb6bf3e6"
+    },
+    {
+      "page": "chapters/ch04-classfile/README.html",
+      "id": "code-011",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "3e934bfb3b301facdb1c3409ee65237dc0447fbcdd9ba9d1cc94c11d954774bb"
+    },
+    {
+      "page": "chapters/ch04-classfile/README.html",
+      "id": "code-012",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "c901a9f8c760b70fa68e57d40ec2770cf58a5ddec532d781b2856edabb9dc7db"
+    },
+    {
+      "page": "chapters/ch04-classfile/README.html",
+      "id": "code-013",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "0fc7b1e595aa72c3d6e682a091be1499c39e34b6a8dcdebe32b222a06e238778"
+    },
+    {
+      "page": "chapters/ch04-classfile/README.html",
+      "id": "code-014",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "839a0df7f09ea4a0e27a8e4fe310944289182c7a28c00fb149530c3a55c51e64"
+    },
+    {
+      "page": "chapters/ch04-classfile/README.html",
+      "id": "code-015",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "aff7d00b56394f5a96dca22be6856e0950b37524abb5b2ef434d27981a0586f1"
+    },
+    {
+      "page": "chapters/ch04-classfile/README.html",
+      "id": "code-016",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "edcbd8058695b190022fc8575db09472b3d563443a0ae4ed17828bbd66e05ac5"
+    },
+    {
+      "page": "chapters/ch04-classfile/README.html",
+      "id": "code-017",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "bd82cf16699be29ec05cbb763199c12f0dced428dde8381dbdd31c1d5dd0e8d4"
+    },
+    {
+      "page": "chapters/ch04-classfile/README.html",
+      "id": "code-018",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "cf71de672b6550f0fe2077b1e5b666ca53431e681c534728659679f20ea55892"
+    },
+    {
+      "page": "chapters/ch04-classfile/README.html",
+      "id": "code-019",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f575267ddfd5e713247d9d0d380418891f566e4248712c72f9284a832244ad82"
+    },
+    {
+      "page": "chapters/ch04-classfile/README.html",
+      "id": "code-020",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "46949335dadfdc7161213d24595d50b3d83bf93b9dbb372d687e8f4051b922e4"
+    },
+    {
+      "page": "chapters/ch04-classfile/README.html",
+      "id": "code-021",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "6085de00ba6367072839d602b1e031b6367ef1f402b161857ebe1a97675989ad"
+    },
+    {
+      "page": "chapters/ch04-classfile/README.html",
+      "id": "code-022",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "c05c3b2165fb57ed0536dc886fa3743235707954345a7f437cb1a1de4c96866c"
+    },
+    {
+      "page": "chapters/ch04-classfile/README.html",
+      "id": "code-023",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "bf9e86c46607cd3a3d09e005948773cb1447750af0ddc21e30b58e50dbd5a796"
+    },
+    {
+      "page": "chapters/ch04-classfile/README.html",
+      "id": "code-024",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "91e32e7c7446da0e17ef5bc0a3a783065c4476613ea4a7c24dee14aa889c6ddd"
+    },
+    {
+      "page": "chapters/ch04-classfile/README.html",
+      "id": "code-025",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "b1e3a2f7155108b0e5a54e9362bd1c55933e06a2596401478483b5e26ba3231f"
+    },
+    {
+      "page": "chapters/ch05-bytecode-verification/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "ce2dbb8e56849125bbb91bfbfe959782d84c76ac3662f82af4868f91345f16d7"
+    },
+    {
+      "page": "chapters/ch05-bytecode-verification/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch05-bytecode-verification/README.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch05-bytecode-verification/README.html",
+      "id": "code-004",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "bd878e92048ccc5d0e6477c46561efb1e06f3b7460fb488bbe0be74466e9119c"
+    },
+    {
+      "page": "chapters/ch05-bytecode-verification/README.html",
+      "id": "code-005",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "a78292526a9e5d069f772909723faf04ed5351d785a040a7991a49f1a5b12aaf"
+    },
+    {
+      "page": "chapters/ch05-bytecode-verification/README.html",
+      "id": "code-006",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "074dc3809febac6e00d8c42ad84269f4c992319795c4560750e25148bdaac511"
+    },
+    {
+      "page": "chapters/ch05-bytecode-verification/README.html",
+      "id": "code-007",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "4c73e487e0db40c74ce7b04237ff941073c638389e48dc5c48ebe7b876d84b4e"
+    },
+    {
+      "page": "chapters/ch05-bytecode-verification/README.html",
+      "id": "code-008",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "0fa95795d2e0e64ddaa8d1d27c58b37c9d07389e381c999ecd2888120780f6e3"
+    },
+    {
+      "page": "chapters/ch05-bytecode-verification/README.html",
+      "id": "code-009",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "aff7d00b56394f5a96dca22be6856e0950b37524abb5b2ef434d27981a0586f1"
+    },
+    {
+      "page": "chapters/ch05-bytecode-verification/README.html",
+      "id": "code-010",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "8f3762d844fd86c6b451f60b761fed087c619a75dfea52ea79cb8ef55be5fe0c"
+    },
+    {
+      "page": "chapters/ch05-bytecode-verification/README.html",
+      "id": "code-011",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "5aae3218b92d2c0931dfe478ddf3a68130b59e607a176f8feb8423566092d9cf"
+    },
+    {
+      "page": "chapters/ch06-classloaders-modules/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch06-classloaders-modules/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch06-classloaders-modules/README.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9cc421e17af3e6a8bc3fc98d1eef8d715fb4c049f767c12bff03ca7e0359304c"
+    },
+    {
+      "page": "chapters/ch06-classloaders-modules/README.html",
+      "id": "code-004",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "e83d1b12d76d4d150f9e3322a36e0a5fc30094037d8aeb64d19e9d571bb0dae9"
+    },
+    {
+      "page": "chapters/ch06-classloaders-modules/README.html",
+      "id": "code-005",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "a66dd67bff535987ae1904fa53a95eca963dcc9ca135408d1ef07e928099ff46"
+    },
+    {
+      "page": "chapters/ch06-classloaders-modules/README.html",
+      "id": "code-006",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "28923167818627fa4a3ba9741aafe158e17ece4f0a7b9abbfe4cac8de4e7670d"
+    },
+    {
+      "page": "chapters/ch06-classloaders-modules/README.html",
+      "id": "code-007",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "d1a2d659bf8c266421b6fac0bbfd069eb65b122880ed2d02469863b91ec7b929"
+    },
+    {
+      "page": "chapters/ch07-linking-initialization/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch07-linking-initialization/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch07-linking-initialization/README.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "5411cdc1b07c4c1fa0f0483ea603ec42350d21017d20d50adcf7357ae7ef8818"
+    },
+    {
+      "page": "chapters/ch07-linking-initialization/README.html",
+      "id": "code-004",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f6b007170e4b2f3785311a9bb30ab214aa33fb8d999559599e68d3df2f863a6e"
+    },
+    {
+      "page": "chapters/ch07-linking-initialization/README.html",
+      "id": "code-005",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "a0e974476da0876cdc2292842d00586a02b25c17fa5deb4300660a0db8994aca"
+    },
+    {
+      "page": "chapters/ch07-linking-initialization/README.html",
+      "id": "code-006",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "7262b0688b18d1ef9d8758a282e8050bf6960b3e39966f93fbba22491eb9cc54"
+    },
+    {
+      "page": "chapters/ch07-linking-initialization/README.html",
+      "id": "code-007",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "4bcc1c6eafa8ad42c0395e54c8a8f7812e1bde4ad4d6f7b915870d987001ffb5"
+    },
+    {
+      "page": "chapters/ch07-linking-initialization/README.html",
+      "id": "code-008",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "849f09c39449635367e3253a1c70430c417d04876d18a1c05c75976a48739706"
+    },
+    {
+      "page": "chapters/ch07-linking-initialization/README.html",
+      "id": "code-009",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "958f580045c0617fcae81d05cfa4f172f5c850a1ea15804630c10c843a161e19"
+    },
+    {
+      "page": "chapters/ch08-type-metadata/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch08-type-metadata/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch08-type-metadata/README.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f49dca2e5e4f5302ed5dbb6790c8afc0190be7d352ef28c14b02bf9fc78c208f"
+    },
+    {
+      "page": "chapters/ch08-type-metadata/README.html",
+      "id": "code-004",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "00579b77b8f4621d5dbd4219bffb26af89e7e3770f978e7cc710ed2ece8c8b10"
+    },
+    {
+      "page": "chapters/ch08-type-metadata/README.html",
+      "id": "code-005",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "f4d0c9d135899bd63a75c9a142aedd77f607a6117b3bf4aba7eea3dd162c9605"
+    },
+    {
+      "page": "chapters/ch09-runtime-memory/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "6c5ab25a71e1eecd7436b4e88554214bbf3b3de5ccd1c53a87ab61e3bc3e644c"
+    },
+    {
+      "page": "chapters/ch09-runtime-memory/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch09-runtime-memory/README.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch09-runtime-memory/README.html",
+      "id": "code-004",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "cb67f4c5ae6d05fbf271482cf8d8b847fba12f4dbf8c2b789bca9b650e3cefb7"
+    },
+    {
+      "page": "chapters/ch09-runtime-memory/README.html",
+      "id": "code-005",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f839161355091fcd9e33f571e0b11c60217a5009f9973e769c13d7858db162cc"
+    },
+    {
+      "page": "chapters/ch09-runtime-memory/README.html",
+      "id": "code-006",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "6527c9361a2f469c5275afcb5d06e53013367cd231995de13dc7218711388382"
+    },
+    {
+      "page": "chapters/ch09-runtime-memory/README.html",
+      "id": "code-007",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "3bcf9f2bf07261cf5b1c7b72e8b006666acb662b93c7a572ef352ed9edb21a8b"
+    },
+    {
+      "page": "chapters/ch09-runtime-memory/README.html",
+      "id": "code-008",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "0acf3f3f74b3ff0e7ad637619de2ce38faa74d2bfcf526da27a4ee2344d2399a"
+    },
+    {
+      "page": "chapters/ch10-object-layout/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch10-object-layout/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch10-object-layout/README.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "fb3a4c78856a9fcab772c44697da06906e796d591d668959c706a214b76cf75e"
+    },
+    {
+      "page": "chapters/ch10-object-layout/README.html",
+      "id": "code-004",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "54f116697eb648a1e5fe89e495abe1726988b4d4d9ee3bd99eb74e5915aa2b27"
+    },
+    {
+      "page": "chapters/ch10-object-layout/README.html",
+      "id": "code-005",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "8b09410d619294bb5918ef01f9f8e31cbb49ce41e10b3a267b09ce76df7542f5"
+    },
+    {
+      "page": "chapters/ch11-allocation/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch11-allocation/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch11-allocation/README.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "88fad19f8629b348ce0784dcb8aa2f2b69b357091e420027c6b87679a7e4116b"
+    },
+    {
+      "page": "chapters/ch11-allocation/README.html",
+      "id": "code-004",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "874e6c4e86826c723a99b1a6646832e811bd0bb7df9b12dd0578f00dee431612"
+    },
+    {
+      "page": "chapters/ch11-allocation/README.html",
+      "id": "code-005",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "1f4a9c908c0ba4c8386530f4c2c5b8057fae0015c80f62a1656c3957a1988592"
+    },
+    {
+      "page": "chapters/ch12-native-memory/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch12-native-memory/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch12-native-memory/README.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "431c100dd33add88e51c6e0eb9aacbc3065ca8eb7437a899d8fe81258f19cda4"
+    },
+    {
+      "page": "chapters/ch12-native-memory/README.html",
+      "id": "code-004",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "c343c36dfc1c9d7c3c2a944b50249b73658510705af5b6ee308197c5a43f59c5"
+    },
+    {
+      "page": "chapters/ch12-native-memory/README.html",
+      "id": "code-005",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "07561fc7aca44a6b3c562783babe654eea182a9b9891d6418048858c37ea16ca"
+    },
+    {
+      "page": "chapters/ch12-native-memory/README.html",
+      "id": "code-006",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "a8924d51c7b835fdcf59432056813e0417b373083863395f6a14d32fcadf96ae"
+    },
+    {
+      "page": "chapters/ch12-native-memory/README.html",
+      "id": "code-007",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "1530fddceeb7004be114455220dab50c4b24ea6154cf4017fa001e7451c8f72d"
+    },
+    {
+      "page": "chapters/ch12-native-memory/README.html",
+      "id": "code-008",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "c343c36dfc1c9d7c3c2a944b50249b73658510705af5b6ee308197c5a43f59c5"
+    },
+    {
+      "page": "chapters/ch12-native-memory/README.html",
+      "id": "code-009",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "3280f3257dbd76ceaed2ff9c27f9efea79466b5ce2e6d4e61868c2a1cea16e4e"
+    },
+    {
+      "page": "chapters/ch12-native-memory/README.html",
+      "id": "code-010",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "9e1458ad3eece670e5de97da11edca3a6c9978bfaac36ba6a278cf5a93dc8df3"
+    },
+    {
+      "page": "chapters/ch12-native-memory/README.html",
+      "id": "code-011",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "b7931270621ed026ced819575485765d0ec573593200090155039e0ac6a826a4"
+    },
+    {
+      "page": "chapters/ch12-native-memory/README.html",
+      "id": "code-012",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "d32bfb0b0a1b4293387da01a7c92a995e32312a7bb8ef54a15851d5e238197c3"
+    },
+    {
+      "page": "chapters/ch12-native-memory/README.html",
+      "id": "code-013",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "a0b940ba3851703fe6835b0326b219aa8772afa0a57b8e1c1b8e635a963b1101"
+    },
+    {
+      "page": "chapters/ch12-native-memory/README.html",
+      "id": "code-014",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "cd34325937e0a1048b994c21f48a0585017edac2f34ae2ef60a3e67998a64110"
+    },
+    {
+      "page": "chapters/ch12-native-memory/README.html",
+      "id": "code-015",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "ef4a03ee106988f93a650ada1c00d3d3eeac5d2b9ab165b1045e313ce6906d53"
+    },
+    {
+      "page": "chapters/ch12-native-memory/README.html",
+      "id": "code-016",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "c10e40642a13c0b7b50cc432eea6c41c50a0c4933c68b60e2c25a258f01ee3e8"
+    },
+    {
+      "page": "chapters/ch13-interpreter/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch13-interpreter/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch13-interpreter/README.html",
+      "id": "code-003",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "4bdad564d3802b19eb87a45aacd7c897c7e86b44d1cf1fc4d73cd4510aafb83c"
+    },
+    {
+      "page": "chapters/ch13-interpreter/README.html",
+      "id": "code-004",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "c25732d0cb8bf397888ed8b60d0b28e07d38949dbeaeab5751708e99152c84a5"
+    },
+    {
+      "page": "chapters/ch14-dispatch/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch14-dispatch/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch14-dispatch/README.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "8f8dc44a77efe976e31f861082887ce08c694f8aecc90e5ce42e0cb18236f746"
+    },
+    {
+      "page": "chapters/ch14-dispatch/README.html",
+      "id": "code-004",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "425a6cd80b7e091bc28c8dd0f65b456ad25e985097888a17f5ea4f32fc37ffba"
+    },
+    {
+      "page": "chapters/ch14-dispatch/README.html",
+      "id": "code-005",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "342a21c2c58ccfefbf544f7b6455ba5107856abfe009bcb04d896811a460a7df"
+    },
+    {
+      "page": "chapters/ch15-dynamic-invocation/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch15-dynamic-invocation/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch15-dynamic-invocation/README.html",
+      "id": "code-003",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "36a9f7550fd878d16eb71e4f93c07aa23bf474c26b0da559685dc9e57a87ca8f"
+    },
+    {
+      "page": "chapters/ch15-dynamic-invocation/README.html",
+      "id": "code-004",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "8ed5b11e6899eeb7af50c1cdb95c4272bcec891cced9f89d9850b40e5304cf5d"
+    },
+    {
+      "page": "chapters/ch16-tiered-compilation/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch16-tiered-compilation/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch16-tiered-compilation/README.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "4083be5525740e7e24ecc4e6879f0840a7c8bf449f4de72c2274cbe5369ad1a9"
+    },
+    {
+      "page": "chapters/ch16-tiered-compilation/README.html",
+      "id": "code-004",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "6245e8b523b79be4829d2059c097e40a349bf52578f19653931df2cdbef6e689"
+    },
+    {
+      "page": "chapters/ch16-tiered-compilation/README.html",
+      "id": "code-005",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "db354a621e9ab445952080174d4556af6217b719ba7d0813617863f4d65edb2f"
+    },
+    {
+      "page": "chapters/ch17-compiler-optimizations/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch17-compiler-optimizations/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch17-compiler-optimizations/README.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "513bb1d869e0b64be5f4da94431b7fde83200f38f4a08d313b5a47264e8bdd3a"
+    },
+    {
+      "page": "chapters/ch17-compiler-optimizations/README.html",
+      "id": "code-004",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "5b26fb490fad9f6df522bff8c7a482f2e6145881efa7c9cd5d720466867e5a76"
+    },
+    {
+      "page": "chapters/ch17-compiler-optimizations/README.html",
+      "id": "code-005",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "4083be5525740e7e24ecc4e6879f0840a7c8bf449f4de72c2274cbe5369ad1a9"
+    },
+    {
+      "page": "chapters/ch17-compiler-optimizations/README.html",
+      "id": "code-006",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "5b6839f8225fceb10d0d659310b3f296a1ec3811806c6a95b01379e8c44b0a06"
+    },
+    {
+      "page": "chapters/ch17-compiler-optimizations/README.html",
+      "id": "code-007",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "85c1cea75cf7b18f7255d97e9b1a19c208f1d5094acadc41a6da8b1068c4aa88"
+    },
+    {
+      "page": "chapters/ch18-deoptimization/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch18-deoptimization/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch18-deoptimization/README.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "3c80a32fdfc032b83ae8f8c9c0604c75f71df7780c69b035e4aeab9c6fe9eeb2"
+    },
+    {
+      "page": "chapters/ch18-deoptimization/README.html",
+      "id": "code-004",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "edd59b24fd84b95090626bffc9be1f3b24b52cad46287759f83fcadc00debcaf"
+    },
+    {
+      "page": "chapters/ch18-deoptimization/README.html",
+      "id": "code-005",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "939a23423bd7248505f16904fbeb214873957a6f2f188fe666df0e8d58544bc0"
+    },
+    {
+      "page": "chapters/ch18-deoptimization/README.html",
+      "id": "code-006",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "ca1f2b2a439095c41444431249ff9203d0386da4a494bd44e667b91c905bac28"
+    },
+    {
+      "page": "chapters/ch18-deoptimization/README.html",
+      "id": "code-007",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "3ec6131e81eb060d1dd6f9f5947b8698bd3ec39269469949f7a478a239a41fb3"
+    },
+    {
+      "page": "chapters/ch19-gc-foundations/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch19-gc-foundations/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch19-gc-foundations/README.html",
+      "id": "code-003",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "8b9e944de9c62fc820b8dfa04cffcb20263dd45b92985fae9d903c4119bdef6a"
+    },
+    {
+      "page": "chapters/ch20-safepoints-barriers/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch20-safepoints-barriers/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch20-safepoints-barriers/README.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "e89a0eec81eabb4ecd3d0ea497f0becb0236a211dea66f5fbe8af271ead2d689"
+    },
+    {
+      "page": "chapters/ch20-safepoints-barriers/README.html",
+      "id": "code-004",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "358f792f6f962bb8f2518dbc6c1ec34cc44e11c3039047bf7a4bb2a31eb49d51"
+    },
+    {
+      "page": "chapters/ch21-basic-collectors/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch21-basic-collectors/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch21-basic-collectors/README.html",
+      "id": "code-003",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "27f1f1ab5846bea91a80c834fd5190a49b81934ed2858ca13982cab0534cd737"
+    },
+    {
+      "page": "chapters/ch22-g1/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch22-g1/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch22-g1/README.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "6d5c98d9004497dfb38d904d7cb31411cc97f67b86898675dbeb33f1eac4d0ee"
+    },
+    {
+      "page": "chapters/ch22-g1/README.html",
+      "id": "code-004",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "14718ac4bbeb882b8f5cb44c2425cce0a3fc11ea79a8493ab39a7c286bb18cd7"
+    },
+    {
+      "page": "chapters/ch23-zgc/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch23-zgc/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch23-zgc/README.html",
+      "id": "code-003",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "759a493b4ce610c898145829342184e4c83300c15ef15883fc6af564459573c5"
+    },
+    {
+      "page": "chapters/ch24-shenandoah/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch24-shenandoah/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch24-shenandoah/README.html",
+      "id": "code-003",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "87cf1bb7d01302160e13360d7be713b9641c7b2d9d841f5c17b1b158512ee361"
+    },
+    {
+      "page": "chapters/ch25-memory-model/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch25-memory-model/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch25-memory-model/README.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "1290f20fc7689168aec5c76b96fbb27315f8f7f62ae9064712ef8cb7d6427b55"
+    },
+    {
+      "page": "chapters/ch25-memory-model/README.html",
+      "id": "code-004",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "e5e869bb991e0d9b97d0edc6972221f2e673c560d22a55e6a0185d16804a44a8"
+    },
+    {
+      "page": "chapters/ch25-memory-model/README.html",
+      "id": "code-005",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "2abee666037b6de58923b37d63117ea06ad5b3307311821ce8f1c844863f71e2"
+    },
+    {
+      "page": "chapters/ch26-platform-threads/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch26-platform-threads/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch26-platform-threads/README.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "3f916dfa4a82da97aca4d4d02ded5727376ceb34acbf819545fc70fb9b1ca6c8"
+    },
+    {
+      "page": "chapters/ch26-platform-threads/README.html",
+      "id": "code-004",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "a11d7c3bdbc4c4eb450af86ab5dd6e8d27b6dc50567bea854bd15dece235f11b"
+    },
+    {
+      "page": "chapters/ch26-platform-threads/README.html",
+      "id": "code-005",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "670b98f8fcf6f0834595702e6d3dfe2920f201fb79b11fda06d90aa2d7704e0a"
+    },
+    {
+      "page": "chapters/ch27-monitors/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch27-monitors/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch27-monitors/README.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "5c8ead15440699a7c7cafe550075ed7ed4d2949fcbbe389158cd4c779ed950dc"
+    },
+    {
+      "page": "chapters/ch27-monitors/README.html",
+      "id": "code-004",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9b31faced771b59dec250e4607de8fad13a6ca92dae4e1e87ac033e94cf7cd37"
+    },
+    {
+      "page": "chapters/ch27-monitors/README.html",
+      "id": "code-005",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "8b9b5e5f1ddc4316d253e747effa1eac1f49cef91907b1e0f8d475e4923a56c6"
+    },
+    {
+      "page": "chapters/ch27-monitors/README.html",
+      "id": "code-006",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "e254331cb00bb47240815086d46a2d7e8f18af254b814ef77c8014f5265c8862"
+    },
+    {
+      "page": "chapters/ch27-monitors/README.html",
+      "id": "code-007",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "b15aaeaed48ad773d4f720717ebbb972137b2e13c0e1a750506d16dbfad4199e"
+    },
+    {
+      "page": "chapters/ch28-virtual-threads/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch28-virtual-threads/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch28-virtual-threads/README.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "e12dcdbb6c53b6e540c963ae87f55491083794514929888a5b2da3fe3d405765"
+    },
+    {
+      "page": "chapters/ch28-virtual-threads/README.html",
+      "id": "code-004",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "94618df30cd888bc10395d097aebee7983a4e2a85144ed153ab0114d22946fdd"
+    },
+    {
+      "page": "chapters/ch28-virtual-threads/README.html",
+      "id": "code-005",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "3b0bd9281465547a6fca7516ed1dec8e8240a6b994b01d9c50b24bd4c92f50fb"
+    },
+    {
+      "page": "chapters/ch29-scoped-concurrency/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch29-scoped-concurrency/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch29-scoped-concurrency/README.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "6ae205c9f9dcec6d69935ecefd339319b0a9958b8806b38531baf10b674011af"
+    },
+    {
+      "page": "chapters/ch29-scoped-concurrency/README.html",
+      "id": "code-004",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "abcbf742cbfddb94a38aa1f471333ef8054b6dbaa15e580c2206dc89fa2aae24"
+    },
+    {
+      "page": "chapters/ch29-scoped-concurrency/README.html",
+      "id": "code-005",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "6368b3ea3cb44502f3b0db2b01f7d9285111b9c30abfcc6f2baa851d0746c12b"
+    },
+    {
+      "page": "chapters/ch30-startup-sharing/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch30-startup-sharing/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch30-startup-sharing/README.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "e9e21d5792814a72d6db785efbedd6fbf104f4c35005900b91ad3828052a403e"
+    },
+    {
+      "page": "chapters/ch30-startup-sharing/README.html",
+      "id": "code-004",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "a0708dae535fa08ff0a68a905b6051ec6c48cb12b7305d08f7c2f247014e12f0"
+    },
+    {
+      "page": "chapters/ch30-startup-sharing/README.html",
+      "id": "code-005",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "85b5881f18b2ddfb045cd153408f0fa00e82380b03872790f10e1de2fc36eb74"
+    },
+    {
+      "page": "chapters/ch30-startup-sharing/README.html",
+      "id": "code-006",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "72f7f369cf8cac2a90064951085e992e599eae30014ebbdfe2405c79e69aacda"
+    },
+    {
+      "page": "chapters/ch30-startup-sharing/README.html",
+      "id": "code-007",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "08d149dab239de1a28c915835d0f4beb49588e148a03f010e7c3a0706f162794"
+    },
+    {
+      "page": "chapters/ch30-startup-sharing/README.html",
+      "id": "code-008",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "839bd739afb33642ad3e7ef42a671170f2e3b4df4bc228712820775f386981ea"
+    },
+    {
+      "page": "chapters/ch30-startup-sharing/README.html",
+      "id": "code-009",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "cb00fb2f52a57b27064edd80514b812b4958ab16c64a5013e87d306d27813e39"
+    },
+    {
+      "page": "chapters/ch31-aot-cache/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch31-aot-cache/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch31-aot-cache/README.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "353e37d6cedf1488130d1e86488ccd79af451fa3c70934c9d6250264757daf71"
+    },
+    {
+      "page": "chapters/ch31-aot-cache/README.html",
+      "id": "code-004",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "dac99c4c4ec0fcf90cd3ef914e3dc9f682b8cb0590bdccace00baab015adf9ad"
+    },
+    {
+      "page": "chapters/ch31-aot-cache/README.html",
+      "id": "code-005",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "6a7796a0e3fca05d8fde65eed3b267f00e18663d401de9fff0f5ec88aed589ab"
+    },
+    {
+      "page": "chapters/ch31-aot-cache/README.html",
+      "id": "code-006",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "6bcf73f6d50a7d733befc6fa5be209bccf59b1c839d39296ac78d8c33e08cff1"
+    },
+    {
+      "page": "chapters/ch31-aot-cache/README.html",
+      "id": "code-007",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "4b1694d8980b098ebcc896a56d3a00a629c58cf4b9f41068bbcee7ead9d78803"
+    },
+    {
+      "page": "chapters/ch32-native-interop/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch32-native-interop/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch32-native-interop/README.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "919e11e6b3f61a568accd74dab6cbb9aed86a46af6a0470681459b54f7c5f0c1"
+    },
+    {
+      "page": "chapters/ch32-native-interop/README.html",
+      "id": "code-004",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "e8adf4c27617c1b4785beced8830e1ca9dc1cd37547be2a1c70479fe72d386ef"
+    },
+    {
+      "page": "chapters/ch32-native-interop/README.html",
+      "id": "code-005",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "47f0bc41c4c671c1f749e41b5a3a229bffb088d5b4be52ad8917a6118d0d715c"
+    },
+    {
+      "page": "chapters/ch32-native-interop/README.html",
+      "id": "code-006",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "272b08b78af2ef38618322badbd41562a9715772b5964cab681cd40345f16e5a"
+    },
+    {
+      "page": "chapters/ch33-observability/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch33-observability/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch33-observability/README.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "7a9c9bae5333d0e70da822e8ede913fa547d3855c1f4f351e857de2dc1854e6f"
+    },
+    {
+      "page": "chapters/ch33-observability/README.html",
+      "id": "code-004",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "7fdfad5fe5a1ebe3fcafa3fe82ed86dd293ec2e4cad5cb19b656776963155e3f"
+    },
+    {
+      "page": "chapters/ch33-observability/README.html",
+      "id": "code-005",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "3d8aa7a62e0fa78b941ac07d432c8e68e11eb7dd7eb5f52e73afc57b22201be9"
+    },
+    {
+      "page": "chapters/ch33-observability/README.html",
+      "id": "code-006",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "cb65173097f13939570bdc9f781d8fc9b9dee5eb821a2b2556a365a289561b00"
+    },
+    {
+      "page": "chapters/ch33-observability/README.html",
+      "id": "code-007",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "106a5842fc5fce6f663176285ed1516dbb1e3d15c05abab12fdca46d60b539b7"
+    },
+    {
+      "page": "chapters/ch33-observability/README.html",
+      "id": "code-008",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "1f1b8b8fd9a67ef3d9bcf574d4d75dfa123ee1c9ae9324bd17aed9798c8a51c0"
+    },
+    {
+      "page": "chapters/ch33-observability/README.html",
+      "id": "code-009",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "2169f10d07ff3b97acfba8eb54992a876f47e384d174af0afe95a29e4a841021"
+    },
+    {
+      "page": "chapters/ch34-flight-recorder/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch34-flight-recorder/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch34-flight-recorder/README.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9bb89174ca3028c6227fba1a9f36406de236a78a0aa9bcc55e1da441b395e84f"
+    },
+    {
+      "page": "chapters/ch34-flight-recorder/README.html",
+      "id": "code-004",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "57702788de49577746e792aab608bbf8144af7ccc1e3a2d0129243197c566dce"
+    },
+    {
+      "page": "chapters/ch34-flight-recorder/README.html",
+      "id": "code-005",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "cec373edc085dadda4ca87d405f806f41ff9ac6664c7f208a5e2f47310c2a803"
+    },
+    {
+      "page": "chapters/ch34-flight-recorder/README.html",
+      "id": "code-006",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "c8cbc0556f98d7ef8de52cdf9300431616028427943d28b71d3519f58311afa8"
+    },
+    {
+      "page": "chapters/ch34-flight-recorder/README.html",
+      "id": "code-007",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "993bcd6b6ef6b1d7cacb7e16affa835462538ec7c542ae80c37f0c9d1f604c3c"
+    },
+    {
+      "page": "chapters/ch35-troubleshooting/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch35-troubleshooting/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch35-troubleshooting/README.html",
+      "id": "code-003",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "c5d3dbfc94759ad2ecfcda4ef037721f5b25e6c746c68dc68d5fea2b76f25a6a"
+    },
+    {
+      "page": "chapters/ch35-troubleshooting/README.html",
+      "id": "code-004",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "02e186826ced32c006781f334cdade979f19f2a908e0c1e85d68285aba3cc0f9"
+    },
+    {
+      "page": "chapters/ch35-troubleshooting/README.html",
+      "id": "code-005",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "8354cf76e547cd2a91a91af4de94fbe5c0b8955ddb5d0a35efcf872b309ad5a1"
+    },
+    {
+      "page": "chapters/ch35-troubleshooting/README.html",
+      "id": "code-006",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "90bc2a4adc8d91d87f4a2cd24052a29c0ab7b1de183935f73e60675e335750da"
+    },
+    {
+      "page": "chapters/ch36-performance-cases/README.html",
+      "id": "code-001",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "9fdeedf03ef3078dae41a6847d45ad2d55d10fa0252e8659f1296637f21e4a80"
+    },
+    {
+      "page": "chapters/ch36-performance-cases/README.html",
+      "id": "code-002",
+      "language": "text",
+      "kind": "inline",
+      "sha256": "f978b3c5c1745e89f09a5c0de232d59a94e1e99c9a552e2c115bd4cc71a27e7e"
+    },
+    {
+      "page": "chapters/ch36-performance-cases/README.html",
+      "id": "code-003",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "2aadf63df8d1fd549afc866e767683d41d7e5ea469f554784b5513a8dc1593d6"
+    },
+    {
+      "page": "chapters/ch36-performance-cases/README.html",
+      "id": "code-004",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "f58b98910a6fb0c60f44e73eaef0c6ceb57e566d2d0e15ff4467174f9cc02e7a"
+    },
+    {
+      "page": "chapters/ch36-performance-cases/README.html",
+      "id": "code-005",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "392725c87ee89e77041b62d8275389e4d290aac9c04ae21f9dc0ad3f1a9973ea"
+    },
+    {
+      "page": "chapters/ch36-performance-cases/README.html",
+      "id": "code-006",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "22712f2396751dff8950803e9f4f59e2f1ba43c73907a5827d69a483b14f447a"
+    },
+    {
+      "page": "chapters/ch36-performance-cases/README.html",
+      "id": "code-007",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "768289dfb173c96dd610d65bfc81a370eaad8aa5036c9b37e15a0f6dfe57db9d"
+    },
+    {
+      "page": "chapters/ch36-performance-cases/README.html",
+      "id": "code-008",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "36c6beae35d7ad38e84e99866eb5b2be09c5be9ec6cc3394a7721c4c5f528068"
+    },
+    {
+      "page": "chapters/ch36-performance-cases/README.html",
+      "id": "code-009",
+      "language": "bash",
+      "kind": "block",
+      "sha256": "7a023f3f59d75be68534e541f5a749c28e16fb7634f14aacbbdd5552940c4370"
+    }
+  ]
+}

@@ -2,26 +2,32 @@
 
 Java开发工具包（Java Development Kit，JDK）25.0.5.0.2、HotSpot、macOS AArch64；工具显式选用下列目录。源码位于 code/chapters/ch16-tiered-compilation/src/main/java，页面阅读副本为[sources.html](sources.html)。
 
+<h2 id="first-run">第一次跟读</h2>
+
+在项目根目录执行以下各节命令。新开的终端也先按[附录 F 的 Java 25 环境设置](../../appendices/f-environments/appendix.html#sec-f-java25)确认 `java -version` 和 `mvn -version` 都使用 25。
+
+运行命令会等待两个观察窗口。先在本次 `stdout.txt` 找“正常结束”，再对照两份编译队列快照。队列在采样时为空也是当时的实际状态。
+
 ## 示例与授权
 
 CH16-E01 TieredJourney：100／200000／200000次，单线程、64兆二进制字节（mebibyte，MiB）堆，两段10秒观察窗口，正常结束；时间仅用于事件关联。
 
-用户“执行P05”授权普通教学源码与有界机制观察；不包含测试框架、断言、故障耗尽或性能基准。只打印阶段与必要结果，不在热点内打印。所有命令在项目根目录执行；重复采集前使用新的运行目录保存旧证据；编译不自动运行进程。
+用户“执行P05”授权普通教学源码与有界机制观察；不包含测试框架、断言、故障耗尽或性能基准。只打印阶段与必要结果，不在热点内打印。所有命令在项目根目录执行；新运行目录由命令自行创建。编译只生成类文件。
 
 ## 完整命令
 
 ```sh
-export JAVA_HOME=/opt/homebrew/Cellar/openjdk@25/25.0.5.0.2/libexec/openjdk.jdk/Contents/Home
-export PATH="$JAVA_HOME/bin:/opt/homebrew/bin:$PATH"
 mvn -f code/pom.xml -B -ntp -pl :ch16-tiered-compilation -am compile
-java -Xms16m -Xmx64m -XX:+StartAttachListener -XX:+UnlockDiagnosticVMOptions -XX:+LogCompilation -XX:LogFile=chapters/ch16-tiered-compilation/evidence/runs/ch16-20261103-02/compilation.xml -XX:+PrintCompilation -XX:+PrintInlining '-XX:CompileCommand=dontinline,org.example.jvminternals.ch16.TieredJourney::hot' -cp code/chapters/ch16-tiered-compilation/target/classes org.example.jvminternals.ch16.TieredJourney > chapters/ch16-tiered-compilation/evidence/runs/ch16-20261103-02/stdout.txt 2>&1 &
+run_dir=$(mktemp -d code/chapters/ch16-tiered-compilation/target/run.XXXXXX)
+printf '本次输出目录 %s\n' "$run_dir"
+java -Xms16m -Xmx64m -XX:+StartAttachListener -XX:+UnlockDiagnosticVMOptions -XX:+LogCompilation "-XX:LogFile=${run_dir:?请先创建本次运行目录}/compilation.xml" -XX:+PrintCompilation -XX:+PrintInlining '-XX:CompileCommand=dontinline,org.example.jvminternals.ch16.TieredJourney::hot' -cp code/chapters/ch16-tiered-compilation/target/classes org.example.jvminternals.ch16.TieredJourney > "${run_dir:?请先创建本次运行目录}/stdout.txt" 2>&1 &
 p05_ch16_pid=$!
-printf '%s\n' "$p05_ch16_pid" > chapters/ch16-tiered-compilation/evidence/runs/ch16-20261103-02/pid.txt
+printf '%s\n' "$p05_ch16_pid" > "${run_dir:?请先创建本次运行目录}/pid.txt"
 sleep 1
-jcmd "$p05_ch16_pid" Compiler.queue > chapters/ch16-tiered-compilation/evidence/runs/ch16-20261103-02/queue-initial.txt
+jcmd "$p05_ch16_pid" Compiler.queue > "${run_dir:?请先创建本次运行目录}/queue-initial.txt"
 sleep 11
-jcmd "$p05_ch16_pid" Compiler.queue > chapters/ch16-tiered-compilation/evidence/runs/ch16-20261103-02/queue-later.txt
-jcmd "$p05_ch16_pid" Compiler.codecache > chapters/ch16-tiered-compilation/evidence/runs/ch16-20261103-02/codecache.txt
+jcmd "$p05_ch16_pid" Compiler.queue > "${run_dir:?请先创建本次运行目录}/queue-later.txt"
+jcmd "$p05_ch16_pid" Compiler.codecache > "${run_dir:?请先创建本次运行目录}/codecache.txt"
 wait "$p05_ch16_pid"
 ```
 

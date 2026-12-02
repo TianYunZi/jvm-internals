@@ -34,13 +34,15 @@
 
 在 OpenIDEA 中打开 [`code/`](code/)，以 [`code/pom.xml`](code/pom.xml) 作为 Maven 工程入口，选择 JDK 25。既有观察使用 Homebrew OpenJDK `25.0.5.0.2`、Maven `3.10.0` 与 macOS AArch64。版本、发行版差异及锁定源码提交见[基线与约定](执行记录/基线与约定.md)。
 
-以第 4 章为例，在项目根目录执行以下命令，只编译该章及其所需模块：
+先按[附录 F 的 Java 25 环境设置](appendices/f-environments/appendix.html#sec-f-java25)选择工具，并确认 `java -version` 和 `mvn -version` 都使用 25。首次动手可从[第 1 章贯穿程序](chapters/ch01-architecture/README.html#first-run)开始。
+
+在项目根目录执行下列命令时，Maven 编译第 4 章及其所需模块。
 
 ```sh
 mvn -f code/pom.xml --batch-mode --no-transfer-progress -pl :ch04-classfile -am compile
 ```
 
-执行前应确认 Maven 使用 JDK 25。章内命令若列出历史安装路径，运行时请改用本机的 JDK 25 路径。示例输入及运行步骤见[第 4 章运行说明](chapters/ch04-classfile/README.md)。编译输出位于 `code/chapters/ch04-classfile/target/`。
+编译结果位于 `code/chapters/ch04-classfile/target/`。带日志、飞行记录或共享归档的练习会在所属章节的 `target/` 下创建新的运行目录。示例输入及运行步骤见[第 4 章运行说明](chapters/ch04-classfile/README.html#first-run)。
 
 `code/pom.xml` 聚合普通教学模块，编译阶段不会自动启动教学程序。编译全部普通模块前，先按[第 10 章运行说明](chapters/ch10-object-layout/README.md)安装随书固定对象布局工具，再在项目根目录执行以下命令。
 
@@ -73,6 +75,8 @@ mvn -f code/pom.xml --batch-mode --no-transfer-progress compile
 截至 2026 年 11 月 3 日，公共记录中的 P00—P11 已按用户明确的范围完成。全书完成正文、图解、源码与证据整合及页面验收；迁移副本和断网阅读由用户实际检查确认。验收范围见[全书验收](执行记录/全书验收.md)，交付副本、清单和摘要的使用方式见[交付说明](交付说明.md)。
 
 实际主环境为 macOS AArch64。x86-64 部分按约定采用源码对照，Linux 容器与真实崩溃部分按约定采用一手历史案例、固定实现及既有证据；其余平台、诊断构建和长期性能边界继续保留。书稿完成不表示所有平台、配置和执行路径均已实测。
+
+2026 年 12 月 2 日修订了各章运行说明、内存诊断示例、手机导航和打印排版。实际运行与浏览器样张见[修订验证记录](执行记录/evidence/运行与阅读修订-20261202/验证记录.md)。
 
 ## 维护与接手
 

@@ -2,6 +2,12 @@
 
 正文见 [chapter.html](chapter.html)，完整正式文件的阅读副本见 [sources.html](sources.html)。用户授权完整 P03，并明确授权有界双加载器转换失败和模块访问失败。本章无测试框架、断言、压力或性能基准。
 
+<h2 id="first-run">第一次跟读</h2>
+
+在项目根目录执行以下各节命令。新开的终端也先按[附录 F 的 Java 25 环境设置](../../appendices/f-environments/appendix.html#sec-f-java25)确认 `java -version` 和 `mvn -version` 都使用 25。
+
+先运行双加载器示例，比较两个类型的定义加载器。执行 `ServiceJourney` 后找 `context.restored=true`，确认程序已恢复原来的线程上下文加载器。
+
 ## 环境与编译边界
 
 本轮 Homebrew Java 开发工具包（Java Development Kit，JDK）25.0.5.0.2，Maven 3.10.0，macOS AArch64。下列命令从项目根目录执行。
@@ -9,13 +15,12 @@
 主构建只编译四份主源文件，复制 notes.txt。Plugin、提供者与两个模块位于 variants，不能并入同一个默认输出目录。
 
 ```sh
-CH06_JDK=/opt/homebrew/Cellar/openjdk@25/25.0.5.0.2/libexec/openjdk.jdk/Contents/Home
-JAVA_HOME="$CH06_JDK" mvn -f code/pom.xml --offline --batch-mode --no-transfer-progress -pl :ch06-classloaders-modules -am compile
+mvn -f code/pom.xml --batch-mode --no-transfer-progress -pl :ch06-classloaders-modules -am compile
 mkdir -p code/chapters/ch06-classloaders-modules/target/plugin code/chapters/ch06-classloaders-modules/target/service-provider code/chapters/ch06-classloaders-modules/target/modules
-"$CH06_JDK/bin/javac" --release 25 -g -parameters -d code/chapters/ch06-classloaders-modules/target/plugin code/chapters/ch06-classloaders-modules/variants/plugin/src/org/example/jvminternals/ch06/isolated/Plugin.java
-"$CH06_JDK/bin/javac" --release 25 -g -parameters -cp code/chapters/ch06-classloaders-modules/target/classes -d code/chapters/ch06-classloaders-modules/target/service-provider code/chapters/ch06-classloaders-modules/variants/service/src/org/example/jvminternals/ch06/provider/FriendlyGreeter.java
+javac --release 25 -g -parameters -d code/chapters/ch06-classloaders-modules/target/plugin code/chapters/ch06-classloaders-modules/variants/plugin/src/org/example/jvminternals/ch06/isolated/Plugin.java
+javac --release 25 -g -parameters -cp code/chapters/ch06-classloaders-modules/target/classes -d code/chapters/ch06-classloaders-modules/target/service-provider code/chapters/ch06-classloaders-modules/variants/service/src/org/example/jvminternals/ch06/provider/FriendlyGreeter.java
 cp -R code/chapters/ch06-classloaders-modules/variants/service/resources/. code/chapters/ch06-classloaders-modules/target/service-provider/
-"$CH06_JDK/bin/javac" --release 25 -g -parameters --module-source-path code/chapters/ch06-classloaders-modules/variants/modules/src -d code/chapters/ch06-classloaders-modules/target/modules -m lesson.library,lesson.client
+javac --release 25 -g -parameters --module-source-path code/chapters/ch06-classloaders-modules/variants/modules/src -d code/chapters/ch06-classloaders-modules/target/modules -m lesson.library,lesson.client
 ```
 
 普通配置无需预览、无第三方运行依赖。本轮使用已有插件缓存；首次缺缓存时可去掉 --offline 取得固定插件版本。
@@ -32,15 +37,17 @@ cp -R code/chapters/ch06-classloaders-modules/variants/service/resources/. code/
 运行命令：
 
 ```sh
-"$CH06_JDK/bin/java" -Xmx128m -Xlog:class+load=info:file=chapters/ch06-classloaders-modules/evidence/runs/ch06-20261103-01/class-load.log:uptime,level,tags -cp code/chapters/ch06-classloaders-modules/target/classes org.example.jvminternals.ch06.LoaderJourney code/chapters/ch06-classloaders-modules/target/plugin/org/example/jvminternals/ch06/isolated/Plugin.class
-"$CH06_JDK/bin/java" -Xmx128m -cp code/chapters/ch06-classloaders-modules/target/classes org.example.jvminternals.ch06.ServiceJourney code/chapters/ch06-classloaders-modules/target/service-provider
-"$CH06_JDK/bin/java" -Xmx128m -cp code/chapters/ch06-classloaders-modules/target/classes org.example.jvminternals.ch06.LayerJourney code/chapters/ch06-classloaders-modules/target/modules
-"$CH06_JDK/bin/java" -Xmx128m --module-path code/chapters/ch06-classloaders-modules/target/modules -m lesson.client/org.example.jvminternals.ch06.client.ModuleAccessJourney
-"$CH06_JDK/bin/java" -Xmx128m --add-exports lesson.library/org.example.jvminternals.ch06.internal=lesson.client --module-path code/chapters/ch06-classloaders-modules/target/modules -m lesson.client/org.example.jvminternals.ch06.client.ModuleAccessJourney
-"$CH06_JDK/bin/java" -Xmx128m --add-opens lesson.library/org.example.jvminternals.ch06.internal=lesson.client --module-path code/chapters/ch06-classloaders-modules/target/modules -m lesson.client/org.example.jvminternals.ch06.client.ModuleAccessJourney
+run_dir=$(mktemp -d code/chapters/ch06-classloaders-modules/target/run.XXXXXX)
+printf '本次输出目录 %s\n' "$run_dir"
+java -Xmx128m "-Xlog:class+load=info:file=${run_dir:?请先创建本次运行目录}/class-load.log:uptime,level,tags" -cp code/chapters/ch06-classloaders-modules/target/classes org.example.jvminternals.ch06.LoaderJourney code/chapters/ch06-classloaders-modules/target/plugin/org/example/jvminternals/ch06/isolated/Plugin.class
+java -Xmx128m -cp code/chapters/ch06-classloaders-modules/target/classes org.example.jvminternals.ch06.ServiceJourney code/chapters/ch06-classloaders-modules/target/service-provider
+java -Xmx128m -cp code/chapters/ch06-classloaders-modules/target/classes org.example.jvminternals.ch06.LayerJourney code/chapters/ch06-classloaders-modules/target/modules
+java -Xmx128m --module-path code/chapters/ch06-classloaders-modules/target/modules -m lesson.client/org.example.jvminternals.ch06.client.ModuleAccessJourney
+java -Xmx128m --add-exports lesson.library/org.example.jvminternals.ch06.internal=lesson.client --module-path code/chapters/ch06-classloaders-modules/target/modules -m lesson.client/org.example.jvminternals.ch06.client.ModuleAccessJourney
+java -Xmx128m --add-opens lesson.library/org.example.jvminternals.ch06.internal=lesson.client --module-path code/chapters/ch06-classloaders-modules/target/modules -m lesson.client/org.example.jvminternals.ch06.client.ModuleAccessJourney
 ```
 
-本轮六个进程均退出 0。转换与模块访问异常在教学边界捕获并作为结果输出，不添加预期值断言；导出／开放参数只影响本次教学进程，没有修改源描述符或系统设置。再次留证应选择新日志目录，避免覆盖本轮输出。
+本轮六个进程均退出 0。转换与模块访问异常在教学边界捕获并作为结果输出，不添加预期值断言；导出／开放参数只影响本次教学进程，没有修改源描述符或系统设置。重做时可通过刚打印的运行目录找到新日志。
 
 ## 资源与解释范围
 

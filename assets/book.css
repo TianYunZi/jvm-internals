@@ -27,6 +27,7 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 .toc ol { list-style: none; padding: 0; }
 .toc li { margin: .45rem 0; }
 .toc a { text-decoration: none; }
+.toc-disclosure > summary { display: none; }
 main { min-width: 0; }
 .home { max-width: 1030px; margin: auto; padding: 2.5rem 1.5rem 5rem; }
 h1, h2, h3 { line-height: 1.4; scroll-margin-top: 1rem; }
@@ -35,6 +36,12 @@ h2 { font-size: 1.6rem; border-top: 1px solid var(--rule); padding-top: 1.5rem; 
 h3 { font-size: 1.15rem; margin-top: 2rem; }
 .eyebrow { color: var(--accent); font-size: .85rem; letter-spacing: .12em; font-weight: 650; }
 .lead { font-size: 1.13rem; color: var(--muted); }
+.reading-start { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; margin: 1.25rem 0; }
+.reading-start a:first-child { padding: .4rem .9rem; border-radius: 4px; background: var(--link); color: white; text-decoration: none; }
+.reading-start a:first-child:hover { background: var(--accent); }
+.part-links { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; padding: 0; list-style: none; }
+.part-links li { white-space: nowrap; }
+.chapter-start { margin: .65rem 0 1.15rem; font-weight: 650; }
 p { margin: 1rem 0; }
 .note { border-left: 4px solid var(--accent); background: #f2ede4; padding: .6rem 1.1rem; margin: 1.5rem 0; }
 .note p { margin: .4rem 0; }
@@ -50,6 +57,9 @@ th { background: #e8edef; }
 figure { margin: 2rem 0; }
 .figure-scroll { overflow: auto; background: white; border: 1px solid var(--rule); border-radius: 4px; }
 .figure-scroll img { display: block; width: 100%; min-width: 760px; height: auto; }
+.scroll-hint { margin: .75rem 0 .25rem; color: var(--muted); font-size: .85rem; }
+.scroll-hint:not([hidden]) + .command-table { margin-top: .25rem; }
+.figure-scroll:focus-visible, .command-table:focus-visible, .toc summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 figcaption { color: var(--muted); font-size: .88rem; padding-top: .6rem; }
 .chapter-nav { border-top: 1px solid var(--rule); margin-top: 3rem; padding-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem 2rem; font-size: .9rem; }
 .parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 3rem; }
@@ -63,6 +73,17 @@ figcaption { color: var(--muted); font-size: .88rem; padding-top: .6rem; }
   .book-layout { display: block; padding-top: 1.4rem; }
   .toc { position: static; max-height: none; border-bottom: 1px solid var(--rule); margin-bottom: 2rem; }
   .toc ol { display: flex; gap: .4rem 1.2rem; flex-wrap: wrap; }
+  .toc:has(> .toc-disclosure) { margin-bottom: 1.25rem; }
+  .toc:has(> .toc-disclosure) > strong { display: none; }
+  .toc-disclosure > summary { display: list-item; padding: .5rem .25rem; color: var(--link); font-weight: 650; cursor: pointer; }
+  /* 右端说明列按可见宽度排版，滑到底时仍能读到同一行的左列标题。 */
+  .command-table { --command-notes-width: min(22rem, calc(100vw - 9.5rem)); }
+  .command-table table { width: calc(41rem + var(--command-notes-width)); table-layout: fixed; }
+  .command-table :is(th, td):first-child { width: 7rem; position: sticky; left: 0; }
+  .command-table :is(th, td):nth-child(2) { width: 34rem; }
+  .command-table :is(th, td):last-child { width: var(--command-notes-width); }
+  .command-table td:first-child { background: var(--paper); }
+  .command-table td:nth-child(2) code { display: inline-block; white-space: nowrap; }
   .parts { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
@@ -74,7 +95,7 @@ figcaption { color: var(--muted); font-size: .88rem; padding-top: .6rem; }
 @media print {
   @page { margin: 17mm; }
   :root { background: white; color: black; font-size: 10.5pt; }
-  .book-header, .toc, .skip-link, .chapter-nav { display: none; }
+  .book-header, .toc, .skip-link, .chapter-nav, .scroll-hint { display: none; }
   .book-layout, .home, .parts { display: block; max-width: none; padding: 0; }
   h2, h3, figcaption { break-after: avoid; }
   pre { white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -82,9 +103,19 @@ figcaption { color: var(--muted); font-size: .88rem; padding-top: .6rem; }
   .figure-scroll img { min-width: 0; }
   table { font-size: 9pt; }
   th, td { min-width: 0; overflow-wrap: anywhere; }
+  .command-table table { width: 100%; table-layout: auto; }
+  .command-table :is(th, td):nth-child(n) { width: auto; }
+  .command-table :is(th, td):first-child { position: static; }
+  .command-table td:first-child { background: transparent; }
+  .command-table td:nth-child(2) code { display: inline; white-space: normal; }
   a { color: inherit; }
   a:focus-visible { outline: none; }
   figure { break-inside: avoid; }
+  /* 将样章结构图与导入段放在同一页，保留图注及字号。 */
+  #fig-4-1 { margin-block: 1rem; }
+  #fig-4-1 .figure-scroll { max-width: 530px; margin-inline: auto; }
+  #fig-4-1 figcaption { break-after: auto; }
+  #fig-4-1 + .table-wrap { break-inside: avoid; }
 }
 /* Mermaid按导出图自然比例显示；窄屏只在图框内滚动，旧SVG不受影响。 */
 .figure-scroll img.mermaid-diagram {

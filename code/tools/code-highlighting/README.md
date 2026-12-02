@@ -42,3 +42,13 @@ node code/tools/code-highlighting/render.mjs config-p06.json
 项目根执行 `node code/tools/code-highlighting/render.mjs config-p10.json`。只转换第1—12章正文、现有9个源码页、12份运行说明及六附录；观察型章不生成空源码页。旧源码页保留示例锚点与特殊变体，正文HTML仍为维护源。新增pages和readmes配置入口不改变旧阶段清单。
 
 纯文本单行末尾的空词元统一为空行容器，复用共用样式保留真实末尾换行选区；不是向源码补字符。运行说明的Markdown表格沿用Marked渲染并包入既有table-wrap，窄屏只在局部滚动。没有新增依赖或改变主题、共用样式和教学源码。实际483节点、浏览器文本与真实选区用既有diff核对一致，详见公共P10证据。
+
+## 2026 年 12 月 2 日运行与阅读修订
+
+在项目根目录执行下列命令。此配置生成 36 份运行页，并更新改动过代码展示的正文与附录。章节源码页继续从此前生成的正式文件阅读。
+
+```sh
+node code/tools/code-highlighting/render.mjs config-reading-20261202.json
+```
+
+生成清单保存在本次[修订证据](../../../执行记录/evidence/运行与阅读修订-20261202/shiki-generation.json)。原始片段保存在 `artifacts/reading-20261202-code-copy/input/`。

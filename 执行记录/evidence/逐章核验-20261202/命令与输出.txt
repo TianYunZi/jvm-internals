@@ -1,0 +1,677 @@
+《Java 虚拟机原理书》逐章核验 · 命令与输出摘录
+2026-12-02，北京时间。输入来自工作树 99c693c，普通示例在不含旧 target 的工作副本从头编译。
+运行目录均为同一项目副本的根目录。下列路径属于该副本。程序按章节说明启动；本机将失效的工具路径换成已安装的 Java 开发工具包（Java Development Kit，JDK）25。
+本文件里的 chNN-序号是运行命令的索引。命令尾部用于保存输出的重定向省略。工具日志和初次受阻的输出见本机原始归档，编号下的退出码及输出均来自本次执行。
+构建环境
+Apache Maven 3.10.2 (61b8bc355f4c4325463c22aa9afe4e7811a290f8)
+Maven home: /opt/homebrew/Cellar/maven/3.10.2/libexec
+Java version: 25.0.5.1, vendor: Homebrew, runtime: /opt/homebrew/Cellar/openjdk@25/25.0.5.1/libexec/openjdk.jdk/Contents/Home
+Default locale: zh_SG_#Hans, platform encoding: UTF-8, time zone: Asia/Shanghai
+OS name: "mac os x", version: "27.2.1", arch: "aarch64", family: "mac"
+
+普通模块的干净构建，退出 0
+mvn -o -B -ntp -f code/pom.xml compile
+32 个普通模块及其聚合工程全部 SUCCESS，两种独立构建的编译列于下方。
+
+prep06　退出 0
+mkdir -p code/chapters/ch06-classloaders-modules/target/plugin code/chapters/ch06-classloaders-modules/target/service-provider code/chapters/ch06-classloaders-modules/target/modules && /opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/javac --release 25 -g -parameters -d code/chapters/ch06-classloaders-modules/target/plugin code/chapters/ch06-classloaders-modules/variants/plugin/src/org/example/jvminternals/ch06/isolated/Plugin.java && /opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/javac --release 25 -g -parameters -cp code/chapters/ch06-classloaders-modules/target/classes -d code/chapters/ch06-classloaders-modules/target/service-provider code/chapters/ch06-classloaders-modules/variants/service/src/org/example/jvminternals/ch06/provider/FriendlyGreeter.java && cp -R code/chapters/ch06-classloaders-modules/variants/service/resources/. code/chapters/ch06-classloaders-modules/target/service-provider/ && /opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/javac --release 25 -g -parameters --module-source-path code/chapters/ch06-classloaders-modules/variants/modules/src -d code/chapters/ch06-classloaders-modules/target/modules -m lesson.library,lesson.client
+
+prep07　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/javac --release 25 -g -parameters -d code/chapters/ch07-linking-initialization/target/binary/v1 code/chapters/ch07-linking-initialization/variants/binary/v1/org/example/jvminternals/ch07/library/Api.java && /opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/javac --release 25 -g -parameters -cp code/chapters/ch07-linking-initialization/target/binary/v1 -d code/chapters/ch07-linking-initialization/target/binary/client code/chapters/ch07-linking-initialization/variants/binary/client/org/example/jvminternals/ch07/client/BinaryClient.java
+
+prep08　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/javac --release 25 -g -parameters -d code/chapters/ch08-type-metadata/target/disposable code/chapters/ch08-type-metadata/variants/disposable/org/example/jvminternals/ch08/disposable/Disposable.java
+
+prep12　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/javac --release 25 -g -parameters -d code/chapters/ch12-native-memory/target/disposable code/chapters/ch08-type-metadata/variants/disposable/org/example/jvminternals/ch08/disposable/Disposable.java
+
+prep11　退出 0
+mkdir -p artifacts/ch11/ch11-20261103-01
+
+preview29　退出 0
+mvn -o -B -ntp -f code/chapters/ch29-scoped-concurrency/preview/pom.xml compile
+
+bench36　退出 0
+mvn -o -B -ntp -f code/chapters/ch36-performance-cases/benchmarks/pom.xml compile
+
+prep30　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/jar --create --file code/chapters/ch30-startup-sharing/target/startup.jar --main-class org.example.jvminternals.ch30.StartupJourney -C code/chapters/ch30-startup-sharing/target/classes . && /opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/javac -d code/chapters/ch30-startup-sharing/target/compact code/chapters/ch30-startup-sharing/compact/CompactEntry.java
+
+prep31　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/jar --create --file code/chapters/ch31-aot-cache/target/cache.jar --main-class org.example.jvminternals.ch31.CacheJourney -C code/chapters/ch31-aot-cache/target/classes .
+
+prep32　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/javac -g -parameters -h code/chapters/ch32-native-interop/target/headers -d code/chapters/ch32-native-interop/target/classes code/chapters/ch32-native-interop/src/main/java/org/example/jvminternals/ch32/*.java && /usr/bin/clang -dynamiclib -Wall -Wextra -Werror -I /opt/homebrew/opt/openjdk@25/include -I /opt/homebrew/opt/openjdk@25/include/darwin -o code/chapters/ch32-native-interop/target/libch32.dylib code/chapters/ch32-native-interop/native/interop.c
+
+prep28　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/javac -h code/chapters/ch28-virtual-threads/target -d code/chapters/ch28-virtual-threads/target/classes code/chapters/ch28-virtual-threads/src/main/java/org/example/jvminternals/ch28/VirtualJourney.java && /usr/bin/clang -dynamiclib -I "/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/include" -I "/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/include/darwin" -o code/chapters/ch28-virtual-threads/target/libcarrierjourney.dylib code/chapters/ch28-virtual-threads/native/carrierjourney.c && /opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/jfr configure --input profile --output code/chapters/ch28-virtual-threads/target/virtual.jfc 'jdk.VirtualThreadPinned#enabled=true' 'jdk.VirtualThreadPinned#threshold=0ms' 'jdk.VirtualThreadStart#enabled=true' 'jdk.VirtualThreadEnd#enabled=true'
+
+prep27　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/jfr configure --input profile --output code/chapters/ch27-monitors/target/monitors.jfc 'jdk.JavaMonitorEnter#enabled=true' 'jdk.JavaMonitorEnter#threshold=0ms' 'jdk.JavaMonitorWait#enabled=true' 'jdk.JavaMonitorWait#threshold=0ms' 'jdk.JavaMonitorInflate#enabled=true'
+
+prep33　退出 0
+printf '%s\n' 'Manifest-Version: 1.0' 'Premain-Class: org.example.jvminternals.ch33.ObservationAgent' 'Can-Retransform-Classes: true' 'Can-Redefine-Classes: true' '' > code/chapters/ch33-observability/target/agent.mf && /opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/jar --create --file code/chapters/ch33-observability/target/observation-agent.jar --manifest code/chapters/ch33-observability/target/agent.mf -C code/chapters/ch33-observability/target/classes .
+
+普通章节运行与配置查询
+共 83 项。第 9 章复用第 2 章的同一观察窗口。第 35 章故障和第 36 章性能实验按计划核对历史记录。
+
+ch01-01　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xms32m -Xmx128m -Xlog:class+load=info:file=chapters/ch01-architecture/evidence/runs/ch01-20261103-01/class-load.log:uptime,level,tags -cp code/chapters/ch01-architecture/target/classes org.example.jvminternals.ch01.ProgramJourney code/chapters/ch01-architecture/src/main/resources/message.txt 0
+  INFO: 贯穿程序启动，观察窗口为 0 秒
+  payload=从源码出发，沿证据解释运行过程。 workspace_bytes=1024
+  elapsed_ms=42 thread=main stage=main-return
+  INFO: 贯穿程序结束，工作线程存活状态为 false
+  elapsed_ms=43 thread=journey-shutdown stage=shutdown-hook
+
+ch02-01　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xms32m -Xmx128m -XX:NativeMemoryTracking=detail -cp code/chapters/ch01-architecture/target/classes org.example.jvminternals.ch01.ProgramJourney code/chapters/ch01-architecture/src/main/resources/message.txt 60
+  INFO: 贯穿程序启动，观察窗口为 60 秒
+  payload=从源码出发，沿证据解释运行过程。 workspace_bytes=1024
+  elapsed_ms=60047 thread=main stage=main-return
+  INFO: 贯穿程序结束，工作线程存活状态为 false
+  elapsed_ms=60050 thread=journey-shutdown stage=shutdown-hook
+
+ch03-01　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xint -XX:-UseTLAB -Xms32m -Xmx128m -Xlog:class+load=info:file=chapters/ch03-source-environment/evidence/runs/ch03-20261103-01/class-load.log:uptime,level,tags -cp code/chapters/ch01-architecture/target/classes org.example.jvminternals.ch01.ProgramJourney code/chapters/ch01-architecture/src/main/resources/message.txt 0
+  INFO: 贯穿程序启动，观察窗口为 0 秒
+  payload=从源码出发，沿证据解释运行过程。 workspace_bytes=1024
+  elapsed_ms=51 thread=main stage=main-return
+  INFO: 贯穿程序结束，工作线程存活状态为 false
+  elapsed_ms=51 thread=journey-shutdown stage=shutdown-hook
+
+ch03-02　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -XX:+PrintFlagsFinal -version
+  bool PrintFlagsFinal                          = true                                      {product} {command line}
+  openjdk version "25.0.5.1" 2026-11-17
+
+ch03-03　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -XX:+UnlockDiagnosticVMOptions -XX:+UnlockExperimentalVMOptions -XX:+PrintFlagsFinal -version
+  bool PrintFlagsFinal                          = true                                      {product} {command line}
+  openjdk version "25.0.5.1" 2026-11-17
+
+ch03-04　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xlog:help
+  -Xlog:async -Xlog:gc=debug:file=gc.log -Xlog:safepoint=trace
+  Write logs asynchronously. Enable messages tagged with 'safepoint' up to 'trace' level to stdout
+
+ch04-01　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx128m -cp code/chapters/ch04-classfile/target/classes org.example.jvminternals.ch04.modern.ModernShapes
+  INFO: 开始读取记录类、密封接口与注解元数据
+  INFO: 元数据读取结束
+
+ch04-02　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx128m -cp code/chapters/ch04-classfile/target/classes org.example.jvminternals.ch04.model.ClassfileExplorer code/chapters/ch04-classfile/target/classes/org/example/jvminternals/ch04/structure/ClassfileSubject.class
+  INFO: 开始读取类文件模型
+  field=LABEL descriptor=Ljava/lang/String;
+  field=value descriptor=Ljava/lang/Number;
+  INFO: 类文件模型读取结束
+
+ch04-03　退出 0
+CH04_OUTPUT="$(mktemp -d code/chapters/ch04-classfile/target/ch04-reader.XXXXXX)/classfiles"
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx128m -cp code/chapters/ch04-classfile/target/classes org.example.jvminternals.ch04.transform.ClassfileWorkshop "$CH04_OUTPUT"
+  INFO: 开始生成具有两个返回分支的类文件
+  original=code/chapters/ch04-classfile/target/ch04-reader.7NIfsy/classfiles/original/GeneratedNumber.class bytes=190
+  transformed=code/chapters/ch04-classfile/target/ch04-reader.7NIfsy/classfiles/transformed/GeneratedNumber.class bytes=190
+  INFO: 生成与变换结束，产物未加载执行
+
+ch05-01　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx128m -Xlog:verification=info:file=chapters/ch05-bytecode-verification/evidence/runs/ch05-20261103-01/verification.log:uptime,level,tags -cp code/chapters/ch05-bytecode-verification/target/classes org.example.jvminternals.ch05.BytecodeCases
+  INFO: 开始执行字节码教学方法组
+  INFO: 字节码教学方法组结束
+
+ch05-02　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx128m -Xlog:verification=info:file=chapters/ch05-bytecode-verification/evidence/runs/ch05-20261103-01/flexible-verification.log:uptime,level,tags -cp code/chapters/ch05-bytecode-verification/target/classes org.example.jvminternals.ch05.FlexibleConstruction
+  INFO: 开始执行灵活构造器体示例
+  original=7 normalized=7
+  INFO: 灵活构造器体示例结束
+
+ch06-01　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx128m -Xlog:class+load=info:file=chapters/ch06-classloaders-modules/evidence/runs/ch06-20261103-01/class-load.log:uptime,level,tags -cp code/chapters/ch06-classloaders-modules/target/classes org.example.jvminternals.ch06.LoaderJourney code/chapters/ch06-classloaders-modules/target/plugin/org/example/jvminternals/ch06/isolated/Plugin.class
+  INFO: 开始读取加载器身份并定义两份同名类型
+  INFO: 加载器身份观察结束
+
+ch06-02　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx128m -cp code/chapters/ch06-classloaders-modules/target/classes org.example.jvminternals.ch06.ServiceJourney code/chapters/ch06-classloaders-modules/target/service-provider
+  INFO: 开始使用上下文加载器发现服务提供者
+  context.restored=true
+  INFO: 提供者资源关闭，上下文已恢复；未声称类已卸载
+
+ch06-03　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx128m -cp code/chapters/ch06-classloaders-modules/target/classes org.example.jvminternals.ch06.LayerJourney code/chapters/ch06-classloaders-modules/target/modules
+  INFO: 开始创建一个本地子模块层
+  INFO: 子层观察结束
+
+ch06-04　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx128m --module-path code/chapters/ch06-classloaders-modules/target/modules -m lesson.client/org.example.jvminternals.ch06.client.ModuleAccessJourney
+  INFO: 开始观察命名模块的访问边界
+  public.invoke=IllegalAccessException
+  private.accessible=false
+  INFO: 命名模块访问观察结束
+
+ch06-05　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx128m --add-exports lesson.library/org.example.jvminternals.ch06.internal=lesson.client --module-path code/chapters/ch06-classloaders-modules/target/modules -m lesson.client/org.example.jvminternals.ch06.client.ModuleAccessJourney
+  INFO: 开始观察命名模块的访问边界
+  public.invoke=内部包公开成员调用成功
+  private.accessible=false
+  INFO: 命名模块访问观察结束
+
+ch06-06　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx128m --add-opens lesson.library/org.example.jvminternals.ch06.internal=lesson.client --module-path code/chapters/ch06-classloaders-modules/target/modules -m lesson.client/org.example.jvminternals.ch06.client.ModuleAccessJourney
+  INFO: 开始观察命名模块的访问边界
+  public.invoke=内部包公开成员调用成功
+  private.accessible=true
+  INFO: 命名模块访问观察结束
+
+ch07-01　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xms32m -Xmx128m -Xlog:class+load=info,class+init=debug:file=chapters/ch07-linking-initialization/evidence/runs/ch07-20261103-01/journey-class.log -cp code/chapters/ch07-linking-initialization/target/classes org.example.jvminternals.ch07.InitializationJourney
+  INFO: 开始正常初始化观察
+  field=1 virtual=2
+  INFO: 正常初始化观察结束
+
+ch07-03　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xms32m -Xmx128m -Xlog:class+init=debug:file=chapters/ch07-linking-initialization/evidence/runs/ch07-20261103-01/race-class.log -cp code/chapters/ch07-linking-initialization/target/classes org.example.jvminternals.ch07.InitializationRace 25
+  INFO: 开始有界并发初始化观察
+  INFO: 初始化所有者进入，等待观察窗口结束
+  INFO: 有界并发初始化观察结束
+
+ch07-04　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xms32m -Xmx128m -cp code/chapters/ch07-linking-initialization/target/binary/client:code/chapters/ch07-linking-initialization/target/binary/v1 org.example.jvminternals.ch07.client.BinaryClient
+  library-v1
+
+ch08-01　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xms32m -Xmx128m -cp code/chapters/ch08-type-metadata/target/classes org.example.jvminternals.ch08.TypeJourney
+  INFO: 开始类型和反射描述观察
+  INFO: 类型和反射描述观察结束
+
+ch08-02　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xms32m -Xmx128m -Xlog:class+load=info:file=chapters/ch08-type-metadata/evidence/runs/ch08-20261103-01/hidden-class.log -cp code/chapters/ch08-type-metadata/target/classes org.example.jvminternals.ch08.HiddenJourney chapters/ch08-type-metadata/evidence/runs/ch08-20261103-01/HiddenValue.class
+  INFO: 开始生成并定义一个隐藏类
+  value=42
+  INFO: 隐藏类观察结束
+
+ch08-03　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xms32m -Xmx128m -Xlog:class+load=info,class+unload=info,gc=info,gc+metaspace=info:file=chapters/ch08-type-metadata/evidence/runs/ch08-20261103-01/unloading.log -cp code/chapters/ch08-type-metadata/target/classes org.example.jvminternals.ch08.UnloadingJourney code/chapters/ch08-type-metadata/target/disposable
+  INFO: 开始有限加载器持有与释放观察
+  INFO: 已释放教学静态持有者，仅再请求一次回收
+  after.release loader.cleared=true queue.event=true
+  after.release metaspace.used=1364488 committed=1507328
+  INFO: 加载器持有与释放观察结束
+
+ch10-01　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xms32m -Xmx128m -javaagent:chapters/ch10-object-layout/evidence/tools/jol-core-db2cc744.jar -Djol.skipHotspotSAAttach=true -XX:+PrintFlagsFinal -Xlog:gc+heap+coops=debug -cp code/chapters/ch10-object-layout/target/classes:chapters/ch10-object-layout/evidence/tools/jol-core-db2cc744.jar org.example.jvminternals.ch10.LayoutJourney
+  Instance size: 16 bytes
+  阶段=结束
+
+ch10-02　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xms32m -Xmx128m -XX:+UseCompactObjectHeaders -javaagent:chapters/ch10-object-layout/evidence/tools/jol-core-db2cc744.jar -Djol.skipHotspotSAAttach=true -XX:+PrintFlagsFinal -Xlog:gc+heap+coops=debug -cp code/chapters/ch10-object-layout/target/classes:chapters/ch10-object-layout/evidence/tools/jol-core-db2cc744.jar org.example.jvminternals.ch10.LayoutJourney
+  Instance size: 8 bytes
+  阶段=结束
+
+ch10-03　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xms32m -Xmx128m -XX:+UnlockDiagnosticVMOptions -XX:+PrintFlagsFinal -Xlog:metaspace=info,gc+heap+coops=debug -version
+  size_t InitialHeapSize                          = 33554432                                  {product} {command line}
+  size_t MaxHeapSize                              = 134217728                                 {product} {command line}
+  size_t MinHeapSize                              = 33554432                                  {product} {command line}
+  bool PrintFlagsFinal                          = true                                      {product} {command line}
+  openjdk version "25.0.5.1" 2026-11-17
+
+ch10-04　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xms32m -Xmx128m -XX:+UseCompactObjectHeaders -XX:+UnlockDiagnosticVMOptions -XX:+PrintFlagsFinal -Xlog:metaspace=info,gc+heap+coops=debug -version
+  size_t InitialHeapSize                          = 33554432                                  {product} {command line}
+  size_t MaxHeapSize                              = 134217728                                 {product} {command line}
+  size_t MinHeapSize                              = 33554432                                  {product} {command line}
+  bool PrintFlagsFinal                          = true                                      {product} {command line}
+  openjdk version "25.0.5.1" 2026-11-17
+
+ch11-01　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xms32m -Xmx128m -XX:-TieredCompilation -Xbatch -XX:CompileThreshold=5000 -XX:CompileCommand=dontinline,org.example.jvminternals.ch11.AllocationJourney::localSum -XX:CompileCommand=dontinline,org.example.jvminternals.ch11.AllocationJourney::escapedSum -XX:+UnlockDiagnosticVMOptions -XX:+LogCompilation -XX:LogFile=artifacts/ch11/ch11-20261103-01/compilation.xml -XX:StartFlightRecording=settings=chapters/ch11-allocation/evidence/runs/ch11-20261103-01/allocation.jfc,filename=artifacts/ch11/ch11-20261103-01/allocation.jfr -Xlog:gc+tlab=trace,gc=info:file=chapters/ch11-allocation/evidence/runs/ch11-20261103-01/tlab.log -cp code/chapters/ch11-allocation/target/classes org.example.jvminternals.ch11.AllocationJourney
+  阶段=预备结束；结果=800000000
+  阶段=保留对象开始；次数=200000
+  阶段=保留对象结束；结果=40000000000；近似分配字节=4800000
+  阶段=保留对象；值=199999
+  阶段=结束；回收仅为请求
+
+ch11-02　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xms32m -Xmx128m -XX:-TieredCompilation -Xbatch -XX:CompileThreshold=5000 -XX:-DoEscapeAnalysis -XX:CompileCommand=dontinline,org.example.jvminternals.ch11.AllocationJourney::localSum -XX:CompileCommand=dontinline,org.example.jvminternals.ch11.AllocationJourney::escapedSum -XX:+UnlockDiagnosticVMOptions -XX:+LogCompilation -XX:LogFile=artifacts/ch11/ch11-20261103-01/no-ea-compilation.xml -Xlog:gc+tlab=debug,gc=info:file=chapters/ch11-allocation/evidence/runs/ch11-20261103-01/no-ea-tlab.log -cp code/chapters/ch11-allocation/target/classes org.example.jvminternals.ch11.AllocationJourney
+  阶段=预备结束；结果=800000000
+  阶段=保留对象开始；次数=200000
+  阶段=保留对象结束；结果=40000000000；近似分配字节=4800000
+  阶段=保留对象；值=199999
+  阶段=结束；回收仅为请求
+
+ch11-03　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xms32m -Xmx128m --add-opens java.base/java.lang=ALL-UNNAMED -XX:-UseStringDeduplication '-Xlog:stringdedup*=debug,gc=info:file=chapters/ch11-allocation/evidence/runs/ch11-20261103-01/string-no-dedup.log' -cp code/chapters/ch11-allocation/target/classes org.example.jvminternals.ch11.StringJourney
+  阶段=表示；值相等=true；原对象相同=false；复制构造共享内容=true；独立构造共享内容=false
+  阶段=持有；内容数组身份数=4000
+  阶段=请求后1；内容数组身份数=4000
+  阶段=请求后2；内容数组身份数=4000
+  阶段=结束；保留字符串=4000；示例长度=128
+
+ch11-04　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xms32m -Xmx128m --add-opens java.base/java.lang=ALL-UNNAMED -XX:+UseStringDeduplication -XX:StringDeduplicationAgeThreshold=1 '-Xlog:stringdedup*=debug,gc=info:file=chapters/ch11-allocation/evidence/runs/ch11-20261103-01/string-dedup.log' -cp code/chapters/ch11-allocation/target/classes org.example.jvminternals.ch11.StringJourney
+  阶段=表示；值相等=true；原对象相同=false；复制构造共享内容=true；独立构造共享内容=false
+  阶段=持有；内容数组身份数=4000
+  阶段=请求后1；内容数组身份数=1
+  阶段=请求后2；内容数组身份数=1
+  阶段=结束；保留字符串=4000；示例长度=128
+
+ch12-01　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xms32m -Xmx128m -Xss512k -XX:MaxDirectMemorySize=16m -XX:NativeMemoryTracking=summary -Xlog:class+unload=info,gc+metaspace=info,gc=info:file=chapters/ch12-native-memory/evidence/runs/ch12-20261103-02/lifecycle.log -cp code/chapters/ch12-native-memory/target/classes org.example.jvminternals.ch12.NativeJourney code/chapters/ch12-native-memory/target/disposable
+  直接池：数量=0；容量=0；内存=0
+  直接池：数量=1；容量=8388608；内存=8388608
+  阶段=释放请求后；时间=2026-12-02T06:46:33.962778Z；已加载类=1110；已卸载类=24；Java活线程=6
+  直接池：数量=0；容量=0；内存=0
+  直接池：数量=0；容量=0；内存=0
+
+ch13-01　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xint -Xms16m -Xmx64m -Xlog:exceptions=info:file=chapters/ch13-interpreter/evidence/runs/ch13-20261103-01/exceptions.log:uptime,level,tags -cp code/chapters/ch13-interpreter/target/classes org.example.jvminternals.ch13.ExceptionJourney
+  阶段=解释模式异常观察开始
+  阶段=外层捕获；类型=IllegalArgumentException
+  阶段=中层finally；模式=1
+  阶段=外层捕获；类型=ArithmeticException
+  阶段=正常结束
+
+ch14-01　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xms16m -Xmx64m -Xbatch -XX:+UnlockDiagnosticVMOptions -XX:+LogCompilation -XX:LogFile=chapters/ch14-dispatch/evidence/runs/ch14-20261103-01/compilation.xml -XX:+PrintCompilation -XX:+PrintInlining '-XX:CompileCommand=dontinline,org.example.jvminternals.ch14.DispatchJourney::call' '-XX:CompileCommand=print,org.example.jvminternals.ch14.DispatchJourney::call' -cp code/chapters/ch14-dispatch/target/classes org.example.jvminternals.ch14.DispatchJourney
+  阶段=单接收者
+  阶段=四接收者；前段结果=5000050000
+  阶段=正常结束；结果=25000450000
+
+ch15-01　退出 0
+(cd code && /opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xms16m -Xmx128m -Xlog:class+load=info:file=../chapters/ch15-dynamic-invocation/evidence/runs/ch15-20261103-01/classes.log:uptime,level,tags -cp chapters/ch15-dynamic-invocation/target/classes org.example.jvminternals.ch15.DynamicJourney)
+  阶段=动态调用首次；值=初始目标
+  阶段=动态调用更新；值=更新目标
+  阶段=常量首次；值=已解析值
+  阶段=常量后续；值=已解析值
+  阶段=正常结束
+
+ch16-01　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xms16m -Xmx64m -XX:+StartAttachListener -XX:+UnlockDiagnosticVMOptions -XX:+LogCompilation -XX:LogFile=chapters/ch16-tiered-compilation/evidence/runs/ch16-20261103-02/compilation.xml -XX:+PrintCompilation -XX:+PrintInlining '-XX:CompileCommand=dontinline,org.example.jvminternals.ch16.TieredJourney::hot' -cp code/chapters/ch16-tiered-compilation/target/classes org.example.jvminternals.ch16.TieredJourney
+  阶段=画像与编译活动开始；进程存活毫秒=10059
+  阶段=后续固定调用开始；进程存活毫秒=20082
+  阶段=正常结束；结果=-5706621994；进程存活毫秒=20095
+
+ch17-01　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xms16m -Xmx64m -Xbatch -XX:+UnlockDiagnosticVMOptions -XX:+LogCompilation -XX:LogFile=chapters/ch17-compiler-optimizations/evidence/runs/ch17-20261103-01/compilation.xml -XX:+PrintCompilation -XX:+PrintInlining '-XX:CompileCommand=dontinline,org.example.jvminternals.ch17.OptimizationJourney::folded' '-XX:CompileCommand=dontinline,org.example.jvminternals.ch17.OptimizationJourney::local' '-XX:CompileCommand=dontinline,org.example.jvminternals.ch17.OptimizationJourney::escaped' '-XX:CompileCommand=dontinline,org.example.jvminternals.ch17.OptimizationJourney::locked' '-XX:CompileCommand=dontinline,org.example.jvminternals.ch17.OptimizationJourney::transform' '-XX:CompileCommand=print,org.example.jvminternals.ch17.OptimizationJourney::*' -cp code/chapters/ch17-compiler-optimizations/target/classes org.example.jvminternals.ch17.OptimizationJourney
+  阶段=优化候选开始；次数=50000
+  阶段=正常结束；结果=10001532512；数组末项=256；发布值=49999
+
+ch18-01　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xms16m -Xmx64m -Xbatch -XX:+UnlockDiagnosticVMOptions -XX:+LogCompilation -XX:LogFile=chapters/ch18-deoptimization/evidence/runs/ch18-20261103-01/compilation.xml -XX:+PrintCompilation -XX:+PrintInlining '-XX:CompileCommand=dontinline,org.example.jvminternals.ch18.RecoveryJourney::evaluate' '-XX:CompileCommand=dontinline,org.example.jvminternals.ch18.RecoveryJourney::longLoop' -XX:StartFlightRecording=filename=chapters/ch18-deoptimization/evidence/runs/ch18-20261103-01/recovery.jfr,settings=profile,dumponexit=true -cp code/chapters/ch18-deoptimization/target/classes org.example.jvminternals.ch18.RecoveryJourney
+  阶段=局部接收者；次数=100000
+  阶段=更换接收者；结果=14999950000
+  阶段=长循环开始；发布字段=49999,50000
+  阶段=正常结束；结果=1176801470940024216
+
+ch19-01　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xms16m -Xmx64m -XX:+UseSerialGC '-Xlog:gc*,gc+ref=debug:file=chapters/ch19-gc-foundations/evidence/runs/ch19-20261103-01/gc.log:uptime,level,tags' -cp code/chapters/ch19-gc-foundations/target/classes org.example.jvminternals.ch19.ReferenceJourney
+  INFO: 阶段=强持有，弱引用仍指向对象=true
+  INFO: 队列观察序号=0，引用类型=WeakReference
+  INFO: 队列观察序号=1，引用类型=PhantomReference
+  INFO: 阶段=窗口结束，弱引用已清除=true，虚引用get=null
+  INFO: 清理动作=显式执行；本例没有外部资源
+
+ch20-01　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xms16m -Xmx64m -XX:+UseG1GC '-Xlog:gc*,safepoint=debug,handshake=debug:file=chapters/ch20-safepoints-barriers/evidence/runs/ch20-20261103-01/runtime.log:uptimemillis,level,tags' -cp code/chapters/ch20-safepoints-barriers/target/classes org.example.jvminternals.ch20.SafepointJourney
+  INFO: 阶段=教学线程启动
+  INFO: 阶段=主线程第一次请求回收
+  INFO: 阶段=主线程第二次请求回收
+  INFO: 阶段=教学线程自然完成
+  INFO: 阶段=线程收尾，末块字节=23
+
+ch21-01　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xms128m -Xmx128m -XX:ActiveProcessorCount=2 -XX:+UseSerialGC '-Xlog:gc*,gc+age=trace,gc+ergo=trace:file=chapters/ch21-basic-collectors/evidence/runs/ch21-20261103-01/Serial.log:uptime,level,tags' -cp code/chapters/ch21-basic-collectors/target/classes org.example.jvminternals.ch21.AllocationJourney
+  INFO: 阶段=开始，累计载荷预算64 MiB，环形持有1 MiB
+  INFO: 阶段=0完成，累计载荷MiB=32
+  INFO: 阶段=1完成，累计载荷MiB=64
+  INFO: 阶段=正常退出，末块标记=-1
+
+ch21-02　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xms128m -Xmx128m -XX:ActiveProcessorCount=2 -XX:+UseParallelGC '-Xlog:gc*,gc+age=trace,gc+ergo=trace:file=chapters/ch21-basic-collectors/evidence/runs/ch21-20261103-01/Parallel.log:uptime,level,tags' -cp code/chapters/ch21-basic-collectors/target/classes org.example.jvminternals.ch21.AllocationJourney
+  INFO: 阶段=开始，累计载荷预算64 MiB，环形持有1 MiB
+  INFO: 阶段=0完成，累计载荷MiB=32
+  INFO: 阶段=1完成，累计载荷MiB=64
+  INFO: 阶段=正常退出，末块标记=-1
+
+ch21-03　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xms128m -Xmx128m -XX:ActiveProcessorCount=2 -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC '-Xlog:gc*,gc+age=trace,gc+ergo=trace:file=chapters/ch21-basic-collectors/evidence/runs/ch21-20261103-01/Epsilon.log:uptime,level,tags' -cp code/chapters/ch21-basic-collectors/target/classes org.example.jvminternals.ch21.AllocationJourney
+  INFO: 阶段=开始，累计载荷预算64 MiB，环形持有1 MiB
+  INFO: 阶段=0完成，累计载荷MiB=32
+  INFO: 阶段=1完成，累计载荷MiB=64
+  INFO: 阶段=正常退出，末块标记=-1
+
+ch22-01　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xms128m -Xmx128m -XX:ActiveProcessorCount=2 -XX:+UseG1GC -XX:G1HeapRegionSize=1m -XX:InitiatingHeapOccupancyPercent=20 -XX:-G1UseAdaptiveIHOP -XX:+ExplicitGCInvokesConcurrent '-Xlog:gc*,gc+ergo+cset=trace,gc+remset=debug:file=chapters/ch22-g1/evidence/runs/ch22-20261103-01/g1.log:uptimemillis,level,tags' -cp code/chapters/ch22-g1/target/classes org.example.jvminternals.ch22.RegionJourney
+  INFO: 阶段=长期持有32 MiB，短命分配64 MiB
+  INFO: 阶段=释放一半长期持有，请求并发回收
+  INFO: 阶段=后续128 MiB短命分配，保留16 MiB
+  INFO: 阶段=正常退出，保留块=32,768，末块字节=63
+
+ch23-01　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xms128m -Xmx128m -XX:ActiveProcessorCount=2 -XX:ParallelGCThreads=2 -XX:ConcGCThreads=1 -XX:+UseZGC '-Xlog:gc*:file=chapters/ch23-zgc/evidence/runs/ch23-20261103-01/zgc.log:uptimemillis,level,tags' -cp code/chapters/ch23-zgc/target/classes org.example.jvminternals.ch23.ConcurrentCycleJourney
+  INFO: 阶段=建立长期持有12 MiB，uptimeMs=60，累计载荷MiB=12，已提交字节=134,217,728，已用字节=16,777,216，最大堆字节=134,217,728
+  INFO: 阶段=分配阶段0结束，uptimeMs=702，累计载荷MiB=108，已提交字节=134,217,728，已用字节=98,566,144，最大堆字节=134,217,728
+  INFO: 阶段=长期持有降至6 MiB，请求全代观察，uptimeMs=704，累计载荷MiB=108，已提交字节=134,217,728，已用字节=98,566,144，最大堆字节=134,217,728
+  INFO: 阶段=分配阶段1结束，uptimeMs=1,318，累计载荷MiB=204，已提交字节=134,217,728，已用字节=115,343,360，最大堆字节=134,217,728
+  INFO: 阶段=正常退出，存活块长度=32,768，最近标记=23
+
+ch24-01　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xms128m -Xmx128m -XX:ActiveProcessorCount=2 -XX:ParallelGCThreads=2 -XX:ConcGCThreads=1 -XX:+UseShenandoahGC -XX:ShenandoahGCMode=satb '-Xlog:gc*,gc+age=trace,gc+stats=debug:file=chapters/ch24-shenandoah/evidence/runs/ch24-20261103-01/satb.log:uptimemillis,level,tags' -cp code/chapters/ch23-zgc/target/classes org.example.jvminternals.ch23.ConcurrentCycleJourney
+  INFO: 阶段=建立长期持有12 MiB，uptimeMs=44，累计载荷MiB=12，已提交字节=134,217,728，已用字节=15,176,432，最大堆字节=134,217,728
+  INFO: 阶段=分配阶段0结束，uptimeMs=672，累计载荷MiB=108，已提交字节=134,217,728，已用字节=47,822,872，最大堆字节=134,217,728
+  INFO: 阶段=长期持有降至6 MiB，请求全代观察，uptimeMs=678，累计载荷MiB=108，已提交字节=134,217,728，已用字节=48,018,808，最大堆字节=134,217,728
+  INFO: 阶段=分配阶段1结束，uptimeMs=1,260，累计载荷MiB=204，已提交字节=134,217,728，已用字节=24,916,176，最大堆字节=134,217,728
+  INFO: 阶段=正常退出，存活块长度=32,768，最近标记=23
+
+ch24-02　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xms128m -Xmx128m -XX:ActiveProcessorCount=2 -XX:ParallelGCThreads=2 -XX:ConcGCThreads=1 -XX:+UseShenandoahGC -XX:ShenandoahGCMode=generational '-Xlog:gc*,gc+age=trace,gc+stats=debug:file=chapters/ch24-shenandoah/evidence/runs/ch24-20261103-01/generational.log:uptimemillis,level,tags' -cp code/chapters/ch23-zgc/target/classes org.example.jvminternals.ch23.ConcurrentCycleJourney
+  INFO: 阶段=建立长期持有12 MiB，uptimeMs=45，累计载荷MiB=12，已提交字节=134,217,728，已用字节=15,176,432，最大堆字节=134,217,728
+  INFO: 阶段=分配阶段0结束，uptimeMs=646，累计载荷MiB=108，已提交字节=134,217,728，已用字节=47,484,528，最大堆字节=134,217,728
+  INFO: 阶段=长期持有降至6 MiB，请求全代观察，uptimeMs=649，累计载荷MiB=108，已提交字节=134,217,728，已用字节=47,680,464，最大堆字节=134,217,728
+  INFO: 阶段=分配阶段1结束，uptimeMs=1,261，累计载荷MiB=204，已提交字节=134,217,728，已用字节=107,339,200，最大堆字节=134,217,728
+  INFO: 阶段=正常退出，存活块长度=32,768，最近标记=23
+
+ch24-03　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -XX:+UseShenandoahGC -XX:+PrintFlagsFinal -version
+  bool PrintFlagsFinal                          = true                                      {product} {command line}
+  bool UseShenandoahGC                          = true                                      {product} {command line}
+  openjdk version "25.0.5.1" 2026-11-17
+
+ch25-01　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx128m -cp code/chapters/ch25-memory-model/target/classes org.example.jvminternals.ch25.PublicationJourney
+  读取：payload=42 final=7
+  结束：count=2 ready=true
+
+ch26-01　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx128m -XX:+StartAttachListener -cp code/chapters/ch26-platform-threads/target/classes org.example.jvminternals.ch26.PlatformJourney
+  观察窗口：12秒，允许采集两份转储与系统线程信息
+  终止：parker=TERMINATED waiter=TERMINATED
+
+ch27-01　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx128m -XX:+StartAttachListener -XX:StartFlightRecording=settings=code/chapters/ch27-monitors/target/monitors.jfc,filename=code/chapters/ch27-monitors/target/monitors.jfr,dumponexit=true '-Xlog:monitorinflation=trace:file=code/chapters/ch27-monitors/target/monitorinflation.log:uptimemillis,level,tags' -cp code/chapters/ch27-monitors/target/classes org.example.jvminternals.ch27.MonitorJourney
+  观察窗口：pid=8444
+  结束：count=1 hash=959869407
+
+ch27-02　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx128m -XX:+UnlockDiagnosticVMOptions -XX:+PrintFlagsFinal -version
+  size_t MaxHeapSize                              = 134217728                                 {product} {command line}
+  bool PrintFlagsFinal                          = true                                      {product} {command line}
+  openjdk version "25.0.5.1" 2026-11-17
+
+ch27-03　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx128m -XX:+UnlockDiagnosticVMOptions -XX:+UseCompactObjectHeaders -XX:+PrintFlagsFinal -version
+  size_t MaxHeapSize                              = 134217728                                 {product} {command line}
+  bool PrintFlagsFinal                          = true                                      {product} {command line}
+  openjdk version "25.0.5.1" 2026-11-17
+
+ch28-01　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx128m --enable-native-access=ALL-UNNAMED -XX:+StartAttachListener -Djdk.virtualThreadScheduler.parallelism=1 -Djdk.virtualThreadScheduler.maxPoolSize=1 -Djava.library.path=code/chapters/ch28-virtual-threads/target -XX:StartFlightRecording=settings=code/chapters/ch28-virtual-threads/target/virtual.jfc,filename=code/chapters/ch28-virtual-threads/target/monitor.jfr,dumponexit=true -cp code/chapters/ch28-virtual-threads/target/classes org.example.jvminternals.ch28.VirtualJourney monitor
+  观察窗口：pid=8459 mode=monitor
+
+ch28-02　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx128m --enable-native-access=ALL-UNNAMED -XX:+StartAttachListener -Djdk.virtualThreadScheduler.parallelism=1 -Djdk.virtualThreadScheduler.maxPoolSize=1 -Djava.library.path=code/chapters/ch28-virtual-threads/target -XX:StartFlightRecording=settings=code/chapters/ch28-virtual-threads/target/virtual.jfc,filename=code/chapters/ch28-virtual-threads/target/native.jfr,dumponexit=true -cp code/chapters/ch28-virtual-threads/target/classes org.example.jvminternals.ch28.VirtualJourney native
+  观察窗口：pid=8465 mode=native
+
+ch29-01　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx128m -cp code/chapters/ch29-scoped-concurrency/target/classes org.example.jvminternals.ch29.ContextJourney
+  作用域退出：isBound=false
+
+ch29-02　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java --enable-preview -Xmx128m -cp code/chapters/ch29-scoped-concurrency/preview/target/classes org.example.jvminternals.ch29.StructuredJourney
+  任务作用域已关闭
+  绑定退出：isBound=false
+
+ch30-01　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx64m -cp code/chapters/ch30-startup-sharing/target/startup.jar org.example.jvminternals.ch30.StartupJourney
+  CH30 类初始化：当前进程建立静态状态
+  CH30 入口：参数数=0 uptimeMs=34
+  CH30 main返回：非守护工作线程仍有自己的结束边界
+  CH30 工作线程结束
+  CH30 关闭钩子：本轮正常关闭
+
+ch30-02　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx64m -jar code/chapters/ch30-startup-sharing/target/startup.jar archive-entry
+  CH30 类初始化：当前进程建立静态状态
+  CH30 入口：参数数=1 uptimeMs=34
+  CH30 main返回：非守护工作线程仍有自己的结束边界
+  CH30 工作线程结束
+  CH30 关闭钩子：本轮正常关闭
+
+ch30-03　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx64m --module-path code/chapters/ch30-startup-sharing/target/startup.jar --module startup/org.example.jvminternals.ch30.StartupJourney module-entry
+  CH30 类初始化：当前进程建立静态状态
+  CH30 入口：参数数=1 uptimeMs=48
+  CH30 main返回：非守护工作线程仍有自己的结束边界
+  CH30 工作线程结束
+  CH30 关闭钩子：本轮正常关闭
+
+ch30-04　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx64m -cp code/chapters/ch30-startup-sharing/target/startup.jar org.example.jvminternals.ch30.InstanceEntry chapter30
+  CH30 实例入口：先执行无参数构造器
+  CH30 选择带参数实例main：参数数=1
+
+ch30-05　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx64m code/chapters/ch30-startup-sharing/compact/CompactEntry.java
+  CH30 紧凑源文件：实例无参数入口
+
+ch30-06　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx64m -cp code/chapters/ch30-startup-sharing/target/compact CompactEntry
+  CH30 紧凑源文件：实例无参数入口
+
+ch30-07　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx64m -XX:ArchiveClassesAtExit=code/chapters/ch30-startup-sharing/target/startup.jsa -Xlog:class+load=info,cds=info:file=chapters/ch30-startup-sharing/evidence/runs/ch30-20261103-01/dynamic-create.log -cp code/chapters/ch30-startup-sharing/target/startup.jar org.example.jvminternals.ch30.StartupJourney
+  CH30 类初始化：当前进程建立静态状态
+  [0.222s][warning][cds] Skipping jdk/internal/event/ThreadSleepEvent: JFR event class
+  [0.223s][warning][cds] Skipping jdk/internal/event/Event: Not in loaded state
+  [0.223s][warning][cds] Skipping jdk/internal/event/ThreadSleepEvent: Not in loaded state
+  [0.223s][warning][cds] Skipping jdk/internal/event/Event: JFR event class
+
+ch30-08　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx64m -Xshare:on -XX:SharedArchiveFile=code/chapters/ch30-startup-sharing/target/startup.jsa -Xlog:class+load=info,cds=info:file=chapters/ch30-startup-sharing/evidence/runs/ch30-20261103-01/dynamic-use.log -cp code/chapters/ch30-startup-sharing/target/startup.jar org.example.jvminternals.ch30.StartupJourney
+  CH30 类初始化：当前进程建立静态状态
+  CH30 入口：参数数=0 uptimeMs=34
+  CH30 main返回：非守护工作线程仍有自己的结束边界
+  CH30 工作线程结束
+  CH30 关闭钩子：本轮正常关闭
+
+ch30-09　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx64m -Xshare:off -Xlog:class+load=info:file=chapters/ch30-startup-sharing/evidence/runs/ch30-20261103-01/sharing-off.log -cp code/chapters/ch30-startup-sharing/target/startup.jar org.example.jvminternals.ch30.StartupJourney
+  CH30 类初始化：当前进程建立静态状态
+  CH30 入口：参数数=0 uptimeMs=94
+  CH30 main返回：非守护工作线程仍有自己的结束边界
+  CH30 工作线程结束
+  CH30 关闭钩子：本轮正常关闭
+
+ch30-10　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx64m -Xshare:off -XX:DumpLoadedClassList=code/chapters/ch30-startup-sharing/target/startup.classlist -cp code/chapters/ch30-startup-sharing/target/startup.jar org.example.jvminternals.ch30.StartupJourney
+  CH30 类初始化：当前进程建立静态状态
+  CH30 入口：参数数=0 uptimeMs=69
+  CH30 main返回：非守护工作线程仍有自己的结束边界
+  CH30 工作线程结束
+  CH30 关闭钩子：本轮正常关闭
+
+ch30-11　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx64m -Xshare:dump -XX:SharedClassListFile=code/chapters/ch30-startup-sharing/target/startup.classlist -XX:SharedArchiveFile=code/chapters/ch30-startup-sharing/target/static.jsa -cp code/chapters/ch30-startup-sharing/target/startup.jar
+  [0.223s][warning][cds] Skipping jdk/internal/event/Event: JFR event class
+
+ch30-12　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx64m -Xshare:on -XX:SharedArchiveFile=code/chapters/ch30-startup-sharing/target/static.jsa -Xlog:class+load=info:file=chapters/ch30-startup-sharing/evidence/runs/ch30-20261103-01/static-use.log -cp code/chapters/ch30-startup-sharing/target/startup.jar org.example.jvminternals.ch30.StartupJourney
+  CH30 类初始化：当前进程建立静态状态
+  CH30 入口：参数数=0 uptimeMs=33
+  CH30 main返回：非守护工作线程仍有自己的结束边界
+  CH30 工作线程结束
+  CH30 关闭钩子：本轮正常关闭
+
+ch31-01　退出 0
+/usr/bin/time -p /opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx64m -XX:AOTMode=record -XX:AOTConfiguration=code/chapters/ch31-aot-cache/target/training.aotconfig '-Xlog:aot*=debug,jit+compilation=debug:file=chapters/ch31-aot-cache/evidence/runs/ch31-20261103-01/training.log' -cp code/chapters/ch31-aot-cache/target/cache.jar org.example.jvminternals.ch31.CacheJourney add
+  CH31 入口 mode=add uptimeMs=73
+  CH31 就绪 uptimeMs=89
+  CH31 请求流结束 result=1800390000
+  CH31 结束 uptimeMs=90
+  AOTConfiguration recorded: code/chapters/ch31-aot-cache/target/training.aotconfig
+
+ch31-02　退出 0
+/usr/bin/time -p /opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx64m -XX:AOTMode=create -XX:AOTConfiguration=code/chapters/ch31-aot-cache/target/training.aotconfig -XX:AOTCache=code/chapters/ch31-aot-cache/target/cache.aot '-Xlog:aot*=debug:file=chapters/ch31-aot-cache/evidence/runs/ch31-20261103-01/assembly.log' -cp code/chapters/ch31-aot-cache/target/cache.jar
+  AOTCache creation is complete: code/chapters/ch31-aot-cache/target/cache.aot 12058624 bytes
+  real 0.95
+  user 0.50
+  sys 0.44
+
+ch31-03　退出 0
+/usr/bin/time -p /opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx64m -XX:AOTMode=on -XX:AOTCache=code/chapters/ch31-aot-cache/target/cache.aot '-Xlog:aot*=debug,class+load=info,jit+compilation=debug:file=chapters/ch31-aot-cache/evidence/runs/ch31-20261103-01/deploy.log' -cp code/chapters/ch31-aot-cache/target/cache.jar org.example.jvminternals.ch31.CacheJourney add
+  CH31 入口 mode=add uptimeMs=54
+  CH31 就绪 uptimeMs=61
+  CH31 请求流结束 result=1800390000
+  CH31 结束 uptimeMs=62
+
+ch31-04　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx64m -XX:AOTCacheOutput=code/chapters/ch31-aot-cache/target/simple.aot -Xlog:aot=info:file=chapters/ch31-aot-cache/evidence/runs/ch31-20261103-01/simple.log -cp code/chapters/ch31-aot-cache/target/cache.jar org.example.jvminternals.ch31.CacheJourney add
+  CH31 入口 mode=add uptimeMs=71
+  CH31 就绪 uptimeMs=87
+  CH31 请求流结束 result=1800390000
+  CH31 结束 uptimeMs=89
+  Temporary AOTConfiguration recorded: code/chapters/ch31-aot-cache/target/simple.aot.config
+
+ch31-05　退出 0
+/usr/bin/time -p /opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx64m -XX:AOTMode=off '-Xlog:class+load=info,jit+compilation=debug:file=chapters/ch31-aot-cache/evidence/runs/ch31-20261103-01/off.log' -cp code/chapters/ch31-aot-cache/target/cache.jar org.example.jvminternals.ch31.CacheJourney add
+  CH31 入口 mode=add uptimeMs=70
+  CH31 就绪 uptimeMs=98
+  CH31 请求流结束 result=1800390000
+  CH31 结束 uptimeMs=100
+
+ch31-06　退出 0
+/usr/bin/time -p /opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx64m -XX:AOTMode=on -XX:AOTCache=code/chapters/ch31-aot-cache/target/cache.aot '-Xlog:aot*=debug,class+load=info,jit+compilation=debug:file=chapters/ch31-aot-cache/evidence/runs/ch31-20261103-01/changed.log' -cp code/chapters/ch31-aot-cache/target/cache.jar org.example.jvminternals.ch31.CacheJourney multiply
+  CH31 入口 mode=multiply uptimeMs=54
+  CH31 就绪 uptimeMs=64
+  CH31 请求流结束 result=5399910000
+  CH31 结束 uptimeMs=65
+
+ch31-07　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx64m -XX:AOTMode=on -XX:AOTCache=code/chapters/ch31-aot-cache/target/cache.aot '-Xlog:training=debug,aot+training=debug,jit+compilation=debug:file=chapters/ch31-aot-cache/evidence/runs/ch31-20261103-01/profile-replay.log' -cp code/chapters/ch31-aot-cache/target/cache.jar org.example.jvminternals.ch31.CacheJourney add
+  CH31 入口 mode=add uptimeMs=24
+  CH31 就绪 uptimeMs=31
+  CH31 请求流结束 result=1800390000
+  CH31 结束 uptimeMs=32
+
+ch32-01　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx64m --enable-native-access=ALL-UNNAMED "-Dch32.library=/private/tmp/jvm-book-audit-20261202.5TRaB3/code/chapters/ch32-native-interop/target/libch32.dylib" -cp code/chapters/ch32-native-interop/target/classes org.example.jvminternals.ch32.NativeJourney
+  CH32 本地库已加载
+  CH32 临界区求和=10
+  CH32 原生线程回调：ch32-attached virtual=false
+  CH32 附加线程返回状态=0
+  CH32 全局及弱全局引用已释放
+
+ch32-02　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx64m --enable-native-access=ALL-UNNAMED "-Dch32.library=/private/tmp/jvm-book-audit-20261202.5TRaB3/code/chapters/ch32-native-interop/target/libch32.dylib" -cp code/chapters/ch32-native-interop/target/classes org.example.jvminternals.ch32.ForeignJourney
+  CH32 堆内段 bytes=12 native=false
+  CH32 本地段 bytes=12 alive=true owner=true first=2
+  CH32 下行调用及同步上行回调 result=34
+  CH32 Arena关闭后 alive=false；不再解引用本地段或调用桩
+
+ch32-03　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx64m "-Dch32.library=/private/tmp/jvm-book-audit-20261202.5TRaB3/code/chapters/ch32-native-interop/target/libch32.dylib" -cp code/chapters/ch32-native-interop/target/classes org.example.jvminternals.ch32.NativeJourney
+  CH32 本地库已加载
+  CH32 临界区求和=10
+  CH32 原生线程回调：ch32-attached virtual=false
+  CH32 附加线程返回状态=0
+  CH32 全局及弱全局引用已释放
+
+ch32-04　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx64m "-Dch32.library=/private/tmp/jvm-book-audit-20261202.5TRaB3/code/chapters/ch32-native-interop/target/libch32.dylib" -cp code/chapters/ch32-native-interop/target/classes org.example.jvminternals.ch32.ForeignJourney
+  CH32 堆内段 bytes=12 native=false
+  CH32 本地段 bytes=12 alive=true owner=true first=2
+  CH32 下行调用及同步上行回调 result=34
+  CH32 Arena关闭后 alive=false；不再解引用本地段或调用桩
+
+ch33-01　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx64m -XX:+StartAttachListener -XX:NativeMemoryTracking=summary -javaagent:code/chapters/ch33-observability/target/observation-agent.jar '-Xlog:class+load=info,safepoint=info:file=code/chapters/ch33-observability/target/runtime.log:uptime,level,tags,tid:filecount=2,filesize=1m' -cp code/chapters/ch33-observability/target/classes org.example.jvminternals.ch33.ObservationJourney
+  重转换 value=retransform
+  重定义 value=redefine
+  诊断窗口开始
+  诊断窗口结束
+
+ch33-02　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx64m -XX:StartFlightRecording=settings=profile,filename=code/chapters/ch33-observability/target/observation.jfr -javaagent:code/chapters/ch33-observability/target/observation-agent.jar '-Xlog:redefine+class*=debug:file=code/chapters/ch33-observability/target/redefine.log:uptime,level,tags' -cp code/chapters/ch33-observability/target/classes org.example.jvminternals.ch33.ObservationJourney
+  重转换 value=retransform
+  重定义 value=redefine
+  诊断窗口开始
+  诊断窗口结束
+
+ch34-01　退出 0
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xmx64m -cp code/chapters/ch34-flight-recorder/target/classes org.example.jvminternals.ch34.LatencyJourney code/chapters/ch34-flight-recorder/target/latency.jfr
+  请求完成 id=1
+  请求完成 id=2
+  请求完成 id=3
+  记录已保存，checksum=7628710249953105699
+
+独立工具观察
+第 2、9 章。首次沙箱内附加返回 Operation not permitted，首次在外部采样时窗口已错过。以下命令只观察本次启动的子进程，开启附加监听并重新采集，程序退出 0。
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xms32m -Xmx128m -XX:+StartAttachListener -XX:NativeMemoryTracking=detail -cp code/chapters/ch01-architecture/target/classes org.example.jvminternals.ch01.ProgramJourney code/chapters/ch01-architecture/src/main/resources/message.txt 60 > audit-output/ch02-replay.txt 2>&1 &
+journey_pid=$!
+sleep 2
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/jcmd "$journey_pid" GC.heap_info > audit-output/replay02-heap.txt 2>&1
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/jcmd "$journey_pid" VM.native_memory detail scale=KB > audit-output/replay02-nmt.txt 2>&1
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/jcmd "$journey_pid" Thread.print -l > audit-output/replay02-threads.txt 2>&1
+/bin/ps -p "$journey_pid" -o pid,ppid,%cpu,rss,vsz,etime,command > audit-output/replay02-ps.txt 2>&1
+/usr/bin/vmmap -summary "$journey_pid" > audit-output/replay02-map.txt 2>&1
+wait "$journey_pid"
+实测返回：目标 8553，堆 committed 34816K，used 5246K，ps RSS 62192（1024 字节为单位）。线程、进程映射及本地内存统计的原始输出见 replay02-*。
+
+第 3 章。首次沙箱内调试器未能启动子进程。在当前用户权限下执行相同命令，三个断点均命中，子进程退出 0。
+lldb --batch --no-lldbinit \
+  -o 'settings set target.disable-aslr false' \
+  -o 'breakpoint set --name JNI_CreateJavaVM' -o run -o 'bt 6' \
+  -o 'breakpoint disable 1' \
+  -o 'breakpoint set --name ClassFileParser::parse_stream' -o continue -o 'bt 6' \
+  -o 'breakpoint disable 2' \
+  -o 'breakpoint set --name InterpreterRuntime::_new' -o continue -o 'bt 6' \
+  -o 'breakpoint disable 3' -o continue \
+  -- /opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -Xint -XX:-UseTLAB -Xms32m -Xmx128m \
+  -cp code/chapters/ch01-architecture/target/classes \
+  org.example.jvminternals.ch01.ProgramJourney \
+  code/chapters/ch01-architecture/src/main/resources/message.txt 0
+  libjvm.dylib`JNI_CreateJavaVM
+  libjvm.dylib`ClassFileParser::parse_stream(ClassFileStream const*, JavaThread*)
+  libjvm.dylib`InterpreterRuntime::_new(JavaThread*, ConstantPool*, int)
+
+第 4 章。核验首次自选输出父目录尚未创建，产生 NoSuchFileException。改回章内 mktemp 步骤后两个类文件各 190 字节，反汇编常量为 ±7 和 ±9。首次操作及成功重试分别保留。
+
+第 12 章。首轮三阶段业务均完成，诊断首轮附加失败。重新开启附加监听后使用同一新进程的基线、持有、释放窗口对照。
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/java -XX:+StartAttachListener -Xms32m -Xmx128m -Xss512k -XX:MaxDirectMemorySize=16m -XX:NativeMemoryTracking=summary -Xlog:class+unload=info,gc+metaspace=info,gc=info:file=chapters/ch12-native-memory/evidence/runs/ch12-20261103-02/lifecycle.log -cp code/chapters/ch12-native-memory/target/classes org.example.jvminternals.ch12.NativeJourney code/chapters/ch12-native-memory/target/disposable > audit-output/ch12-replay.txt 2>&1 &
+native_pid=$!
+sleep 3
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/jcmd "$native_pid" VM.native_memory baseline > audit-output/replay12-base.txt 2>&1
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/jcmd "$native_pid" GC.heap_info > audit-output/replay12-base-heap.txt 2>&1
+sleep 45
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/jcmd "$native_pid" VM.native_memory summary.diff scale=KB > audit-output/replay12-held.txt 2>&1
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/jcmd "$native_pid" VM.classloader_stats > audit-output/replay12-held-classes.txt 2>&1
+sleep 45
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/jcmd "$native_pid" VM.native_memory summary.diff scale=KB > audit-output/replay12-release.txt 2>&1
+/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/jcmd "$native_pid" VM.classloader_stats > audit-output/replay12-release-classes.txt 2>&1
+wait "$native_pid"
+  基线：Baseline taken
+  持有：Total: reserved=1609262KB +4462KB, committed=121630KB +3246KB
+  释放：Total: reserved=1600102KB -4699KB, committed=110006KB -8379KB
+
+反汇编和事件读取，均退出 0
+ch04-javap-old  /opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/javap -c code/chapters/ch04-classfile/target/ch04-reader.7NIfsy/classfiles/original/GeneratedNumber.class
+ch04-javap-new  /opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/javap -c code/chapters/ch04-classfile/target/ch04-reader.7NIfsy/classfiles/transformed/GeneratedNumber.class
+ch27-events  /opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/jfr summary code/chapters/ch27-monitors/target/monitors.jfr
+ch28-monitor  /opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/jfr summary code/chapters/ch28-virtual-threads/target/monitor.jfr
+ch28-native  /opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/jfr print --events jdk.VirtualThreadPinned code/chapters/ch28-virtual-threads/target/native.jfr
+ch33-redefine  /opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/jfr summary code/chapters/ch33-observability/target/observation.jfr
+ch34-latency  /opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/jfr print --events 'book.*' code/chapters/ch34-flight-recorder/target/latency.jfr
+ch18-trap  /opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home/bin/jfr print --events jdk.Deoptimization chapters/ch18-deoptimization/evidence/runs/ch18-20261103-01/recovery.jfr
+
+页面观察
+Chrome 158.0.8127.89，桌面窗口 1440 × 1000，窄屏网页视口 390 × 844，另抽看 768 × 1000。
+第 4 章图 4-2 全页 clientWidth/scrollWidth = 390/390；图框 clientWidth/scrollWidth = 356/760；实际横向滚动后 scrollLeft 由 0 变到 404。
+第 32 章源码页实际拖选跨行片段。离屏窗口的选区正常，稍后系统剪贴板比较未匹配。用可见 Chrome 重新复制，立即通过 pbpaste 和 cmp 比较系统剪贴板与已知选区，退出 0，保留中间空行。下行为实际选区。
+package org.example.jvminternals.ch32;
+
+import java.lang.foreign.Arena
+
+打印样张采用 Chrome 默认 Letter 纸。第 4 章正文 15 页、附录 C 4 页、第 32 章源码页 6 页。来源页与正文使用同一份共用样式。
+
+交付副本目录复核
+11 月 3 日展开副本的 66 份 Java／C 文件均在 jvm-internals/chapters/。归档清单同样列出 66 个该前缀的源文件及根 jvm-internals/pom.xml。按章节相对路径比对展开副本与当前工作树的内容摘要，66 对均相同。

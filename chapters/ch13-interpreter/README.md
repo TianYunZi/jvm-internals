@@ -2,6 +2,12 @@
 
 Java开发工具包（Java Development Kit，JDK）25.0.5.0.2、HotSpot、macOS AArch64；工具显式选用下列目录。源码位于 code/chapters/ch13-interpreter/src/main/java，页面阅读副本为[sources.html](sources.html)。
 
+<h2 id="first-run">第一次跟读</h2>
+
+在项目根目录执行以下各节命令。新开的终端也先按[附录 F 的 Java 25 环境设置](../../appendices/f-environments/appendix.html#sec-f-java25)确认 `java -version` 和 `mvn -version` 都使用 25。
+
+先运行解释模式，找两次“外层捕获”和各自之前的“中层finally”。它把未处理异常怎样离开中层、进入外层处理器分成两个可见步骤。
+
 ## 示例与授权
 
 CH13-E01 ExceptionJourney：两个已捕获异常，固定2次、单线程、堆上限64兆二进制字节（mebibyte，MiB），不足1秒正常结束；源码main→middle→leaf。
@@ -11,10 +17,10 @@ CH13-E01 ExceptionJourney：两个已捕获异常，固定2次、单线程、堆
 ## 完整命令
 
 ```sh
-export JAVA_HOME=/opt/homebrew/Cellar/openjdk@25/25.0.5.0.2/libexec/openjdk.jdk/Contents/Home
-export PATH="$JAVA_HOME/bin:/opt/homebrew/bin:$PATH"
 mvn -f code/pom.xml -B -ntp -pl :ch13-interpreter -am compile
-java -Xint -Xms16m -Xmx64m -Xlog:exceptions=info:file=chapters/ch13-interpreter/evidence/runs/ch13-20261103-01/exceptions.log:uptime,level,tags -cp code/chapters/ch13-interpreter/target/classes org.example.jvminternals.ch13.ExceptionJourney
+run_dir=$(mktemp -d code/chapters/ch13-interpreter/target/run.XXXXXX)
+printf '本次输出目录 %s\n' "$run_dir"
+java -Xint -Xms16m -Xmx64m "-Xlog:exceptions=info:file=${run_dir:?请先创建本次运行目录}/exceptions.log:uptime,level,tags" -cp code/chapters/ch13-interpreter/target/classes org.example.jvminternals.ch13.ExceptionJourney
 javap -c -v -p -classpath code/chapters/ch13-interpreter/target/classes org.example.jvminternals.ch13.ExceptionJourney
 ```
 

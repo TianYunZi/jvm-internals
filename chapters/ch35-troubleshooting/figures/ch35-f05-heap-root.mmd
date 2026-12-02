@@ -1,0 +1,6 @@
+%%{init: {"flowchart": {"rankSpacing": 20, "padding": 8}}}%%
+flowchart TD
+  thread["读取线程（垃圾收集根）"] --> reader["target → 连接的 Reader"]
+  reader --> connection["this$0 → NioConnection<br/>保留约 1.54 吉比字节"]
+  connection --> buffer["recv_buf → 接收缓冲区集合<br/>bufs[1] → 堆内 ByteBuffer"]
+  buffer --> payload["hb → 大字节数组"]

@@ -147,7 +147,9 @@ try{
       codespan:({text})=>inline(text,'text')
     }});
     const content=renderer.parse(await readFile(join(root,'chapters',folder,'README.md'),'utf8'));
-    await writeFile(join(root,pageKey),document(folder,'运行说明',`<p><a href="chapter.html">返回正文</a></p>${content.replace(/^<h1[^>]*>[\s\S]*?<\/h1>\s*/, '')}`));
+    // 增量出版沿用既有运行页的源码入口，观察章仍由运行说明提供复用链接。
+    const sourcesLink = config.readmeSourceLinks?.includes(folder) ? ' · <a href="sources.html">源码阅读</a>' : '';
+    await writeFile(join(root,pageKey),document(folder,'运行说明',`<p><a href="chapter.html">返回正文</a>${sourcesLink}</p>${content.replace(/^<h1[^>]*>[\s\S]*?<\/h1>\s*/, '')}`));
   }
   for(const folder of config.chapters){
     console.log('静态高亮：'+folder);
@@ -169,7 +171,9 @@ try{
     const readme=renderer.parse(await readFile(join(base,'README.md'),'utf8'));
     await writeFile(join(base,'README.html'),document(folder,'运行说明',`<p><a href="chapter.html">返回正文</a> · <a href="sources.html">源码阅读</a></p>${readme.replace(/^<h1[^>]*>[\s\S]*?<\/h1>\s*/, '')}`));
   }
-  const reportDir=join(root,`执行记录/evidence/${stage}-20261103`);
+  // 新出版的证据按本次目录保存，旧阶段配置仍定位到原记录。
+  const reportDir=join(root,config.reportDirectory??`执行记录/evidence/${stage}-20261103`);
+  await mkdir(reportDir,{recursive:true});
   await writeFile(join(reportDir,'shiki-generation.json'),JSON.stringify({version:config.shikiVersion,theme:config.theme,languages:config.languages,plainTextLanguage:config.plainTextLanguage,records},null,2)+'\n');
   const copyRoot=join(root,`artifacts/${stage}-code-copy/input`);
   for(const input of inputs){
