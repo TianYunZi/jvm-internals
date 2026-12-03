@@ -52,3 +52,13 @@ node code/tools/code-highlighting/render.mjs config-reading-20261202.json
 ```
 
 生成清单保存在本次[修订证据](../../../执行记录/evidence/运行与阅读修订-20261202/shiki-generation.json)。原始片段保存在 `artifacts/reading-20261202-code-copy/input/`。
+
+## 2026 年 12 月 3 日随书报告
+
+在项目根目录执行以下命令。配置指定三份报告、火焰图目录和两份证据索引。编辑时使用 Markdown 原稿。生成后的同名阅读页自带报告目录，已出版报告之间通过阅读页互相引用。
+
+```sh
+node code/tools/code-highlighting/render.mjs config-reports-20261203.json
+```
+
+生成记录见[报告随书验证](../../../执行记录/evidence/报告随书-20261203/验证记录.md)。浏览器入口位于[核验报告与实测证据](../../../index.html#reports)。

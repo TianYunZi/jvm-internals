@@ -1,0 +1,17 @@
+{
+  "stage": "reports-20261203",
+  "reportDirectory": "执行记录/evidence/报告随书-20261203",
+  "shikiVersion": "4.6.0",
+  "theme": "github-light",
+  "languages": ["bash"],
+  "plainTextLanguage": "text",
+  "chapters": [],
+  "reports": [
+    "执行记录/2026-12-02-逐章复核报告.md",
+    "执行记录/2026-12-02-阿里云异常与内存记录.md",
+    "执行记录/2026-12-02-阿里云压力测试报告.md",
+    "chapters/ch36-performance-cases/evidence/火焰图-20261203/README.md",
+    "执行记录/evidence/逐章复核-20261202/原始材料索引.md",
+    "执行记录/evidence/逐章复核-20261202/火焰图原始证据.md"
+  ]
+}

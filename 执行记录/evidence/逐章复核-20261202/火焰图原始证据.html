@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="shiki-version" content="4.6.0">
+  <title>火焰图原始证据</title>
+  <link rel="stylesheet" href="../../../assets/book.css">
+  <script defer src="../../../assets/book-reading.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到报告正文</a>
+<header class="book-header"><a href="../../../index.html#reports">Java 虚拟机原理 · 报告与实测</a></header>
+<div class="book-layout">
+  <nav class="toc" aria-label="报告目录">
+    <strong>报告目录</strong>
+    <ol><li><a href="#归档与工具">归档与工具</a></li>
+<li><a href="#怎样从记录追到图">怎样从记录追到图</a></li>
+<li><a href="#浏览核对">浏览核对</a></li></ol>
+  </nav>
+  <main id="main">
+<h1 id="火焰图原始证据">火焰图原始证据</h1>
+<p>2026 年 12 月 3 日，使用 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-001" data-code-language="bash"><span style="color:#6F42C1">ssh</span><span style="color:#032F62"> linux-aliyun</span></code>，沿用 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-002" data-code-language="text"><span>52f713c</span></code> 的原编译输出和部署缓存。启动、分配回收、线程和本地内存各有可对应的真实采样。诊断与微基准另保留同源采样轮。火焰图总览列明每张图的单位、样本或字节权重及原始输入。<a href="../../../chapters/ch36-performance-cases/evidence/%E7%81%AB%E7%84%B0%E5%9B%BE-20261203/README.html">火焰图总览</a> · <a href="../../../chapters/ch36-performance-cases/evidence/%E7%81%AB%E7%84%B0%E5%9B%BE-20261203/%E9%87%87%E6%A0%B7%E6%B8%85%E5%8D%95.tsv">采样清单</a></p>
+<h2 id="归档与工具">归档与工具</h2>
+<p><a href="../../../artifacts/%E7%81%AB%E7%84%B0%E5%9B%BE-20261203/%E5%8E%9F%E5%A7%8B%E9%87%87%E6%A0%B7%E4%B8%8E%E6%8A%98%E5%8F%A0%E6%A0%88.tar.gz">原始采样与折叠栈归档</a>大小为 19,025,040 字节，共 638 个目录与文件条目。安全哈希算法 256 位（Secure Hash Algorithm 256-bit，SHA-256）摘要为 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-003" data-code-language="text"><span>9e0d4aae091cb2ed44dd04cba29cd4b663767eca4c2da3b49d0a3e8fbd54c2cb</span></code>。</p>
+<div class="table-wrap report-table"><table>
+<thead>
+<tr>
+<th scope="col">工具或数据</th>
+<th scope="col">版本和身份</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>专用机采样器</td>
+<td>async-profiler 4.6，Linux x86-64 发布包。SHA-256 为 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-004" data-code-language="text"><span>1e79ed54d8952889a2e74f993d22ee925e3322460d4f37a2ed95bfb88585da36</span></code>。</td>
+</tr>
+<tr>
+<td>本地转换工具</td>
+<td>async-profiler 4.6 的 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-005" data-code-language="text"><span>jfr-converter.jar</span></code>。SHA-256 为 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-006" data-code-language="text"><span>d12072c704ab62dd942a47d4c452121311e2c9f528a05bce1a81f09143ab5047</span></code>。</td>
+</tr>
+<tr>
+<td>进程外采样与合栈</td>
+<td>Linux <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-007" data-code-language="text"><span>perf</span></code> 5.10.134-20.2.al8.x86_64，FlameGraph v1.0 的 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-008" data-code-language="text"><span>stackcollapse-perf.pl</span></code>，提交 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-009" data-code-language="text"><span>a8d807a</span></code>。脚本 SHA-256 为 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-010" data-code-language="text"><span>e1d2d8e8b0cbc2c66bc85b70efc27216273305a44efc29d9760bd23d7a85d464</span></code>。</td>
+</tr>
+<tr>
+<td>部署对照共同输入</td>
+<td><code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-011" data-code-language="text"><span>cache.jar</span></code> 的 SHA-256 为 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-012" data-code-language="text"><span>7a2f658c68879ee289d3239f191b96fedd7e5aa854a37d8130cd06211a965bdd</span></code>，<code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-013" data-code-language="text"><span>aot.aot</span></code> 为 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-014" data-code-language="text"><span>68d4fb8db1213ae9a9a8c87be252a2eb85fd9b53966ddb7aff87fc410d271a14</span></code>。</td>
+</tr>
+</tbody></table>
+</div>
+<p><a href="https://github.com/async-profiler/async-profiler/releases/expanded_assets/v4.6">async-profiler 官方发行包与摘要</a> · <a href="https://github.com/brendangregg/FlameGraph/blob/a8d807a/stackcollapse-perf.pl">FlameGraph 合栈工具</a></p>
+<h2 id="怎样从记录追到图">怎样从记录追到图</h2>
+<div class="table-wrap report-table"><table>
+<thead>
+<tr>
+<th scope="col">归档位置</th>
+<th scope="col">内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-015" data-code-language="text"><span>采样环境与初次采集.txt</span></code>、<code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-016" data-code-language="text"><span>启动分配与回收采样.txt</span></code></td>
+<td>专用机基线、启动开关、分配、堆档、两档进程数及堆耗尽的实际命令。</td>
+</tr>
+<tr>
+<td><code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-017" data-code-language="text"><span>线程本地内存和微基准采样.txt</span></code></td>
+<td>线程两档、本地内存、诊断配置与两次基准独立进程的实际命令、时间和退出。</td>
+</tr>
+<tr>
+<td><code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-018" data-code-language="text"><span>外置采样命令与状态.txt</span></code>、<code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-019" data-code-language="text"><span>外置采样复核与控制组.txt</span></code></td>
+<td>缓存装配与短故障的进程外采样。保留早期附加失败和改用从子进程启动前采集后的结果。</td>
+</tr>
+<tr>
+<td><code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-020" data-code-language="text"><span>raw/</span></code></td>
+<td>原始飞行记录、控制组日志、<code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-021" data-code-language="bash"><span style="color:#6F42C1">perf</span><span style="color:#032F62"> script</span></code> 输出的调用栈和与图同名的 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-022" data-code-language="text"><span>.folded</span></code> 权重文本。两份 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-023" data-code-language="text"><span>20261202-*.jfr</span></code> 复制自 12 月 2 日的原始记录。进程外图使用相应的 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-024" data-code-language="text"><span>.perf-input.txt</span></code>，其中控制组输入限定为当次进程号。</td>
+</tr>
+<tr>
+<td><code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-025" data-code-language="text"><span>merged/</span></code></td>
+<td>用同一对照组的数据块合并的 JDK 飞行记录器（JDK Flight Recorder，JFR）文件。使用 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-026" data-code-language="bash"><span style="color:#6F42C1">jfr</span><span style="color:#032F62"> summary</span></code> 可以核对数据块与各事件总数。</td>
+</tr>
+</tbody></table>
+</div>
+<p>从清单选一张图，先读取同名 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-027" data-code-language="text"><span>.folded</span></code>。每行是从外层到内层的调用栈与最后一列权重。启动图的一个复现命令是 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-028" data-code-language="bash"><span style="color:#6F42C1">java</span><span style="color:#005CC5"> -jar</span><span style="color:#032F62"> jfr-converter.jar</span><span style="color:#005CC5"> --cpu</span><span style="color:#032F62"> merged/startup-off-cpu.jfr</span><span style="color:#032F62"> startup-off-cpu.html</span></code>。原生分配图使用 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-029" data-code-language="text"><span>--nativemem --total</span></code>，以 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-030" data-code-language="text"><span>.*CaseWorkload\.nativeMemory.*</span></code> 筛选栈。外置采样先由 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-031" data-code-language="text"><span>stackcollapse-perf.pl</span></code> 合栈再转换，控制组折叠文件只保留执行 Java 后的样本。</p>
+<p>28 兆二进制字节（mebibyte，MiB）组的外置栈与内核日志同轮关联到进程 153069。图保留终止前 52 个 Java 进程用户态样本。额度为 15 的任务组同轮关联到进程 153100，图保留失败前 49 个 Java 进程用户态样本。实际的内核终止和线程额度错误均在对应日志中。</p>
+<h2 id="浏览核对">浏览核对</h2>
+<p>Chrome 从本地文件打开各类代表图。另在独立会话实际放大第 35 章处理器图的计算帧，再切换树视图。搜索 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-032" data-code-language="text"><span>BoundedSymptoms</span></code> 匹配 99.80% 的权重，调用树显示计算方法自身 496 个样本。<a href="../../../artifacts/%E7%81%AB%E7%84%B0%E5%9B%BE-20261203/%E6%B5%8F%E8%A7%88%E6%A3%80%E6%9F%A5/array-allocate-bytes.png">新建数组样张</a> · <a href="../../../artifacts/%E7%81%AB%E7%84%B0%E5%9B%BE-20261203/%E6%B5%8F%E8%A7%88%E6%A3%80%E6%9F%A5/cgroup-28m-external-cpu.png">终止前样张</a></p>
+
+    <nav class="chapter-nav" aria-label="报告导航">
+      <a href="../../../index.html#reports">返回报告与实测</a>
+      <a href="火焰图原始证据.md">查看报告原稿</a>
+    </nav>
+  </main>
+</div>
+</body>
+</html>

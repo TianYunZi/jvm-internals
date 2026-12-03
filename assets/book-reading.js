@@ -24,7 +24,7 @@ function enhanceContents() {
 function enhanceScrollFrames() {
   if (!('ResizeObserver' in window)) return;
 
-  const scrollFrames = document.querySelectorAll('.figure-scroll, .command-table');
+  const scrollFrames = document.querySelectorAll('.figure-scroll, .command-table, .report-table');
   const hints = new Map();
   const observer = new ResizeObserver((changes) => {
     // 图像、命令或视口宽度变化后，按实际溢出决定是否显示提示和接收焦点。
@@ -46,14 +46,15 @@ function enhanceScrollFrames() {
 
   for (const frame of scrollFrames) {
     const figure = frame.classList.contains('figure-scroll');
+    const table = frame.classList.contains('report-table') ? '数据表' : '命令表';
     const hint = document.createElement('p');
     hint.className = 'scroll-hint';
-    hint.textContent = figure ? '横向滑动查看全图' : '横向滑动查看整张命令表';
+    hint.textContent = figure ? '横向滑动查看全图' : `横向滑动查看整张${table}`;
     hint.hidden = true;
     frame.before(hint);
 
     const content = frame.firstElementChild;
-    const entry = { frame, hint, label: figure ? '可横向滚动的插图' : '可横向滚动的命令表' };
+    const entry = { frame, hint, label: figure ? '可横向滚动的插图' : `可横向滚动的${table}` };
     hints.set(frame, entry);
     observer.observe(frame);
     if (content) {

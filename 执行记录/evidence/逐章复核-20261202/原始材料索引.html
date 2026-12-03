@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="shiki-version" content="4.6.0">
+  <title>逐章复核原始材料索引</title>
+  <link rel="stylesheet" href="../../../assets/book.css">
+  <script defer src="../../../assets/book-reading.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到报告正文</a>
+<header class="book-header"><a href="../../../index.html#reports">Java 虚拟机原理 · 报告与实测</a></header>
+<div class="book-layout">
+  <nav class="toc" aria-label="报告目录">
+    <strong>报告目录</strong>
+    <ol><li><a href="#环境与输入">环境与输入</a></li>
+<li><a href="#异常与内存">异常与内存</a></li>
+<li><a href="#压力测试">压力测试</a></li>
+<li><a href="#页面证据">页面证据</a></li>
+<li><a href="#火焰图补充证据">火焰图补充证据</a></li></ol>
+  </nav>
+  <main id="main">
+<h1 id="逐章复核原始材料索引">逐章复核原始材料索引</h1>
+<p>2026 年 12 月 2 日，输入工作树 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-001" data-code-language="text"><span>52f713c</span></code>。原始材料存于<a href="../../../artifacts/%E9%80%90%E7%AB%A0%E5%A4%8D%E6%A0%B8-20261202/%E5%8E%9F%E5%A7%8B%E8%AF%81%E6%8D%AE.tar.gz">本机项目归档</a>，共有 401 个目录和文件条目。其安全哈希算法 256 位（Secure Hash Algorithm 256-bit，SHA-256）摘要为 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-002" data-code-language="text"><span>e83d474ea11d79261f3f62a51db955811abd710da4db8345b88d2626ad6f7bae</span></code>。专用机在记录中使用 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-003" data-code-language="text"><span>linux-aliyun</span></code> 连接别名。</p>
+<h2 id="环境与输入">环境与输入</h2>
+<ul>
+<li>Java 开发工具包（Java Development Kit，JDK）来自 Eclipse Temurin 25.0.5.1+2 的官方 64 位 Linux 发布包。安装位置 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-004" data-code-language="text"><span>/opt/java/temurin-25.0.5.1+2</span></code>，<code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-005" data-code-language="text"><span>/opt/jdk-25</span></code> 为稳定入口。新登录终端从 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-006" data-code-language="text"><span>/etc/profile.d/java25.sh</span></code> 应用 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-007" data-code-language="text"><span>JAVA_HOME</span></code>，常用命令有系统级入口。安装包的 SHA-256 为 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-008" data-code-language="text"><span>760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0</span></code>。<a href="https://github.com/adoptium/temurin25-binaries/releases/expanded_assets/jdk-25.0.5.1%2B2">发布包与官方摘要</a></li>
+<li>Apache Maven 3.10.2 的安装位置为 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-009" data-code-language="text"><span>/opt/apache-maven-3.10.2</span></code>，全局入口为 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-010" data-code-language="text"><span>/usr/local/bin/mvn</span></code>。新会话以 Java 25 读取原项目聚合构建入口并完成离线 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-011" data-code-language="text"><span>validate</span></code>。安装包的安全哈希算法 512 位（Secure Hash Algorithm 512-bit，SHA-512）为 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-012" data-code-language="text"><span>57d2db6b37e7582119137ade544557bba741b29e62109ef81539a2bdfd6d0e641fdd5d8edb014af1816d0510deac6fac8f347433b3a1aa36316ba85aa77b8119</span></code>。<a href="https://maven.apache.org/download.cgi">官方发行页</a></li>
+<li>本机构建保留三个完整日志。专用机的 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-013" data-code-language="text"><span>linux/Linux定向编译.txt</span></code> 记录编译命令、Java 与 C 证据。回取的 45 份本轮教学源码摘要可逐一与工作树比对。<a href="%E6%9C%AC%E6%9C%BA%E6%9E%84%E5%BB%BA%E6%91%98%E8%A6%81.txt">本机构建摘要</a> · <a href="%E5%AE%89%E8%A3%85%E4%B8%8E%E8%BE%93%E5%85%A5%E6%91%98%E5%BD%95.txt">安装、环境与源码摘要核对</a></li>
+</ul>
+<h2 id="异常与内存">异常与内存</h2>
+<div class="table-wrap report-table"><table>
+<thead>
+<tr>
+<th scope="col">场景</th>
+<th scope="col">归档内证据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第 6、7、29、32 章配置和程序异常</td>
+<td><code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-014" data-code-language="text"><span>linux/异常场景命令与状态.txt</span></code> 与 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-015" data-code-language="text"><span>linux/evidence/ch06-*</span></code>、<code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-016" data-code-language="text"><span>ch07-*</span></code>、<code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-017" data-code-language="text"><span>ch29-*</span></code>、<code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-018" data-code-language="text"><span>ch32-*</span></code> 的标准输出、错误与计时。</td>
+</tr>
+<tr>
+<td>第 9、12、21、22、26 章的容量故障</td>
+<td><code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-019" data-code-language="text"><span>linux/直接内存场景命令与状态.txt</span></code>、<code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-020" data-code-language="text"><span>linux/其他堆与持有诊断.txt</span></code>、<code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-021" data-code-language="text"><span>linux/线程独立输出补采命令与状态.txt</span></code>，以及 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-022" data-code-language="text"><span>linux/evidence/</span></code> 中相应的错误和回收日志。</td>
+</tr>
+<tr>
+<td>第 29 章调试超时</td>
+<td><code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-023" data-code-language="text"><span>linux/第29章超时接收时间.txt</span></code> 为本机接收消息的时间戳，<code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-024" data-code-language="text"><span>linux/第29章超时带时间调试器记录.txt</span></code> 为同次输出，首次复核另存 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-025" data-code-language="text"><span>linux/第29章超时调试器记录.txt</span></code>。</td>
+</tr>
+<tr>
+<td>第 35 章有界故障</td>
+<td><code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-026" data-code-language="text"><span>linux/evidence/ch35-locks-stack.txt</span></code>、<code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-027" data-code-language="text"><span>ch35-memory-{held,released}.txt</span></code>，以及 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-028" data-code-language="text"><span>ch35-cpu-*</span></code> 的时间、原始飞行记录和事件统计。</td>
+</tr>
+<tr>
+<td>组内存额度</td>
+<td><code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-029" data-code-language="text"><span>linux/控制组96MiB命令与状态.txt</span></code>、<code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-030" data-code-language="text"><span>linux/分配启动线程压力命令与状态.txt</span></code> 与 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-031" data-code-language="text"><span>linux/evidence/cgroup-v1-*</span></code>。保留错误的第一次命令，以便辨认系统版本不支持的选项。内核日志的主机字段记为连接别名，事件、控制组路径及进程号保留。</td>
+</tr>
+</tbody></table>
+</div>
+<p><a href="%E5%BC%82%E5%B8%B8%E4%B8%8E%E5%86%85%E5%AD%98%E6%91%98%E5%BD%95.txt">异常与内存摘录</a> · <a href="../../2026-12-02-%E9%98%BF%E9%87%8C%E4%BA%91%E5%BC%82%E5%B8%B8%E4%B8%8E%E5%86%85%E5%AD%98%E8%AE%B0%E5%BD%95.html">异常信息与解释</a></p>
+<h2 id="压力测试">压力测试</h2>
+<div class="table-wrap report-table"><table>
+<thead>
+<tr>
+<th scope="col">场景</th>
+<th scope="col">归档内证据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>启动、分配和回收</td>
+<td><code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-032" data-code-language="text"><span>linux/分配启动线程压力命令与状态.txt</span></code> 及 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-033" data-code-language="text"><span>linux/evidence/aot-*</span></code>、<code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-034" data-code-language="text"><span>allocation-*</span></code>、<code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-035" data-code-language="text"><span>collector-*</span></code>、<code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-036" data-code-language="text"><span>alloc-batch-*</span></code>。</td>
+</tr>
+<tr>
+<td>线程</td>
+<td><code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-037" data-code-language="text"><span>linux/evidence/thread-base-*</span></code>、<code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-038" data-code-language="text"><span>thread-1-*</span></code>、<code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-039" data-code-language="text"><span>thread-separated-*</span></code>。双进程的合并输出首轮也保留，可从独立输出轮确认完整计数和延迟。</td>
+</tr>
+<tr>
+<td>本地资源和诊断</td>
+<td><code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-040" data-code-language="text"><span>linux/本地资源飞行记录微基准命令与状态.txt</span></code> 及 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-041" data-code-language="text"><span>linux/evidence/native-life-*</span></code>、<code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-042" data-code-language="text"><span>diag-*</span></code>、<code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-043" data-code-language="text"><span>ch28-linux-*</span></code>、<code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-044" data-code-language="text"><span>ch34-latency*</span></code>、<code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-045" data-code-language="text"><span>ch35-cpu-*</span></code>。</td>
+</tr>
+<tr>
+<td>微基准</td>
+<td><code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-046" data-code-language="text"><span>linux/evidence/jmh-long.json</span></code> 为 Java 微基准工具（Java Microbenchmark Harness，JMH）原始数据，<code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-047" data-code-language="text"><span>.log</span></code> 与 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-048" data-code-language="text"><span>.time</span></code> 分别保留完整输出和墙钟。</td>
+</tr>
+</tbody></table>
+</div>
+<p><a href="%E5%8E%8B%E5%8A%9B%E6%B5%8B%E8%AF%95%E6%91%98%E5%BD%95.txt">压力测试摘录</a> · <a href="../../2026-12-02-%E9%98%BF%E9%87%8C%E4%BA%91%E5%8E%8B%E5%8A%9B%E6%B5%8B%E8%AF%95%E6%8A%A5%E5%91%8A.html">压力测试报告</a></p>
+<h2 id="页面证据">页面证据</h2>
+<p>归档的 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-049" data-code-language="text"><span>页面/</span></code> 保留 Chrome 在 390 × 844、768 × 1000 和 1440 × 1000 视口打开本地书稿的截图，以及第 35、36 章 Letter 纸型打印文件。逐章报告链接直接体现问题的页面与图。<a href="../../2026-12-02-%E9%80%90%E7%AB%A0%E5%A4%8D%E6%A0%B8%E6%8A%A5%E5%91%8A.html">逐章复核报告</a></p>
+<h2 id="火焰图补充证据">火焰图补充证据</h2>
+<p>12 月 3 日补采的原始调用栈、转换命令及归档摘要单列。图中注明直接复用的 12 月 2 日记录和新增采样轮次。<a href="%E7%81%AB%E7%84%B0%E5%9B%BE%E5%8E%9F%E5%A7%8B%E8%AF%81%E6%8D%AE.html">火焰图原始证据</a></p>
+
+    <nav class="chapter-nav" aria-label="报告导航">
+      <a href="../../../index.html#reports">返回报告与实测</a>
+      <a href="原始材料索引.md">查看报告原稿</a>
+    </nav>
+  </main>
+</div>
+</body>
+</html>
