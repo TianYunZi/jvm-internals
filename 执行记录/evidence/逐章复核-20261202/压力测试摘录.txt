@@ -1,0 +1,99 @@
+2026-12-02，linux-aliyun，工作树输入 52f713c。两条并行线程负载采用独立输出的补采。
+artifacts/逐章复核-20261202/linux/evidence/aot-deploy-6-on.log:CH31 就绪 uptimeMs=87
+artifacts/逐章复核-20261202/linux/evidence/aot-deploy-6-on.log:CH31 请求流结束 result=1800390000
+artifacts/逐章复核-20261202/linux/evidence/aot-deploy-5-off.log:CH31 就绪 uptimeMs=166
+artifacts/逐章复核-20261202/linux/evidence/aot-deploy-5-off.log:CH31 请求流结束 result=1800390000
+artifacts/逐章复核-20261202/linux/evidence/aot-deploy-4-off.log:CH31 就绪 uptimeMs=185
+artifacts/逐章复核-20261202/linux/evidence/aot-deploy-4-off.log:CH31 请求流结束 result=1800390000
+artifacts/逐章复核-20261202/linux/evidence/aot-deploy-2-on.log:CH31 就绪 uptimeMs=65
+artifacts/逐章复核-20261202/linux/evidence/aot-deploy-2-on.log:CH31 请求流结束 result=1800390000
+artifacts/逐章复核-20261202/linux/evidence/aot-deploy-3-on.log:CH31 就绪 uptimeMs=58
+artifacts/逐章复核-20261202/linux/evidence/aot-deploy-3-on.log:CH31 请求流结束 result=1800390000
+artifacts/逐章复核-20261202/linux/evidence/aot-deploy-1-off.log:CH31 就绪 uptimeMs=427
+artifacts/逐章复核-20261202/linux/evidence/aot-deploy-1-off.log:CH31 请求流结束 result=1800390000
+artifacts/逐章复核-20261202/linux/evidence/aot-assemble.time:real=1.19 user=1.02 sys=0.17 maxrssKiB=87784 exit=0
+artifacts/逐章复核-20261202/linux/evidence/aot-deploy-2-on.time:real=0.08 user=0.08 sys=0.02 maxrssKiB=41232 exit=0
+artifacts/逐章复核-20261202/linux/evidence/aot-deploy-6-on.time:real=0.10 user=0.06 sys=0.03 maxrssKiB=41036 exit=0
+artifacts/逐章复核-20261202/linux/evidence/aot-deploy-5-off.time:real=0.18 user=0.18 sys=0.02 maxrssKiB=40512 exit=0
+artifacts/逐章复核-20261202/linux/evidence/aot-train.time:real=1.54 user=1.31 sys=0.20 maxrssKiB=110336 exit=0
+artifacts/逐章复核-20261202/linux/evidence/aot-deploy-1-off.time:real=0.45 user=0.22 sys=0.04 maxrssKiB=41096 exit=0
+artifacts/逐章复核-20261202/linux/evidence/collector-g1-64.time:real=1.55 user=0.30 sys=0.08 maxrssKiB=95136 exit=0
+artifacts/逐章复核-20261202/linux/evidence/collector-g1-128.time:real=1.53 user=0.26 sys=0.11 maxrssKiB=117816 exit=0
+artifacts/逐章复核-20261202/linux/evidence/collector-shen-satb-32.time:real=1.67 user=0.50 sys=0.09 maxrssKiB=75652 exit=0
+artifacts/逐章复核-20261202/linux/evidence/aot-deploy-4-off.time:real=0.20 user=0.19 sys=0.02 maxrssKiB=39944 exit=0
+artifacts/逐章复核-20261202/linux/evidence/aot-deploy-3-on.time:real=0.08 user=0.07 sys=0.02 maxrssKiB=40688 exit=0
+artifacts/逐章复核-20261202/linux/evidence/collector-shen-satb-128.time:real=1.39 user=0.32 sys=0.08 maxrssKiB=101776 exit=0
+artifacts/逐章复核-20261202/linux/evidence/collector-shen-satb-64.time:real=2.25 user=0.40 sys=0.11 maxrssKiB=109040 exit=0
+artifacts/逐章复核-20261202/linux/evidence/collector-zgc-32.time:real=1.58 user=0.45 sys=0.09 maxrssKiB=86432 exit=0
+artifacts/逐章复核-20261202/linux/evidence/collector-g1-32.time:real=1.95 user=0.37 sys=0.08 maxrssKiB=73316 exit=0
+artifacts/逐章复核-20261202/linux/evidence/collector-shen-gen-64.time:real=2.36 user=0.40 sys=0.12 maxrssKiB=108732 exit=0
+artifacts/逐章复核-20261202/linux/evidence/thread-1-virtual-budget.group:real=13.48 user=7.13 sys=1.50 maxrssKiB=57060 exit=0
+artifacts/逐章复核-20261202/linux/evidence/collector-shen-gen-32.time:real=1.75 user=0.50 sys=0.12 maxrssKiB=82156 exit=0
+artifacts/逐章复核-20261202/linux/evidence/collector-shen-gen-128.time:real=1.84 user=0.34 sys=0.17 maxrssKiB=168928 exit=0
+artifacts/逐章复核-20261202/linux/evidence/native-life-3-scoped.time:real=8.12 user=0.12 sys=0.03 maxrssKiB=50528 exit=0
+artifacts/逐章复核-20261202/linux/evidence/native-life-1-retained.time:real=8.12 user=0.11 sys=0.04 maxrssKiB=55224 exit=0
+artifacts/逐章复核-20261202/linux/evidence/collector-zgc-128.time:real=1.59 user=0.34 sys=0.14 maxrssKiB=161976 exit=0
+artifacts/逐章复核-20261202/linux/evidence/thread-1-platform-budget.group:real=13.43 user=5.85 sys=1.48 maxrssKiB=55972 exit=0
+artifacts/逐章复核-20261202/linux/evidence/alloc-batch-2.group:real=8.87 user=4.02 sys=1.18 maxrssKiB=117924 exit=0
+artifacts/逐章复核-20261202/linux/evidence/native-life-2-scoped.time:real=8.13 user=0.12 sys=0.03 maxrssKiB=48504 exit=0
+artifacts/逐章复核-20261202/linux/evidence/native-life-5-retained.time:real=8.16 user=0.14 sys=0.03 maxrssKiB=55340 exit=0
+artifacts/逐章复核-20261202/linux/evidence/native-life-6-scoped.time:real=8.12 user=0.11 sys=0.03 maxrssKiB=45884 exit=0
+artifacts/逐章复核-20261202/linux/evidence/ch35-cpu-jfr.time:real=6.63 user=5.97 sys=0.08 maxrssKiB=79364 exit=0
+artifacts/逐章复核-20261202/linux/evidence/ch35-cpu-base.time:real=6.08 user=5.06 sys=0.02 maxrssKiB=47552 exit=0
+artifacts/逐章复核-20261202/linux/evidence/alloc-batch-1.group:real=16.44 user=4.33 sys=1.29 maxrssKiB=116976 exit=0
+artifacts/逐章复核-20261202/linux/evidence/collector-zgc-64.time:real=1.60 user=0.37 sys=0.11 maxrssKiB=113768 exit=0
+artifacts/逐章复核-20261202/linux/evidence/jmh-long.time:real=61.39 user=61.31 sys=0.20 maxrssKiB=77432 exit=0
+artifacts/逐章复核-20261202/linux/evidence/native-life-4-retained.time:real=8.11 user=0.11 sys=0.03 maxrssKiB=55060 exit=0
+artifacts/逐章复核-20261202/linux/evidence/thread-separated-platform-budget.status:lane_one=0 lane_two=0
+artifacts/逐章复核-20261202/linux/evidence/thread-separated-platform-budget.end:1796203798.008231643
+artifacts/逐章复核-20261202/linux/evidence/thread-separated-virtual-budget.start:1796203783.325216563
+artifacts/逐章复核-20261202/linux/evidence/thread-separated-virtual-budget.status:lane_one=0 lane_two=0
+artifacts/逐章复核-20261202/linux/evidence/thread-separated-virtual-budget.end:1796203790.823012473
+artifacts/逐章复核-20261202/linux/evidence/thread-separated-platform-budget.start:1796203790.825803207
+artifacts/逐章复核-20261202/linux/evidence/allocation-6-reuse.log:测量 count=40000 wallNs=5332724 p50Ns=70 p99Ns=83 maxNs=12875 threadAllocatedBytes=320016
+artifacts/逐章复核-20261202/linux/evidence/allocation-5-allocate.log:测量 count=40000 wallNs=92943214 p50Ns=1272 p99Ns=3672 maxNs=14232053 threadAllocatedBytes=164800016
+artifacts/逐章复核-20261202/linux/evidence/allocation-2-reuse.log:测量 count=40000 wallNs=5446163 p50Ns=70 p99Ns=106 maxNs=41971 threadAllocatedBytes=320984
+artifacts/逐章复核-20261202/linux/evidence/allocation-3-reuse.log:测量 count=40000 wallNs=5496488 p50Ns=70 p99Ns=116 maxNs=31759 threadAllocatedBytes=320984
+artifacts/逐章复核-20261202/linux/evidence/allocation-4-allocate.log:测量 count=40000 wallNs=75869134 p50Ns=1243 p99Ns=2978 maxNs=3351089 threadAllocatedBytes=164800016
+artifacts/逐章复核-20261202/linux/evidence/allocation-1-allocate.log:测量 count=40000 wallNs=78532397 p50Ns=1266 p99Ns=2993 maxNs=4662885 threadAllocatedBytes=164800016
+artifacts/逐章复核-20261202/linux/evidence/collector-shen-satb-64.gc:[2182ms][info][gc,stats    ]     1 Degenerated GCs (7.69%)
+artifacts/逐章复核-20261202/linux/evidence/collector-shen-gen-64.gc:[2240ms][info][gc,stats    ]     2 Degenerated GCs (8.70%)
+artifacts/逐章复核-20261202/linux/evidence/collector-shen-satb-32.gc:[1636ms][info][gc,stats    ]     4 Degenerated GCs (12.50%)
+artifacts/逐章复核-20261202/linux/evidence/collector-shen-gen-32.gc:[1703ms][info][gc,stats       ]    11 Degenerated GCs (8.46%)
+artifacts/逐章复核-20261202/linux/evidence/collector-shen-gen-32.gc:[1703ms][info][gc,stats       ]     1 Full GCs (0.77%)
+artifacts/逐章复核-20261202/linux/evidence/ch22-heap-exhausted.gc:[0.096s][info][gc          ] GC(0) Pause Young (Normal) (G1 Evacuation Pause) (Evacuation Failure: Allocation) 13M->14M(24M) 6.812ms
+artifacts/逐章复核-20261202/linux/evidence/ch22-heap-exhausted.gc:[0.099s][info][gc          ] GC(1) Pause Young (Concurrent Start) (G1 Evacuation Pause) (Evacuation Failure: Allocation) 17M->16M(24M) 2.266ms
+artifacts/逐章复核-20261202/linux/evidence/ch22-heap-exhausted.gc:[0.106s][info][gc          ] GC(7) Pause Young (Normal) (G1 Evacuation Pause) (Evacuation Failure: Allocation) 21M->22M(24M) 0.765ms
+artifacts/逐章复核-20261202/linux/evidence/ch22-heap-exhausted.gc:[0.107s][info][gc          ] GC(8) Pause Young (Normal) (G1 Evacuation Pause) (Evacuation Failure: Allocation) 23M->23M(24M) 0.696ms
+artifacts/逐章复核-20261202/linux/evidence/ch22-heap-exhausted.gc:[0.114s][info][gc             ] GC(9) Pause Full (G1 Compaction Pause) 23M->22M(24M) 7.335ms
+artifacts/逐章复核-20261202/linux/evidence/ch22-heap-exhausted.gc:[0.116s][info][gc             ] GC(10) Pause Young (Normal) (G1 Evacuation Pause) (Evacuation Failure: Allocation) 23M->23M(24M) 0.695ms
+artifacts/逐章复核-20261202/linux/evidence/ch22-heap-exhausted.gc:[0.121s][info][gc             ] GC(11) Pause Full (G1 Compaction Pause) 23M->23M(24M) 4.949ms
+artifacts/逐章复核-20261202/linux/evidence/ch22-heap-exhausted.gc:[0.132s][info][gc             ] GC(12) Pause Full (G1 Compaction Pause) 23M->22M(24M) 10.375ms
+artifacts/逐章复核-20261202/linux/evidence/ch22-heap-exhausted.gc:[0.138s][info][gc             ] GC(14) Pause Full (G1 Compaction Pause) 22M->22M(24M) 5.649ms
+artifacts/逐章复核-20261202/linux/evidence/ch22-heap-exhausted.gc:[0.143s][info][gc             ] GC(16) Pause Full (G1 Compaction Pause) 22M->22M(24M) 4.249ms
+artifacts/逐章复核-20261202/linux/evidence/ch22-heap-exhausted.gc:[0.147s][info][gc             ] GC(18) Pause Full (G1 Compaction Pause) 22M->22M(24M) 3.942ms
+artifacts/逐章复核-20261202/linux/evidence/ch22-heap-exhausted.gc:[0.152s][info][gc             ] GC(19) Pause Full (G1 Compaction Pause) 22M->22M(24M) 4.375ms
+artifacts/逐章复核-20261202/linux/evidence/native-life-2-scoped-released.txt:-                     Other (reserved=0KB, committed=0KB)
+artifacts/逐章复核-20261202/linux/evidence/native-life-4-retained-held.txt:-                     Other (reserved=8192KB, committed=8192KB)
+artifacts/逐章复核-20261202/linux/evidence/native-life-2-scoped-held.txt:-                     Other (reserved=0KB, committed=0KB)
+artifacts/逐章复核-20261202/linux/evidence/native-life-1-retained-released.txt:-                     Other (reserved=0KB, committed=0KB)
+artifacts/逐章复核-20261202/linux/evidence/native-life-3-scoped-held.txt:-                     Other (reserved=0KB, committed=0KB)
+artifacts/逐章复核-20261202/linux/evidence/native-life-1-retained-held.txt:-                     Other (reserved=8192KB, committed=8192KB)
+artifacts/逐章复核-20261202/linux/evidence/native-life-6-scoped-held.txt:-                     Other (reserved=0KB, committed=0KB)
+artifacts/逐章复核-20261202/linux/evidence/native-life-5-retained-held.txt:-                     Other (reserved=8192KB, committed=8192KB)
+artifacts/逐章复核-20261202/linux/evidence/native-life-6-scoped-released.txt:-                     Other (reserved=0KB, committed=0KB)
+artifacts/逐章复核-20261202/linux/evidence/native-life-4-retained-released.txt:-                     Other (reserved=0KB, committed=0KB)
+artifacts/逐章复核-20261202/linux/evidence/native-life-5-retained-released.txt:-                     Other (reserved=0KB, committed=0KB)
+artifacts/逐章复核-20261202/linux/evidence/native-life-3-scoped-released.txt:-                     Other (reserved=0KB, committed=0KB)
+artifacts/逐章复核-20261202/linux/evidence/ch35-cpu-linux-summary.txt: jdk.CPUTimeSample                         498          7470
+artifacts/逐章复核-20261202/linux/evidence/ch35-cpu-linux-summary.txt: jdk.ExecutionSample                       489          4890
+artifacts/逐章复核-20261202/linux/evidence/ch35-cpu-linux-summary.txt: jdk.CPUTimeSamplesLost                      1             9
+artifacts/逐章复核-20261202/linux/evidence/ch35-cpu-linux-summary.txt: jdk.DataLoss                                0             0
+jdk.CPUTimeSamplesLost {
+  startTime = 17:22:00.677 (2026-12-02)
+  lostSamples = 1
+  eventThread = "main" (javaThreadId = 3)
+}
+
+48:# Run complete. Total time: 00:01:00
+63:WorkBenchmark.compute  avgt    6  3.022 ± 0.052  ns/op

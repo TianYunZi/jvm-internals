@@ -1,0 +1,107 @@
+非交互环境
+/opt/jdk-25/bin/java
+/opt/jdk-25/bin/javac
+/opt/jdk-25/bin/jar
+/opt/jdk-25/bin/javap
+/opt/jdk-25/bin/jcmd
+/opt/jdk-25/bin/jfr
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)
+javac 25.0.5.1
+登录环境 JAVA_HOME=/opt/jdk-25
+/opt/jdk-25/bin/java
+/opt/jdk-25/bin/javac
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)
+javac 25.0.5.1
+25.0.5.1
+/opt/java/temurin-25.0.5.1+2/bin/java
+Linux 5.10.134-20.2.al8.x86_64 x86_64 GNU/Linux
+CPU(s):              2
+Model name:          Intel(R) Xeon(R) Platinum
+              total        used        free      shared  buff/cache   available
+Mem:           1870        1031         408           1         578         839
+Swap:             0           0           0
+0.76 0.32 0.24 9/333 124599
+systemd 239 (239-82.0.4.5.al8.5)
+cgroup /sys/fs/cgroup/systemd
+cgroup /sys/fs/cgroup/ioasids
+cgroup /sys/fs/cgroup/memory
+cgroup /sys/fs/cgroup/cpuset
+cgroup /sys/fs/cgroup/cpu,cpuacct
+cgroup /sys/fs/cgroup/net_cls,net_prio
+cgroup /sys/fs/cgroup/devices
+cgroup /sys/fs/cgroup/hugetlb
+cgroup /sys/fs/cgroup/rdma
+cgroup /sys/fs/cgroup/perf_event
+cgroup /sys/fs/cgroup/pids
+cgroup /sys/fs/cgroup/blkio
+cgroup /sys/fs/cgroup/freezer
+tmpfs
+新会话 Maven 验证
+/usr/local/bin/mvn
+Apache Maven 3.10.2 (61b8bc355f4c4325463c22aa9afe4e7811a290f8)
+Maven home: /opt/apache-maven-3.10.2
+Java version: 25.0.5.1, vendor: Eclipse Adoptium, runtime: /opt/java/temurin-25.0.5.1+2
+Default locale: en, platform encoding: UTF-8, time zone: Asia/Shanghai
+OS name: "linux", version: "5.10.134-20.2.al8.x86_64", arch: "amd64", family: "unix"
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------< org.example.jvminternals:jvm-internals >---------------
+[INFO] Building Java 虚拟机原理书配套源码 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.183 s
+[INFO] Finished at: 2026-12-02T17:21:39+08:00
+[INFO] ------------------------------------------------------------------------
+从专用机回取的教学 Java、C 源文件摘要与当前工作树一致。
+code/chapters/ch06-classloaders-modules/src/main/java/org/example/jvminternals/ch06/Greeter.java: OK
+code/chapters/ch06-classloaders-modules/src/main/java/org/example/jvminternals/ch06/LayerJourney.java: OK
+code/chapters/ch06-classloaders-modules/src/main/java/org/example/jvminternals/ch06/LoaderJourney.java: OK
+code/chapters/ch06-classloaders-modules/src/main/java/org/example/jvminternals/ch06/ServiceJourney.java: OK
+code/chapters/ch06-classloaders-modules/variants/modules/src/lesson.client/module-info.java: OK
+code/chapters/ch06-classloaders-modules/variants/modules/src/lesson.client/org/example/jvminternals/ch06/client/ModuleAccessJourney.java: OK
+code/chapters/ch06-classloaders-modules/variants/modules/src/lesson.library/module-info.java: OK
+code/chapters/ch06-classloaders-modules/variants/modules/src/lesson.library/org/example/jvminternals/ch06/internal/Secret.java: OK
+code/chapters/ch06-classloaders-modules/variants/modules/src/lesson.library/org/example/jvminternals/ch06/moduleapi/PublicGreeting.java: OK
+code/chapters/ch06-classloaders-modules/variants/plugin/src/org/example/jvminternals/ch06/isolated/Plugin.java: OK
+code/chapters/ch06-classloaders-modules/variants/service/src/org/example/jvminternals/ch06/provider/FriendlyGreeter.java: OK
+code/chapters/ch07-linking-initialization/src/main/java/org/example/jvminternals/ch07/InitializationFailure.java: OK
+code/chapters/ch07-linking-initialization/src/main/java/org/example/jvminternals/ch07/InitializationJourney.java: OK
+code/chapters/ch07-linking-initialization/src/main/java/org/example/jvminternals/ch07/InitializationRace.java: OK
+code/chapters/ch07-linking-initialization/variants/binary/client/org/example/jvminternals/ch07/client/BinaryClient.java: OK
+code/chapters/ch07-linking-initialization/variants/binary/instance-method/org/example/jvminternals/ch07/library/Api.java: OK
+code/chapters/ch07-linking-initialization/variants/binary/missing-method/org/example/jvminternals/ch07/library/Api.java: OK
+code/chapters/ch07-linking-initialization/variants/binary/private-method/org/example/jvminternals/ch07/library/Api.java: OK
+code/chapters/ch07-linking-initialization/variants/binary/v1/org/example/jvminternals/ch07/library/Api.java: OK
+code/chapters/ch08-type-metadata/src/main/java/org/example/jvminternals/ch08/HiddenJourney.java: OK
+code/chapters/ch08-type-metadata/src/main/java/org/example/jvminternals/ch08/TypeJourney.java: OK
+code/chapters/ch08-type-metadata/src/main/java/org/example/jvminternals/ch08/UnloadingJourney.java: OK
+code/chapters/ch08-type-metadata/variants/disposable/org/example/jvminternals/ch08/disposable/Disposable.java: OK
+code/chapters/ch12-native-memory/src/main/java/org/example/jvminternals/ch12/NativeJourney.java: OK
+code/chapters/ch21-basic-collectors/src/main/java/org/example/jvminternals/ch21/AllocationJourney.java: OK
+code/chapters/ch22-g1/src/main/java/org/example/jvminternals/ch22/RegionJourney.java: OK
+code/chapters/ch23-zgc/src/main/java/org/example/jvminternals/ch23/ConcurrentCycleJourney.java: OK
+code/chapters/ch28-virtual-threads/native/carrierjourney.c: OK
+code/chapters/ch28-virtual-threads/src/main/java/org/example/jvminternals/ch28/VirtualJourney.java: OK
+code/chapters/ch29-scoped-concurrency/preview/src/main/java/org/example/jvminternals/ch29/StructuredJourney.java: OK
+code/chapters/ch29-scoped-concurrency/src/main/java/org/example/jvminternals/ch29/ContextJourney.java: OK
+code/chapters/ch30-startup-sharing/compact/CompactEntry.java: OK
+code/chapters/ch30-startup-sharing/src/main/java/org/example/jvminternals/ch30/InstanceEntry.java: OK
+code/chapters/ch30-startup-sharing/src/main/java/org/example/jvminternals/ch30/StartupJourney.java: OK
+code/chapters/ch31-aot-cache/src/main/java/org/example/jvminternals/ch31/CacheJourney.java: OK
+code/chapters/ch32-native-interop/native/interop.c: OK
+code/chapters/ch32-native-interop/src/main/java/org/example/jvminternals/ch32/ForeignJourney.java: OK
+code/chapters/ch32-native-interop/src/main/java/org/example/jvminternals/ch32/NativeJourney.java: OK
+code/chapters/ch33-observability/src/main/java/org/example/jvminternals/ch33/ObservationAgent.java: OK
+code/chapters/ch33-observability/src/main/java/org/example/jvminternals/ch33/ObservationJourney.java: OK
+code/chapters/ch33-observability/src/main/java/org/example/jvminternals/ch33/ObservedValue.java: OK
+code/chapters/ch34-flight-recorder/src/main/java/org/example/jvminternals/ch34/LatencyJourney.java: OK
+code/chapters/ch35-troubleshooting/src/main/java/org/example/jvminternals/ch35/BoundedSymptoms.java: OK
+code/chapters/ch36-performance-cases/benchmarks/src/main/java/org/example/jvminternals/ch36/WorkBenchmark.java: OK
+code/chapters/ch36-performance-cases/src/main/java/org/example/jvminternals/ch36/CaseWorkload.java: OK

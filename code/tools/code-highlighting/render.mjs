@@ -2,7 +2,7 @@ import {createHighlighter} from 'shiki';
 import {Marked, Renderer} from 'marked';
 import {createHash} from 'node:crypto';
 import {readFile, writeFile, readdir, mkdir} from 'node:fs/promises';
-import {dirname, join, relative} from 'node:path';
+import {basename, dirname, join, relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const toolDir=dirname(fileURLToPath(import.meta.url));
@@ -124,6 +124,109 @@ function document(folder,label,content){
   return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="shiki-version" content="${config.shikiVersion}"><title>第${n}章${label}</title><link rel="stylesheet" href="../../assets/book.css"></head><body><main class="home" id="main"><h1>第${n}章${label}</h1>${content}</main></body></html>`;
 }
 
+/** 围栏只标示代码边界，运行说明与报告均保留代码原有缩进和末尾换行。 */
+function renderMarkdown(markdown, overrides = {}) {
+  const renderer = new Marked({renderer: {
+    code({text, lang, raw}) {
+      const firstLine = raw.indexOf('\n');
+      const closing = raw.lastIndexOf('```');
+      const original = raw.startsWith('```') && closing > firstLine ? raw.slice(firstLine + 1, closing) : text;
+      return block(original, normalizeLanguage(lang?.split(/\s/)[0] || 'text'));
+    },
+    codespan: ({text}) => inline(text, 'text'),
+    ...overrides
+  }});
+  return renderer.parse(markdown);
+}
+
+/** 报告的中文锚点沿用原文链接写法，重名标题顺延后缀。 */
+function reportAnchor(title, anchors) {
+  const slug = title.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').trim().replace(/\s+/g, '-');
+  const base = slug === '' ? 'section' : slug;
+  let anchor = base;
+  let suffix = 1;
+  while (anchors.has(anchor)) {
+    anchor = `${base}-${++suffix}`;
+  }
+  anchors.add(anchor);
+  return anchor;
+}
+
+/** 报告与原稿在同一位置，只转换指向已出版报告的链接。 */
+function reportPage(source, publishedSources, markdown) {
+  const headings = [];
+  const anchors = new Set();
+  const sourceDirectory = dirname(source);
+  const body = renderMarkdown(markdown, {
+    heading({depth, tokens}) {
+      const content = this.parser.parseInline(tokens);
+      const title = decodeCode(content);
+      const anchor = reportAnchor(title, anchors);
+      headings.push({title, anchor, depth});
+      return `<h${depth} id="${escapeHtml(anchor)}">${content}</h${depth}>\n`;
+    },
+    link(token) {
+      const {href} = token;
+      const hash = href.indexOf('#');
+      const pathname = hash === -1 ? href : href.slice(0, hash);
+      const fragment = hash === -1 ? '' : href.slice(hash);
+      const target = publishedSources.has(join(sourceDirectory, pathname))
+        ? pathname.replace(/\.md$/, '.html') + fragment
+        : href;
+      return Renderer.prototype.link.call(this, {...token, href: target});
+    },
+    codespan({text}) {
+      const command = /^(?:java|javac|mvn|ssh|jfr|jcmd|perf|systemd-run|shasum|file)\s/.test(text);
+      return inline(text, command ? 'bash' : 'text');
+    },
+    table(token) {
+      return `<div class="table-wrap report-table">${Renderer.prototype.table.call(this, token)}</div>\n`;
+    },
+    tablecell(token) {
+      const cell = Renderer.prototype.tablecell.call(this, token);
+      return token.header ? cell.replace('<th', '<th scope="col"') : cell;
+    }
+  });
+  const title = headings.find(heading => heading.depth === 1)?.title;
+  if (title === undefined) {
+    throw new Error(`报告缺少一级标题：${relative(root, source)}`);
+  }
+  const directory = headings.filter(heading => heading.depth === 2).map(
+    ({anchor, title}) => `<li><a href="#${escapeHtml(anchor)}">${escapeHtml(title)}</a></li>`
+  ).join('\n');
+  const fromReport = path => escapeHtml(relative(sourceDirectory, join(root, path)));
+  const home = `${fromReport('index.html')}#reports`;
+  return `<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="shiki-version" content="${config.shikiVersion}">
+  <title>${escapeHtml(title)}</title>
+  <link rel="stylesheet" href="${fromReport('assets/book.css')}">
+  <script defer src="${fromReport('assets/book-reading.js')}"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到报告正文</a>
+<header class="book-header"><a href="${home}">Java 虚拟机原理 · 报告与实测</a></header>
+<div class="book-layout">
+  <nav class="toc" aria-label="报告目录">
+    <strong>报告目录</strong>
+    <ol>${directory}</ol>
+  </nav>
+  <main id="main">
+${body}
+    <nav class="chapter-nav" aria-label="报告导航">
+      <a href="${home}">返回报告与实测</a>
+      <a href="${escapeHtml(basename(source))}">查看报告原稿</a>
+    </nav>
+  </main>
+</div>
+</body>
+</html>
+`;
+}
+
 try{
   // 整合既有源码页时保留原锚点及模块变体；不按普通源码目录重建页面。
   for(const entry of config.pages??[]){
@@ -136,20 +239,24 @@ try{
   for(const folder of config.readmes??[]){
     console.log('运行说明静态高亮：'+folder);
     pageKey=`chapters/${folder}/README.html`;pageSequence=0;
-    const renderer=new Marked({renderer:{
+    const content=renderMarkdown(await readFile(join(root,'chapters',folder,'README.md'),'utf8'),{
       // Markdown宽表与正文表格使用相同局部滚动容器，避免窄屏撑宽整页。
-      table(token){return '<div class="table-wrap">'+Renderer.prototype.table.call(this,token)+'</div>';},
-      code:({text,lang,raw})=>{
-        const firstLine=raw.indexOf('\n');const closing=raw.lastIndexOf('```');
-        const original=raw.startsWith('```')&&closing>firstLine?raw.slice(firstLine+1,closing):text;
-        return block(original,normalizeLanguage(lang?.split(/\s/)[0]||'text'));
-      },
-      codespan:({text})=>inline(text,'text')
-    }});
-    const content=renderer.parse(await readFile(join(root,'chapters',folder,'README.md'),'utf8'));
+      table(token){return '<div class="table-wrap">'+Renderer.prototype.table.call(this,token)+'</div>';}
+    });
     // 增量出版沿用既有运行页的源码入口，观察章仍由运行说明提供复用链接。
     const sourcesLink = config.readmeSourceLinks?.includes(folder) ? ' · <a href="sources.html">源码阅读</a>' : '';
     await writeFile(join(root,pageKey),document(folder,'运行说明',`<p><a href="chapter.html">返回正文</a>${sourcesLink}</p>${content.replace(/^<h1[^>]*>[\s\S]*?<\/h1>\s*/, '')}`));
+  }
+  const publishedSources = new Set((config.reports ?? []).map(path => join(root, path)));
+  for (const source of publishedSources) {
+    if (!source.endsWith('.md')) {
+      throw new Error(`报告生成需要 Markdown 原稿：${relative(root, source)}`);
+    }
+    pageKey = relative(root, source).replace(/\.md$/, '.html');
+    pageSequence = 0;
+    console.log('生成离线报告：' + pageKey);
+    const markdown = await readFile(source, 'utf8');
+    await writeFile(join(root, pageKey), reportPage(source, publishedSources, markdown));
   }
   for(const folder of config.chapters){
     console.log('静态高亮：'+folder);
@@ -159,16 +266,7 @@ try{
     pageKey=relative(root,join(base,'sources.html'));pageSequence=0;
     await writeFile(join(base,'sources.html'),await sourcePage(folder));
     pageKey=relative(root,join(base,'README.html'));pageSequence=0;
-    const renderer=new Marked({renderer:{
-      code:({text,lang,raw})=>{
-        // 围栏边界不属于代码；保留边界之间的全部缩进与末尾换行。
-        const firstLine=raw.indexOf('\n');const closing=raw.lastIndexOf('```');
-        const original=raw.startsWith('```')&&closing>firstLine ? raw.slice(firstLine+1,closing) : text;
-        return block(original,normalizeLanguage(lang?.split(/\s/)[0]||'text'));
-      },
-      codespan:({text})=>inline(text,'text')
-    }});
-    const readme=renderer.parse(await readFile(join(base,'README.md'),'utf8'));
+    const readme=renderMarkdown(await readFile(join(base,'README.md'),'utf8'));
     await writeFile(join(base,'README.html'),document(folder,'运行说明',`<p><a href="chapter.html">返回正文</a> · <a href="sources.html">源码阅读</a></p>${readme.replace(/^<h1[^>]*>[\s\S]*?<\/h1>\s*/, '')}`));
   }
   // 新出版的证据按本次目录保存，旧阶段配置仍定位到原记录。

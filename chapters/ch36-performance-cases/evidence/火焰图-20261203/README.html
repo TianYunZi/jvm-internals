@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="shiki-version" content="4.6.0">
+  <title>阿里云压测火焰图</title>
+  <link rel="stylesheet" href="../../../../assets/book.css">
+  <script defer src="../../../../assets/book-reading.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到报告正文</a>
+<header class="book-header"><a href="../../../../index.html#reports">Java 虚拟机原理 · 报告与实测</a></header>
+<div class="book-layout">
+  <nav class="toc" aria-label="报告目录">
+    <strong>报告目录</strong>
+    <ol><li><a href="#怎样读图">怎样读图</a></li>
+<li><a href="#启动与提前处理缓存">启动与提前处理缓存</a></li>
+<li><a href="#分配与回收">分配与回收</a></li>
+<li><a href="#线程并发与等待">线程并发与等待</a></li>
+<li><a href="#堆外内存与控制组容量">堆外内存与控制组容量</a></li>
+<li><a href="#诊断与微基准">诊断与微基准</a></li>
+<li><a href="#采样来源与复核">采样来源与复核</a></li></ol>
+  </nav>
+  <main id="main">
+<h1 id="阿里云压测火焰图">阿里云压测火焰图</h1>
+<p>这些图使用专用机上的实际调用栈。2026 年 12 月 3 日用 Eclipse Temurin Java 开发工具包（Java Development Kit，JDK）25.0.5.1+2 对启动、分配与回收、线程、堆外内存、诊断和微基准补采。第 34、35 章的两张图直接使用 12 月 2 日的飞行记录。对应的完成量、耗时和失败记录见<a href="../../../../%E6%89%A7%E8%A1%8C%E8%AE%B0%E5%BD%95/2026-12-02-%E9%98%BF%E9%87%8C%E4%BA%91%E5%8E%8B%E5%8A%9B%E6%B5%8B%E8%AF%95%E6%8A%A5%E5%91%8A.html">压测报告</a>。</p>
+<h2 id="怎样读图">怎样读图</h2>
+<p>在浏览器打开图后，悬停查看方法名和数值，点击栈帧放大，用左上角的搜索按钮或树视图追踪调用路径。横向位置不表示先后顺序。每张图都使用自己的总量作为宽度，比较两张图时同时查看下文的样本数或字节数。</p>
+<div class="table-wrap report-table"><table>
+<thead>
+<tr>
+<th scope="col">图上单位</th>
+<th scope="col">宽度表示</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-001" data-code-language="text"><span>samples</span></code>，处理器样本</td>
+<td>采样窗口中，处理器上观测到该调用栈的权重。</td>
+</tr>
+<tr>
+<td><code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-002" data-code-language="text"><span>samples</span></code>，墙钟样本</td>
+<td>按墙钟间隔采到的线程栈权重，可包含等待。已卸载的虚拟线程不能从载体样本反推。</td>
+</tr>
+<tr>
+<td><code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-003" data-code-language="text"><span>bytes</span></code></td>
+<td>对应调用栈的累计采样分配字节。释放后的内存量仍看同阶段内存账本。</td>
+</tr>
+<tr>
+<td><code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-004" data-code-language="text"><span>ns</span></code></td>
+<td>纳秒。锁图是多个线程的竞争等待时间之和，因此可以超过程序的墙钟用时。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="启动与提前处理缓存">启动与提前处理缓存</h2>
+<p>第 30、31、36.2 节使用同一 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-005" data-code-language="text"><span>CacheJourney add</span></code> 和 32—64 兆二进制字节（mebibyte，MiB）堆。部署开关各三次，沿用同一个缓存文件。三次打开均在日志中确认，程序结果均为 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-006" data-code-language="text"><span>1800390000</span></code>。</p>
+<div class="table-wrap report-table"><table>
+<thead>
+<tr>
+<th scope="col">阶段</th>
+<th scope="col">图与权重</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>提前处理（Ahead-of-Time，AOT）训练</td>
+<td><a href="startup-train-cpu.html">训练</a>，786 个处理器样本</td>
+</tr>
+<tr>
+<td>缓存装配</td>
+<td><a href="startup-assembly-cpu.html">装配</a>，326 个进程外处理器样本，能看到归档工作线程的重定位路径</td>
+</tr>
+<tr>
+<td>部署关闭缓存</td>
+<td><a href="startup-off-cpu.html">关闭</a>，393 个处理器样本</td>
+</tr>
+<tr>
+<td>部署启用缓存</td>
+<td><a href="startup-on-cpu.html">启用</a>，107 个处理器样本</td>
+</tr>
+</tbody></table>
+</div>
+<p>部署使用 1 毫秒处理器采样，窗口从进程内采样器开始到退出。装配由外置 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-007" data-code-language="text"><span>perf</span></code> 从命令启动时采集，目标频率为 499 赫兹，两种采样器的样本总数按各自口径阅读。采样器启动会影响就绪时点，原压测报告中的开关缓存计时来自独立轮次。</p>
+<h2 id="分配与回收">分配与回收</h2>
+<p>第 36.4 节固定三对新建、复用对照。每轮含 10,000 次预热和 40,000 次测量。分配采样间隔为 32 千二进制字节（kibibyte，KiB），从虚拟机启动后开始。</p>
+<div class="table-wrap report-table"><table>
+<thead>
+<tr>
+<th scope="col">模式</th>
+<th scope="col">火焰图</th>
+<th scope="col">累计采样权重</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>每次新建数组</td>
+<td><a href="array-allocate-bytes.html">新建数组</a></td>
+<td>595,590,032 字节，其中 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-008" data-code-language="text"><span>CaseWorkload.allocation</span></code> 下为 594,017,171 字节</td>
+</tr>
+<tr>
+<td>复用数组</td>
+<td><a href="array-reuse-bytes.html">复用数组</a></td>
+<td>2,621,435 字节，其中 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-009" data-code-language="text"><span>CaseWorkload.allocation</span></code> 下为 1,048,574 字节</td>
+</tr>
+</tbody></table>
+</div>
+<p>图中包含预热、测量和启动时的分配。它与压测报告中按线程读取的 40,000 次实际测量区间口径不同。</p>
+<p>第 21—24 章堆档对照使用同一 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-010" data-code-language="text"><span>ConcurrentCycleJourney</span></code>，每轮累计载荷 204 MiB。下表每个单元格为该轮 2 毫秒间隔的处理器样本数。</p>
+<div class="table-wrap report-table"><table>
+<thead>
+<tr>
+<th scope="col">收集器</th>
+<th scope="col">128 MiB</th>
+<th scope="col">64 MiB</th>
+<th scope="col">32 MiB</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Garbage-First（G1）</td>
+<td><a href="collector-g1-128.html">139</a></td>
+<td><a href="collector-g1-64.html">131</a></td>
+<td><a href="collector-g1-32.html">173</a></td>
+</tr>
+<tr>
+<td>Z 垃圾收集器（Z Garbage Collector，ZGC）</td>
+<td><a href="collector-zgc-128.html">179</a></td>
+<td><a href="collector-zgc-64.html">158</a></td>
+<td><a href="collector-zgc-32.html">184</a></td>
+</tr>
+<tr>
+<td>Shenandoah <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-011" data-code-language="text"><span>satb</span></code></td>
+<td><a href="collector-shenandoah-satb-128.html">157</a></td>
+<td><a href="collector-shenandoah-satb-64.html">361</a></td>
+<td><a href="collector-shenandoah-satb-32.html">229</a></td>
+</tr>
+<tr>
+<td>分代 Shenandoah</td>
+<td><a href="collector-shenandoah-generational-128.html">159</a></td>
+<td><a href="collector-shenandoah-generational-64.html">167</a></td>
+<td><a href="collector-shenandoah-generational-32.html">225</a></td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li>ZGC 64 MiB 的两档进程数各完成 12 个进程。每档合并同组实际采样。<a href="zgc-serial-cpu.html">串行，2030 个样本</a> · <a href="zgc-parallel-cpu.html">两路并行，2120 个样本</a></li>
+<li>堆耗尽两轮采用进程外采样，失败前保留用户态调用栈。Epsilon 128 MiB 对照正常退出。失败原因和回收事件以对应日志为准。<a href="g1-24-failure-cpu.html">G1 24 MiB 失败，53 个样本</a> · <a href="epsilon-32-failure-cpu.html">Epsilon 32 MiB 失败，65 个样本</a> · <a href="epsilon-128-cpu.html">Epsilon 128 MiB 正常，168 个样本</a></li>
+</ul>
+<h2 id="线程并发与等待">线程并发与等待</h2>
+<p>第 25—29、36.6.1 节使用原先的 64 项固定任务与四路等待预算。墙钟采样间隔为 5 毫秒。四个预算组各有 48 个进程，均完成 3072 项。</p>
+<div class="table-wrap report-table"><table>
+<thead>
+<tr>
+<th scope="col">模式</th>
+<th scope="col">墙钟火焰图</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>在锁内等待 / 缩小持锁范围</td>
+<td><a href="locks-locked-wall.html">锁内等待，3364 个样本</a> · <a href="locks-narrow-wall.html">缩窄，356 个样本</a></td>
+</tr>
+<tr>
+<td>单进程串行批次</td>
+<td><a href="thread-one-platform-budget-wall.html">平台线程，48,164 个样本</a> · <a href="thread-one-virtual-budget-wall.html">虚拟线程，50,648 个样本</a></td>
+</tr>
+<tr>
+<td>两路并行批次</td>
+<td><a href="thread-two-platform-budget-wall.html">平台线程，46,931 个样本</a> · <a href="thread-two-virtual-budget-wall.html">虚拟线程，53,384 个样本</a></td>
+</tr>
+</tbody></table>
+</div>
+<p>锁内等待轮另记录了 36 个监视器竞争事件，累计等待约 12.84 秒。第 28 章的两个单载体轮用 10 毫秒墙钟间隔采样，原本地回调的固定原因见压测报告。本地线程额度失败图只覆盖退出前的处理器调用栈，失败栈另在异常记录中。<a href="locks-locked-blocked.html">锁竞争图</a> · <a href="carrier-monitor-wall.html">监视器模式</a> · <a href="carrier-native-wall.html">本地回调模式</a> · <a href="thread-limit-external-cpu.html">任务额度 15，49 个处理器样本</a></p>
+<h2 id="堆外内存与控制组容量">堆外内存与控制组容量</h2>
+<p>第 36.5 节保留了统一持有与逐次关闭的同源分配栈，两轮都调用 32 次固定分配。本地内存跟踪（Native Memory Tracking，NMT）开启时，两轮的主分配栈分别累计 8,389,184 字节。96 MiB 控制组轮的同一路径累计 8,388,608 字节，程序正常结束。图筛选保留经过 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-012" data-code-language="text"><span>CaseWorkload.nativeMemory</span></code> 的原生分配栈，小额运行时分配仍可在图中展开。</p>
+<div class="table-wrap report-table"><table>
+<thead>
+<tr>
+<th scope="col">轮次</th>
+<th scope="col">火焰图</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>相同堆外请求，改变关闭时点</td>
+<td><a href="native-retained-bytes.html">统一持有</a> · <a href="native-scoped-bytes.html">逐次关闭</a></td>
+</tr>
+<tr>
+<td>96 MiB 控制组，正常结束</td>
+<td><a href="cgroup-96m-bytes.html">原生分配字节</a></td>
+</tr>
+<tr>
+<td>36 MiB 控制组，正常结束</td>
+<td><a href="cgroup-36m-external-cpu.html">进程外处理器样本，48 个</a></td>
+</tr>
+<tr>
+<td>28 MiB 控制组，内核发出信号 9</td>
+<td><a href="cgroup-28m-external-cpu.html">终止前进程外处理器样本，52 个</a></td>
+</tr>
+</tbody></table>
+</div>
+<p>分配火焰图显示两种生命周期申请了相同规模的本地内存。存留时间和关闭后的变化见压力报告里的 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-013" data-code-language="text"><span>Other</span></code> 内存账本。28 MiB 的栈按 Java 进程号从外置采样提取，并与内核同进程号的终止事件关联。其范围到终止前为止。</p>
+<h2 id="诊断与微基准">诊断与微基准</h2>
+<p>第 33—36 章诊断组在基础、默认飞行记录和分析用飞行记录三个配置中，各用同一套 2 毫秒处理器采样补跑 12 个进程。每个配置均完成 240,000 次数组测量和 384 个等待任务。加采样器的这些轮次用于定位热点，原报告中的诊断成本来自 12 月 2 日的独立对照。</p>
+<div class="table-wrap report-table"><table>
+<thead>
+<tr>
+<th scope="col">对照</th>
+<th scope="col">火焰图</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>三种记录配置</td>
+<td><a href="recording-base-cpu.html">基础输出，836 个样本</a> · <a href="recording-default-cpu.html">默认记录，5983 个样本</a> · <a href="recording-profile-cpu.html">分析记录，5923 个样本</a></td>
+</tr>
+<tr>
+<td>第 34、35 章原始记录</td>
+<td><a href="diagnostics-monitor-wait.html">请求监视器等待累计 206.317 毫秒</a> · <a href="diagnostics-cpu-time.html">计算窗口处理器时间，498 个样本</a></td>
+</tr>
+<tr>
+<td>第 36.3 节微基准</td>
+<td><a href="jmh-work-cpu.html">微基准两个进程，30,363 个样本</a></td>
+</tr>
+</tbody></table>
+</div>
+<p>第 35 章的 498 个处理器时间样本中，496 个以 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-014" data-code-language="text"><span>BoundedSymptoms.cpu</span></code> 为栈顶。原 JDK 飞行记录器（JDK Flight Recorder，JFR）另记丢失 1 个样本。微基准采样轮使用 Java 微基准工具（Java Microbenchmark Harness，JMH）1.37，两个独立进程各完成三项测量。整个基准的墙钟用时为 61.71 秒。采样包含预热和测量，29,919 个样本经过计算的基准桩。</p>
+<h2 id="采样来源与复核">采样来源与复核</h2>
+<p>服务器为 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-015" data-code-language="text"><span>linux-aliyun</span></code>，Linux 5.10.134、x86-64、两个逻辑处理器。使用工作树 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-016" data-code-language="text"><span>52f713c</span></code> 已编译的入口。进程内采样及本地离线火焰图用 async-profiler 4.6，短故障和缓存装配另用 Linux <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-017" data-code-language="text"><span>perf</span></code>。所有页面都是可独立打开的超文本标记语言（Hypertext Markup Language，HTML）文件。<a href="https://github.com/async-profiler/async-profiler/blob/v4.6/docs/ProfilerOptions.md">采样器选项</a> · <a href="https://github.com/async-profiler/async-profiler/releases/expanded_assets/v4.6">版本及发行包</a> · <a href="https://github.com/brendangregg/FlameGraph/blob/a8d807a/stackcollapse-perf.pl">FlameGraph 栈合并工具</a> · <a href="LICENSE-async-profiler.txt">查看器许可</a></p>
+<p>每张图都登记了输入和权重。多轮图先合并同一场景的飞行记录数据块，再验证所有事件均进入转换。外置采样生成的图按用户态 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-018" data-code-language="text"><span>cpu-clock</span></code> 样本计数，控制组图剔除了同进程号执行 Java 前的启动器样本。详细命令、正常和异常退出、原始记录与折叠栈在归档中。<a href="%E9%87%87%E6%A0%B7%E6%B8%85%E5%8D%95.tsv">采样清单</a> · <a href="../../../../%E6%89%A7%E8%A1%8C%E8%AE%B0%E5%BD%95/evidence/%E9%80%90%E7%AB%A0%E5%A4%8D%E6%A0%B8-20261202/%E7%81%AB%E7%84%B0%E5%9B%BE%E5%8E%9F%E5%A7%8B%E8%AF%81%E6%8D%AE.html">原始证据索引</a></p>
+
+    <nav class="chapter-nav" aria-label="报告导航">
+      <a href="../../../../index.html#reports">返回报告与实测</a>
+      <a href="README.md">查看报告原稿</a>
+    </nav>
+  </main>
+</div>
+</body>
+</html>
