@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="shiki-version" content="4.6.0">
+  <title>阿里云专用机异常与内存记录</title>
+  <link rel="stylesheet" href="../assets/book.css">
+  <script defer src="../assets/book-reading.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到报告正文</a>
+<header class="book-header"><a href="../index.html#reports">Java 虚拟机原理 · 报告与实测</a></header>
+<div class="book-layout">
+  <nav class="toc" aria-label="报告目录">
+    <strong>报告目录</strong>
+    <ol><li><a href="#类加载连接和本地访问">类加载、连接和本地访问</a></li>
+<li><a href="#超时取消和锁等待">超时、取消和锁等待</a></li>
+<li><a href="#堆直接内存与系统终止">堆、直接内存与系统终止</a></li>
+<li><a href="#内存持有释放与泄漏判断">内存持有、释放与泄漏判断</a></li></ol>
+  </nav>
+  <main id="main">
+<h1 id="阿里云专用机异常与内存记录">阿里云专用机异常与内存记录</h1>
+<p>2026 年 12 月 2 日，使用 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-001" data-code-language="bash"><span style="color:#6F42C1">ssh</span><span style="color:#032F62"> linux-aliyun</span></code> 连接专用机。环境为 Linux 5.10.134、x86-64、Eclipse Temurin Java 开发工具包（Java Development Kit，JDK）25.0.5.1+2。用 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-002" data-code-language="text"><span>52f713c</span></code> 的教学入口和隔离输入。容量以下采用兆二进制字节（mebibyte，MiB）、千二进制字节（kibibyte，KiB）。异常中的类名、消息和字节数保留原文，临时路径在下文表述中缩写。可在原始材料中查看完整栈、命令和退出情况。<a href="evidence/%E9%80%90%E7%AB%A0%E5%A4%8D%E6%A0%B8-20261202/%E5%8E%9F%E5%A7%8B%E6%9D%90%E6%96%99%E7%B4%A2%E5%BC%95.html">原始材料索引</a></p>
+<h2 id="类加载连接和本地访问">类加载、连接和本地访问</h2>
+<div class="table-wrap report-table"><table>
+<thead>
+<tr>
+<th scope="col">位置与触发条件</th>
+<th scope="col">实际错误信息</th>
+<th scope="col">读者怎样定位</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第 6.3 节，用两个定义加载器各定义一次 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-003" data-code-language="text"><span>Plugin</span></code>，跨加载器转换</td>
+<td><code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-004" data-code-language="text"><span>ClassCastException: Cannot cast org.example.jvminternals.ch06.isolated.Plugin to org.example.jvminternals.ch06.isolated.Plugin</span></code>。教学程序捕获后退出 0。</td>
+<td>类名相同，定义加载器不同。先对照两行加载器身份，再看转换表达式。</td>
+</tr>
+<tr>
+<td>第 6.5 节，按默认模块配置反射访问内部包</td>
+<td>输出 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-005" data-code-language="text"><span>public.invoke=IllegalAccessException</span></code> 和 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-006" data-code-language="text"><span>private.accessible=false</span></code>。向客户端模块开放该包后打印 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-007" data-code-language="text"><span>private.invoke=深反射读取成功</span></code>。两次均退出 0。</td>
+<td>先确认成员与包属于哪个模块。模块是否导出包、是否开放包是两个条件。</td>
+</tr>
+<tr>
+<td>第 6.4 节，<code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-008" data-code-language="text"><span>ServiceJourney</span></code> 只读取随书服务声明所在目录，提供者类未进入该加载器的目录</td>
+<td><code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-009" data-code-language="text"><span>java.util.ServiceConfigurationError: org.example.jvminternals.ch06.Greeter: Provider org.example.jvminternals.ch06.provider.FriendlyGreeter not found</span></code>。退出 1。使用完整目录的同一命令退出 0。</td>
+<td>消息给出接口与缺失提供者。回到 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-010" data-code-language="text"><span>META-INF/services/</span></code> 对照类名，然后查实际被加载的目录和类文件。</td>
+</tr>
+<tr>
+<td>第 7.4 节，连续两次主动使用同一个初始化失败类</td>
+<td><code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-011" data-code-language="text"><span>attempt=1 error=java.lang.ExceptionInInitializerError</span></code>，原因是 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-012" data-code-language="text"><span>java.lang.IllegalStateException: 教学初始化失败</span></code>。第二次为 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-013" data-code-language="text"><span>java.lang.NoClassDefFoundError: Could not initialize class …InitializationFailure$Broken</span></code>。程序捕获后退出 0。</td>
+<td>第一次看初始化内部原因。第二次说明此定义已经进入错误状态。对照下一行真正缺类时的 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-014" data-code-language="text"><span>ClassNotFoundException</span></code>。</td>
+</tr>
+<tr>
+<td>第 7.5 节，原客户端配四种不兼容输入</td>
+<td>见下表，四种均退出 1。兼容输入打印 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-015" data-code-language="text"><span>library-v1</span></code> 并退出 0。</td>
+<td>从 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-016" data-code-language="text"><span>BinaryClient.main</span></code> 的调用点查运行时库和方法描述。</td>
+</tr>
+<tr>
+<td>第 29.3 节，载入预览类时省略 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-017" data-code-language="text"><span>--enable-preview</span></code></td>
+<td><code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-018" data-code-language="text"><span>java.lang.UnsupportedClassVersionError: Preview features are not enabled for org/example/jvminternals/ch29/StructuredJourney (class file version 69.65535). Try running with '--enable-preview'</span></code>。退出 1。</td>
+<td>先检查编译和执行用的是同一个 Java 版本，再补运行开关。启用后，两个子任务可正常汇合。</td>
+</tr>
+<tr>
+<td>第 32.1 节，给 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-019" data-code-language="text"><span>NativeJourney</span></code> 一个实际不存在的共享库绝对路径</td>
+<td><code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-020" data-code-language="text"><span>java.lang.UnsatisfiedLinkError: Can't load library: …/not-present/libch32.so</span></code>，栈回到 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-021" data-code-language="text"><span>NativeJourney.main</span></code> 第 21 行。退出 1。</td>
+<td>失败发生在 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-022" data-code-language="text"><span>System.load</span></code>。先看路径、库文件和机器架构，再看系统装载依赖及符号。</td>
+</tr>
+<tr>
+<td>第 32.4 节，给外部函数与内存（Foreign Function &amp; Memory，FFM）示例同一缺失路径</td>
+<td><code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-023" data-code-language="text"><span>java.lang.IllegalArgumentException: Cannot open library: …/not-present/libch32.so</span></code>。退出 1。</td>
+<td>从库查找的调用栈核对加载位置。这个接口用自己的异常报告打开失败。</td>
+</tr>
+<tr>
+<td>第 32.5 节，库存在，启动时指定 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-024" data-code-language="text"><span>--illegal-native-access=deny</span></code></td>
+<td><code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-025" data-code-language="text"><span>java.lang.IllegalCallerException: Illegal native access from an unnamed module</span></code>。退出 1。显式授权的正常对照返回求和 10 和外部回调 34。</td>
+<td>拒绝来自调用者权限。查看运行时模块和本地访问参数，定位在装载之前。</td>
+</tr>
+</tbody></table>
+</div>
+<div class="table-wrap report-table"><table>
+<thead>
+<tr>
+<th scope="col">第 7.5 节实际输入</th>
+<th scope="col">错误首行的关键部分</th>
+<th scope="col">根因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>运行路径缺少类</td>
+<td><code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-026" data-code-language="text"><span>NoClassDefFoundError: org/example/jvminternals/ch07/library/Api</span></code>，原因是 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-027" data-code-language="text"><span>ClassNotFoundException</span></code></td>
+<td>运行时找不到定义类。</td>
+</tr>
+<tr>
+<td>库中删除方法</td>
+<td><code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-028" data-code-language="text"><span>NoSuchMethodError: 'java.lang.String org.example.jvminternals.ch07.library.Api.greet()'</span></code></td>
+<td>类存在，旧引用所需的方法签名不存在。</td>
+</tr>
+<tr>
+<td>方法改成私有</td>
+<td><code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-029" data-code-language="text"><span>IllegalAccessError: class …BinaryClient tried to access private method 'java.lang.String …Api.greet()'</span></code></td>
+<td>方法仍存在，运行时访问检查失败。</td>
+</tr>
+<tr>
+<td>静态方法改为实例方法</td>
+<td><code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-030" data-code-language="text"><span>IncompatibleClassChangeError: Expected static method 'java.lang.String org.example.jvminternals.ch07.library.Api.greet()'</span></code></td>
+<td>调用方字节码仍要求静态方法。</td>
+</tr>
+</tbody></table>
+</div>
+<p>第 6 章正文的服务配置异常和第 32 章正文的装载异常当前均以示意说明。可把本轮实际首行、关键栈帧和普通对照回链到对应节。第 32 章还应补“已有库文件但访问被拒绝”这一条独立示例。<a href="../chapters/ch06-classloaders-modules/chapter.html#service-configuration-error">服务配置章节</a> · <a href="../chapters/ch32-native-interop/chapter.html#native-link-error">库装载章节</a></p>
+<h2 id="超时取消和锁等待">超时、取消和锁等待</h2>
+<p><strong>第 29 章普通 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-031" data-code-language="text"><span>fail</span></code> 路径</strong>先出现 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-032" data-code-language="text"><span>子任务fast主动抛出教学异常</span></code>，随后慢子任务收到中断并退出 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-033" data-code-language="text"><span>finally</span></code>。所有者在关闭完成后打印 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-034" data-code-language="text"><span>java.lang.IllegalStateException: 教学故障：fast</span></code>。程序处理此失败后退出 0。</p>
+<p><strong>同一章五秒期限</strong>使用 Java 自带调试器（Java Debugger，JDB）对已有程序的 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-035" data-code-language="text"><span>fast</span></code> 子任务在 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-036" data-code-language="text"><span>StructuredJourney.java:43</span></code> 设置仅暂停该线程的断点。程序原先的五秒期限和取消逻辑实际运行。下表为同一次调试中本机收到终端输出的时间，包含调试停顿和传输延迟。</p>
+<div class="table-wrap report-table"><table>
+<thead>
+<tr>
+<th scope="col">北京时间</th>
+<th scope="col">输出及解释</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>17:27:57.699</td>
+<td>子任务停在 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-037" data-code-language="text"><span>started.await</span></code> 前，其他线程继续运行。</td>
+</tr>
+<tr>
+<td>17:28:02.670</td>
+<td>所有者在 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-038" data-code-language="text"><span>StructuredTaskScopeImpl.join:247</span></code> 收到 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-039" data-code-language="text"><span>java.util.concurrent.StructuredTaskScope$TimeoutException</span></code>，栈指向书中 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-040" data-code-language="text"><span>StructuredJourney.java:52</span></code>。从断点到这条消息约 4.97 秒。</td>
+</tr>
+<tr>
+<td>17:28:20.710</td>
+<td>从异常断点继续后打印 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-041" data-code-language="text"><span>拥有者即将close</span></code>。随后线程清单仍显示所有者等待、子任务停在断点。</td>
+</tr>
+<tr>
+<td>17:28:32.741</td>
+<td>恢复子任务后，<code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-042" data-code-language="text"><span>CountDownLatch.await</span></code> 处理已收到的中断，调试器记录 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-043" data-code-language="text"><span>java.lang.InterruptedException</span></code>，用户帧为第 43 行。</td>
+</tr>
+<tr>
+<td>17:28:42.510</td>
+<td>继续运行后，超时经作用域关闭流程传播为所有者的未捕获异常，最终应用退出。调试器命令退出 0，目标的独立数字退出码未由调试器提供。</td>
+</tr>
+</tbody></table>
+</div>
+<p>普通成功模式和 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-044" data-code-language="text"><span>fail</span></code> 模式在本轮均未达到五秒。建议第 29 章把“任务失败引发取消”和“期限引发取消”分别配图，以本轮调试记录示范 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-045" data-code-language="text"><span>close</span></code> 等待被取消的子任务退出。<a href="../chapters/ch29-scoped-concurrency/chapter.html#scope-timeout">第 29 章超时说明</a> · <a href="evidence/%E9%80%90%E7%AB%A0%E5%A4%8D%E6%A0%B8-20261202/%E5%BC%82%E5%B8%B8%E4%B8%8E%E5%86%85%E5%AD%98%E6%91%98%E5%BD%95.txt">同轮异常摘录</a></p>
+<p><strong>第 35.3 节</strong>在四秒锁等待窗口内执行 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-046" data-code-language="bash"><span style="color:#6F42C1">jcmd</span><span style="color:#032F62"> Thread.print</span><span style="color:#005CC5"> -l</span></code>。转储原文为 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-047" data-code-language="text"><span>Found one Java-level deadlock:</span></code>，两线程分别等待对方持有的锁。随后两条 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-048" data-code-language="text"><span>等待超时，释放第一把锁</span></code> 出现，程序退出 0。日志与线程转储应连起来读。先凭线程和锁的身份确认当时存在等待环，再看超时如何使本次有界示例退出。<a href="../chapters/ch35-troubleshooting/chapter.html#sec-35-3-2">故障定位章节</a></p>
+<h2 id="堆直接内存与系统终止">堆、直接内存与系统终止</h2>
+<div class="table-wrap report-table"><table>
+<thead>
+<tr>
+<th scope="col">场景</th>
+<th scope="col">原始信息及退出</th>
+<th scope="col">怎样读</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第 22 章 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-049" data-code-language="text"><span>RegionJourney</span></code>，Serial 收集器、28 MiB 堆，程序尝试构造固定的 32 MiB 持有量</td>
+<td><code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-050" data-code-language="text"><span>Exception in thread "main" java.lang.OutOfMemoryError: Java heap space</span></code>，栈为 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-051" data-code-language="text"><span>RegionJourney.main(RegionJourney.java:14)</span></code>，退出 1。</td>
+<td>第 14 行在建立长期数组。本轮额度小于程序设定的持有量，真实栈能定位这次分配。</td>
+</tr>
+<tr>
+<td>同一入口，Garbage-First（G1）收集器、24 MiB 堆</td>
+<td>日志先出现 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-052" data-code-language="text"><span>Evacuation Failure: Allocation</span></code> 和 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-053" data-code-language="text"><span>Pause Full (G1 Compaction Pause)</span></code>，标准错误为 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-054" data-code-language="text"><span>Exception: java.lang.OutOfMemoryError thrown from the UncaughtExceptionHandler in thread "main"</span></code>，退出 1。</td>
+<td>回收转移空间不足并尝试完整整理。由于错误报告时再遇内存失败，使用前一轮 Serial 的栈说明申请位置，并保留本轮实际原文。</td>
+</tr>
+<tr>
+<td>第 21 章 Epsilon，固定 64 MiB 累计数组分配</td>
+<td>128 MiB 堆退出 0。32 MiB 堆打印 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-055" data-code-language="text"><span>Terminating due to java.lang.OutOfMemoryError: Java heap space</span></code>，退出 3。</td>
+<td>Epsilon 不回收。即使环形槽当前只持有约 1 MiB，已经申请过的空间也会累积占用，直到额度不足。</td>
+</tr>
+<tr>
+<td>第 12 章，直接内存额度 4 MiB，程序尝试申请 8 MiB</td>
+<td><code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-056" data-code-language="text"><span>java.lang.OutOfMemoryError: Cannot reserve 8388608 bytes of direct buffer memory (allocated: 0, limit: 4194304)</span></code>。关键栈为 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-057" data-code-language="text"><span>Bits.reserveMemory</span></code> → <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-058" data-code-language="text"><span>ByteBuffer.allocateDirect</span></code> → <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-059" data-code-language="text"><span>NativeJourney$Resources.populate(NativeJourney.java:70)</span></code>。退出 1。</td>
+<td>8,388,608 是本次申请，0 是当时已保留大小，4,194,304 是容量上限。一次大申请即可失败，仍需另有持续持有证据判断泄漏。</td>
+</tr>
+<tr>
+<td>第 26.2、36.6.1 节，给平台线程入口的独立控制组设 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-060" data-code-language="text"><span>TasksMax=15</span></code></td>
+<td><code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-061" data-code-language="text"><span>pthread_create failed (EAGAIN)</span></code>，随后 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-062" data-code-language="text"><span>Failed to start the native thread for java.lang.Thread "pool-1-thread-3"</span></code>。异常为 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-063" data-code-language="text"><span>java.lang.OutOfMemoryError: unable to create native thread: possibly out of memory or process/resource limits reached</span></code>，栈指向 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-064" data-code-language="text"><span>ThreadPoolExecutor.addWorker</span></code> 和 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-065" data-code-language="text"><span>CaseWorkload.java:75</span></code>，退出 1。</td>
+<td>先确认失败调用在创建系统线程，再核对系统任务额度、线程栈和本地内存。本轮 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-066" data-code-language="text"><span>TasksMax</span></code> 已确认，控制组在读取 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-067" data-code-language="text"><span>pids.events</span></code> 前退出。</td>
+</tr>
+<tr>
+<td>第 35.4、36.5 节，同一 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-068" data-code-language="text"><span>CaseWorkload retained</span></code>，控制组（control group，cgroup）第一版、28 MiB 额度</td>
+<td>已打印应用进程号 126285，未到持有窗口。服务报告 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-069" data-code-language="text"><span>code=killed/status=KILL</span></code>，主进程状态 9，内核报告 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-070" data-code-language="text"><span>oom-kill:constraint=CONSTRAINT_MEMCG</span></code>，控制组路径、Java 进程号均相同。<code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-071" data-code-language="text"><span>systemd-run</span></code> 返回 1。</td>
+<td>这是内核内存不足（Out Of Memory，OOM）终止，依据是内核记录和同组额度。归因时保留服务终止方式与 Java 进程号。96 和 36 MiB 两组均退出 0。</td>
+</tr>
+</tbody></table>
+</div>
+<p>28 MiB 轮在终止前读取的组内用量为 25,604,096 字节，<code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-072" data-code-language="text"><span>memory.oom_control</span></code> 的 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-073" data-code-language="text"><span>oom_kill</span></code> 当时为 0。进程终止后该组的内存目录消失，终止证据来自内核与服务状态。第二版的 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-074" data-code-language="text"><span>memory.events</span></code> 在本机不存在，书中第二版容器案例仍应标成历史或环境待补项。<a href="../chapters/ch09-runtime-memory/chapter.html#memory-error-messages">第 9 章错误表</a> · <a href="https://docs.kernel.org/admin-guide/cgroup-v1/memory.html">第一版内存控制器文档</a> · <a href="2026-12-02-%E9%98%BF%E9%87%8C%E4%BA%91%E5%8E%8B%E5%8A%9B%E6%B5%8B%E8%AF%95%E6%8A%A5%E5%91%8A.html#%E6%9C%AC%E5%9C%B0%E5%86%85%E5%AD%98%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E4%B8%8E%E6%8E%A7%E5%88%B6%E7%BB%84%E5%AE%B9%E9%87%8F">本轮压力报告 § 本地内存</a></p>
+<h2 id="内存持有释放与泄漏判断">内存持有、释放与泄漏判断</h2>
+<div class="table-wrap report-table"><table>
+<thead>
+<tr>
+<th scope="col">位置</th>
+<th scope="col">已有描述与实测</th>
+<th scope="col">下一轮书稿建议</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第 8.5 与第 12 章，加载器和直接缓冲区</td>
+<td>正常 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-075" data-code-language="text"><span>NativeJourney</span></code> 的直接池容量依次为 0、8,388,608、8,388,608、0 字节。持有时切片只有 1 字节。释放请求阶段已有 24 个类卸载，直接池到结束才清零。本地内存跟踪（Native Memory Tracking，NMT）的 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-076" data-code-language="text"><span>Other</span></code> 已提交相对基线从 +8450 KiB 变为 +2 KiB。</td>
+<td>在第 12 章的三阶段指引旁加结束时点。先对直接池和 NMT 分别取同一阶段数据，再读持有链。不要给直接池清理承诺固定时限。</td>
+</tr>
+<tr>
+<td>第 29.1 节，线程局部上下文</td>
+<td>正文讲清长寿命线程、弱键与强值关系。有正常清理示例。</td>
+<td>加一个“过期请求如何仍由工作线程持有”的标记路径，给出应该在何时执行 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-077" data-code-language="text"><span>remove</span></code>。持续的未清理路径缺既有入口。</td>
+</tr>
+<tr>
+<td>第 32.6 与 36.5 节，显式本地资源</td>
+<td>资源表说明本地引用、线程和外部内存各自的关闭责任。第 36 章以相同的触及内存量比较统一保留与逐次关闭。</td>
+<td>在释放责任表旁加本轮 NMT 和系统驻留的对照。持续违反本地释放协议、错误线程访问及原生崩溃仍缺实机记录。</td>
+</tr>
+<tr>
+<td>第 35.1 节，两份直方图与公开堆转储</td>
+<td>对同一教学进程取持有和清空后的直方图，<code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-078" data-code-language="text"><span>byte[]</span></code> 总量 6,729,320 → 437,536 字节。公开堆图另提供对象的实际持有路径，章内已讲读图步骤。</td>
+<td>加一句“两份直方图来自本次教学快照，公开对象图来自另一输入”。新增真实长期泄漏案例时再保留多次同负载回收快照、对象根路径和业务应释放时点。</td>
+</tr>
+</tbody></table>
+</div>
+<p>目前第 9 章对元空间、压缩类空间、单次数组长度限制、回收开销上限与栈溢出有分类说明。第 13 章已有捕获参数错误和除零的原始输出。第 5 章有验证规则，第 32、35 章有本地崩溃的诊断方法。现有入口尚缺对应的非法类文件、单次数组超长、持续回收开销过高、递归栈耗尽、元空间及压缩类空间耗尽和本地崩溃实测。建议给相应章节补带环境和来源的代表性首行及关键栈，并把机制说明与真实项目证据链接在同一处。长期泄漏及崩溃另需明确的运行输入或可核验的既有记录。<a href="../chapters/ch13-interpreter/evidence/runs/ch13-20261103-01/stdout.txt">第 13 章原始输出</a></p>
+
+    <nav class="chapter-nav" aria-label="报告导航">
+      <a href="../index.html#reports">返回报告与实测</a>
+      <a href="2026-12-02-阿里云异常与内存记录.md">查看报告原稿</a>
+    </nav>
+  </main>
+</div>
+</body>
+</html>

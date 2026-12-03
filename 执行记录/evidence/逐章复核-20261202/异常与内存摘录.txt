@@ -1,0 +1,244 @@
+2026-12-02，linux-aliyun，工作树输入 52f713c。以下为原始片段，完整路径见原始材料索引。
+==> artifacts/逐章复核-20261202/linux/evidence/ch06-module-default.log <==
+Dec 02, 2026 5:11:37 PM org.example.jvminternals.ch06.client.ModuleAccessJourney main
+INFO: 开始观察命名模块的访问边界
+api=公开包调用成功
+class.found=org.example.jvminternals.ch06.internal.Secret
+caller.reads.library=true
+package.exported=false
+package.open=false
+public.invoke=IllegalAccessException
+private.accessible=false
+Dec 02, 2026 5:11:37 PM org.example.jvminternals.ch06.client.ModuleAccessJourney main
+INFO: 命名模块访问观察结束
+
+==> artifacts/逐章复核-20261202/linux/evidence/ch06-module-open.log <==
+Dec 02, 2026 5:11:38 PM org.example.jvminternals.ch06.client.ModuleAccessJourney main
+INFO: 开始观察命名模块的访问边界
+api=公开包调用成功
+class.found=org.example.jvminternals.ch06.internal.Secret
+caller.reads.library=true
+package.exported=true
+package.open=true
+public.invoke=内部包公开成员调用成功
+private.accessible=true
+private.invoke=深反射读取成功
+Dec 02, 2026 5:11:38 PM org.example.jvminternals.ch06.client.ModuleAccessJourney main
+INFO: 命名模块访问观察结束
+
+==> artifacts/逐章复核-20261202/linux/evidence/ch06-loader.log <==
+Dec 02, 2026 5:11:38 PM org.example.jvminternals.ch06.LoaderJourney main
+INFO: 开始读取加载器身份并定义两份同名类型
+Object.loader=bootstrap(null)
+Driver.loader=platform
+Driver.module=java.sql
+application.loader=app
+object.resource=jrt:/java.base/java/lang/Object.class
+application.resource=null
+same.binaryName=true
+same.type=false
+left.echo.parameter.loader=left
+right.echo.parameter.loader=right
+left.echo.result.loader=left
+cross.cast=ClassCastException: Cannot cast org.example.jvminternals.ch06.isolated.Plugin to org.example.jvminternals.ch06.isolated.Plugin
+request.loader=relay
+
+==> artifacts/逐章复核-20261202/linux/evidence/ch06-service-missing-provider.log <==
+Dec 02, 2026 5:11:38 PM org.example.jvminternals.ch06.ServiceJourney main
+INFO: 开始使用上下文加载器发现服务提供者
+Exception in thread "main" java.util.ServiceConfigurationError: org.example.jvminternals.ch06.Greeter: Provider org.example.jvminternals.ch06.provider.FriendlyGreeter not found
+	at java.base/java.util.ServiceLoader.fail(ServiceLoader.java:559)
+	at java.base/java.util.ServiceLoader$LazyClassPathLookupIterator.nextProviderClass(ServiceLoader.java:1090)
+	at java.base/java.util.ServiceLoader$LazyClassPathLookupIterator.hasNextService(ServiceLoader.java:1099)
+	at java.base/java.util.ServiceLoader$LazyClassPathLookupIterator.hasNext(ServiceLoader.java:1142)
+	at java.base/java.util.ServiceLoader$1.hasNext(ServiceLoader.java:1164)
+	at java.base/java.util.ServiceLoader$2.hasNext(ServiceLoader.java:1246)
+	at org.example.jvminternals.ch06.ServiceJourney.main(ServiceJourney.java:29)
+
+==> artifacts/逐章复核-20261202/linux/evidence/ch07-init.log <==
+Dec 02, 2026 5:11:38 PM org.example.jvminternals.ch07.InitializationFailure main
+INFO: 开始两次有界失败访问
+discovered=org.example.jvminternals.ch07.InitializationFailure$Broken
+attempt=1 error=java.lang.ExceptionInInitializerError
+cause[1]=java.lang.IllegalStateException: 教学初始化失败
+attempt=2 error=java.lang.NoClassDefFoundError: Could not initialize class org.example.jvminternals.ch07.InitializationFailure$Broken
+cause[1]=java.lang.ExceptionInInitializerError: Exception java.lang.IllegalStateException: 教学初始化失败 [in thread "main"]
+Dec 02, 2026 5:11:38 PM org.example.jvminternals.ch07.InitializationFailure main
+INFO: 两次失败访问结束
+
+==> artifacts/逐章复核-20261202/linux/evidence/ch07-missing-class.log <==
+Exception in thread "main" java.lang.NoClassDefFoundError: org/example/jvminternals/ch07/library/Api
+	at org.example.jvminternals.ch07.client.BinaryClient.main(BinaryClient.java:9)
+Caused by: java.lang.ClassNotFoundException: org.example.jvminternals.ch07.library.Api
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:580)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490)
+	... 1 more
+
+==> artifacts/逐章复核-20261202/linux/evidence/ch07-missing-method.log <==
+Exception in thread "main" java.lang.NoSuchMethodError: 'java.lang.String org.example.jvminternals.ch07.library.Api.greet()'
+	at org.example.jvminternals.ch07.client.BinaryClient.main(BinaryClient.java:9)
+
+==> artifacts/逐章复核-20261202/linux/evidence/ch07-private-method.log <==
+Exception in thread "main" java.lang.IllegalAccessError: class org.example.jvminternals.ch07.client.BinaryClient tried to access private method 'java.lang.String org.example.jvminternals.ch07.library.Api.greet()' (org.example.jvminternals.ch07.client.BinaryClient and org.example.jvminternals.ch07.library.Api are in unnamed module of loader 'app')
+	at org.example.jvminternals.ch07.client.BinaryClient.main(BinaryClient.java:9)
+
+==> artifacts/逐章复核-20261202/linux/evidence/ch07-instance-method.log <==
+Exception in thread "main" java.lang.IncompatibleClassChangeError: Expected static method 'java.lang.String org.example.jvminternals.ch07.library.Api.greet()'
+	at org.example.jvminternals.ch07.client.BinaryClient.main(BinaryClient.java:9)
+==> artifacts/逐章复核-20261202/linux/evidence/ch12-normal.log <==
+进程=125168
+阶段=基线；时间=2026-12-02T09:11:38.546850018Z；已加载类=924；已卸载类=0；Java活线程=7
+直接池：数量=0；容量=0；内存=0
+持有：切片容量=1；外部块=262144；隔离实例=24
+阶段=持有；时间=2026-12-02T09:12:23.765500486Z；已加载类=1128；已卸载类=0；Java活线程=11
+直接池：数量=1；容量=8388608；内存=8388608
+阶段=释放请求后；时间=2026-12-02T09:13:08.774160151Z；已加载类=1104；已卸载类=24；Java活线程=7
+直接池：数量=1；容量=8388608；内存=8388608
+阶段=结束；时间=2026-12-02T09:13:53.782421214Z；已加载类=1104；已卸载类=24；Java活线程=7
+直接池：数量=0；容量=0；内存=0
+
+==> artifacts/逐章复核-20261202/linux/evidence/ch12-direct-exhausted.log <==
+进程=125170
+阶段=基线；时间=2026-12-02T09:11:38.548951960Z；已加载类=924；已卸载类=0；Java活线程=6
+直接池：数量=0；容量=0；内存=0
+Exception in thread "main" java.lang.OutOfMemoryError: Cannot reserve 8388608 bytes of direct buffer memory (allocated: 0, limit: 4194304)
+	at java.base/java.nio.Bits.reserveMemory(Bits.java:178)
+	at java.base/java.nio.DirectByteBuffer.<init>(DirectByteBuffer.java:108)
+	at java.base/java.nio.ByteBuffer.allocateDirect(ByteBuffer.java:367)
+	at org.example.jvminternals.ch12.NativeJourney$Resources.populate(NativeJourney.java:70)
+	at org.example.jvminternals.ch12.NativeJourney.main(NativeJourney.java:32)
+
+==> artifacts/逐章复核-20261202/linux/evidence/ch21-epsilon-exhausted.log <==
+Dec 02, 2026 5:11:39 PM org.example.jvminternals.ch21.AllocationJourney main
+INFO: 阶段=开始，累计载荷预算64 MiB，环形持有1 MiB
+Terminating due to java.lang.OutOfMemoryError: Java heap space
+
+==> artifacts/逐章复核-20261202/linux/evidence/ch22-heap-serial.log <==
+Exception in thread "main" java.lang.OutOfMemoryError: Java heap space
+	at org.example.jvminternals.ch22.RegionJourney.main(RegionJourney.java:14)
+
+==> artifacts/逐章复核-20261202/linux/evidence/ch22-heap-exhausted.log <==
+
+Exception: java.lang.OutOfMemoryError thrown from the UncaughtExceptionHandler in thread "main"
+
+==> artifacts/逐章复核-20261202/linux/evidence/ch26-platform-thread-limit.log <==
+Running as unit: jvm-book-platform-tasks15-w9tlgA2D.service
+案例 pid=137600 mode=platform-budget time=2026-12-02T09:29:58.077809521Z processors=2
+[0.100s][warning][os,thread] Failed to start thread "Unknown thread" - pthread_create failed (EAGAIN) for attributes: stacksize: 1024k, guardsize: 4k, detached.
+[0.100s][warning][os,thread] Failed to start the native thread for java.lang.Thread "pool-1-thread-3"
+Exception in thread "main" java.lang.OutOfMemoryError: unable to create native thread: possibly out of memory or process/resource limits reached
+	at java.base/java.lang.Thread.start0(Native Method)
+	at java.base/java.lang.Thread.start(Thread.java:1444)
+	at java.base/java.lang.System$1.start(System.java:2231)
+	at java.base/jdk.internal.vm.SharedThreadContainer.start(SharedThreadContainer.java:147)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.addWorker(ThreadPoolExecutor.java:899)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.execute(ThreadPoolExecutor.java:1316)
+
+==> artifacts/逐章复核-20261202/linux/evidence/ch29-preview-off.log <==
+Error: LinkageError occurred while loading main class org.example.jvminternals.ch29.StructuredJourney
+	java.lang.UnsupportedClassVersionError: Preview features are not enabled for org/example/jvminternals/ch29/StructuredJourney (class file version 69.65535). Try running with '--enable-preview'
+
+==> artifacts/逐章复核-20261202/linux/evidence/ch29-fail.log <==
+子任务slow上下文=request-29
+子任务fast上下文=request-29
+子任务fast主动抛出教学异常
+子任务slow收到中断
+子任务slow finally退出
+拥有者即将close
+close完成后接收失败：java.lang.IllegalStateException: 教学故障：fast
+任务作用域已关闭
+绑定退出：isBound=false
+
+==> artifacts/逐章复核-20261202/linux/evidence/ch32-missing-library.log <==
+Exception in thread "main" java.lang.UnsatisfiedLinkError: Can't load library: /tmp/jvm-book-audit.w9tlgA2D/not-present/libch32.so
+	at java.base/java.lang.ClassLoader.loadLibrary(ClassLoader.java:2249)
+	at java.base/java.lang.Runtime.load0(Runtime.java:767)
+	at java.base/java.lang.System.load(System.java:1647)
+	at org.example.jvminternals.ch32.NativeJourney.main(NativeJourney.java:21)
+
+==> artifacts/逐章复核-20261202/linux/evidence/ch32-foreign-missing-library.log <==
+CH32 堆内段 bytes=12 native=false
+CH32 本地段 bytes=12 alive=true owner=true first=2
+Exception in thread "main" java.lang.IllegalArgumentException: Cannot open library: /tmp/jvm-book-audit.w9tlgA2D/not-present/libch32.so
+	at java.base/java.lang.foreign.SymbolLookup.libraryLookup(SymbolLookup.java:350)
+	at java.base/java.lang.foreign.SymbolLookup.libraryLookup(SymbolLookup.java:335)
+	at org.example.jvminternals.ch32.ForeignJourney.main(ForeignJourney.java:35)
+
+==> artifacts/逐章复核-20261202/linux/evidence/ch32-native-deny.log <==
+Exception in thread "main" java.lang.IllegalCallerException: Illegal native access from an unnamed module (file:/tmp/jvm-book-audit.w9tlgA2D/classes/)
+	at java.base/java.lang.Module.ensureNativeAccess(Module.java:307)
+	at java.base/java.lang.System$1.ensureNativeAccess(System.java:2107)
+	at java.base/jdk.internal.reflect.Reflection.ensureNativeAccess(Reflection.java:123)
+	at java.base/java.lang.System.load(System.java:1646)
+	at org.example.jvminternals.ch32.NativeJourney.main(NativeJourney.java:21)
+artifacts/逐章复核-20261202/linux/evidence/ch35-locks.log:等待超时，释放第一把锁 thread=right-to-left
+artifacts/逐章复核-20261202/linux/evidence/ch35-locks.log:等待超时，释放第一把锁 thread=left-to-right
+artifacts/逐章复核-20261202/linux/evidence/ch35-locks-stack.txt:Found one Java-level deadlock:
+artifacts/逐章复核-20261202/linux/evidence/ch35-locks-stack.txt:  which is held by "right-to-left"
+artifacts/逐章复核-20261202/linux/evidence/ch35-locks-stack.txt:  which is held by "left-to-right"
+artifacts/逐章复核-20261202/linux/evidence/ch12-released.txt:-                     Other (reserved=2KB +2KB, committed=2KB +2KB)
+artifacts/逐章复核-20261202/linux/evidence/ch12-held.txt:-                     Other (reserved=8450KB +8450KB, committed=8450KB +8450KB)
+artifacts/逐章复核-20261202/linux/evidence/ch35-memory-held.txt:   1:         10182        6729320  [B (java.base@25.0.5.1)
+artifacts/逐章复核-20261202/linux/evidence/ch35-memory-released.txt:   1:         10159         437536  [B (java.base@25.0.5.1)
+artifacts/逐章复核-20261202/linux/第29章超时接收时间.txt:1796203677.699 Breakpoint hit: "thread=", org.example.jvminternals.ch29.StructuredJourney.lambda$runScope$2(), line=43 bci=0
+artifacts/逐章复核-20261202/linux/第29章超时接收时间.txt:1796203682.670 Exception occurred: java.util.concurrent.StructuredTaskScope$TimeoutException (to be caught at: org.example.jvminternals.ch29.StructuredJourney.runScope(), line=55 bci=98)"thread=main", java.util.concurrent.StructuredTaskScopeImpl.join(), line=247 bci=35
+artifacts/逐章复核-20261202/linux/第29章超时接收时间.txt:1796203700.710 main[1] > 拥有者即将close
+artifacts/逐章复核-20261202/linux/第29章超时接收时间.txt:1796203712.741 Exception occurred: java.lang.InterruptedException (to be caught at: java.util.concurrent.StructuredTaskScopeImpl$SubtaskImpl.run(), line=326 bci=17)"thread=", java.util.concurrent.locks.AbstractQueuedSynchronizer.tryAcquireSharedNanos(), line=1,173 bci=61
+artifacts/逐章复核-20261202/linux/第29章超时接收时间.txt:1796203722.510 Exception occurred: java.util.concurrent.StructuredTaskScope$TimeoutException (uncaught)"thread=main", java.lang.ScopedValue$Carrier.runWith(), line=440 bci=55
+artifacts/逐章复核-20261202/linux/第29章超时接收时间.txt:1796203733.600 The application exited
+==> artifacts/逐章复核-20261202/linux/evidence/cgroup-v1-28m.log <==
+Running as unit: jvm-book-memory-28m-w9tlgA2D.service
+案例 pid=126285 mode=retained time=2026-12-02T09:17:03.210914532Z processors=2
+Finished with result: signal
+Main processes terminated with: code=killed/status=KILL
+Service runtime: 195ms
+
+==> artifacts/逐章复核-20261202/linux/evidence/cgroup-v1-28m-early.txt <==
+MainPID=126285
+Result=success
+ControlGroup=/system.slice/jvm-book-memory-28m-w9tlgA2D.service
+MemoryCurrent=25341952
+TasksCurrent=13
+MemoryLimit=29360128
+29360128
+25604096
+25604096
+0
+oom_kill_disable 0
+under_oom 0
+
+==> artifacts/逐章复核-20261202/linux/evidence/cgroup-v1-28m-unit.txt <==
+MainPID=0
+Result=signal
+ExecMainCode=2
+ExecMainStatus=9
+ControlGroup=
+MemoryLimit=29360128
+
+==> artifacts/逐章复核-20261202/linux/evidence/cgroup-v1-28m-kernel.log <==
+Dec 02 17:17:03 linux-aliyun kernel: Memory cgroup stats for /system.slice/jvm-book-memory-28m-w9tlgA2D.service:
+Dec 02 17:17:03 linux-aliyun kernel: oom-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=/,mems_allowed=0,oom_memcg=/system.slice/jvm-book-memory-28m-w9tlgA2D.service,task_memcg=/system.slice/jvm-book-memory-28m-w9tlgA2D.service,task=java,pid=126285,uid=0
+artifacts/逐章复核-20261202/linux/evidence/ch07-instance-method.time:real=0.04 user=0.02 sys=0.01 maxrssKiB=42180 exit=1
+artifacts/逐章复核-20261202/linux/evidence/ch07-missing-class.time:real=0.05 user=0.03 sys=0.01 maxrssKiB=42156 exit=1
+artifacts/逐章复核-20261202/linux/evidence/ch06-service-ok.time:real=0.19 user=0.17 sys=0.02 maxrssKiB=52968 exit=0
+artifacts/逐章复核-20261202/linux/evidence/ch22-heap-serial.time:real=0.19 user=0.09 sys=0.04 maxrssKiB=65888 exit=1
+artifacts/逐章复核-20261202/linux/evidence/ch07-init.time:real=0.13 user=0.15 sys=0.02 maxrssKiB=47136 exit=0
+artifacts/逐章复核-20261202/linux/evidence/ch06-module-default.time:real=0.23 user=0.22 sys=0.03 maxrssKiB=56644 exit=0
+artifacts/逐章复核-20261202/linux/evidence/ch06-module-open.time:real=0.22 user=0.22 sys=0.02 maxrssKiB=56956 exit=0
+artifacts/逐章复核-20261202/linux/evidence/ch32-native-ok.time:real=0.08 user=0.06 sys=0.02 maxrssKiB=46760 exit=0
+artifacts/逐章复核-20261202/linux/evidence/ch07-private-method.time:real=0.04 user=0.02 sys=0.02 maxrssKiB=42044 exit=1
+artifacts/逐章复核-20261202/linux/evidence/ch06-service-missing-provider.time:real=0.20 user=0.14 sys=0.03 maxrssKiB=47272 exit=1
+artifacts/逐章复核-20261202/linux/evidence/ch22-heap-exhausted.time:real=0.16 user=0.09 sys=0.05 maxrssKiB=68212 exit=1
+artifacts/逐章复核-20261202/linux/evidence/ch29-preview-off.time:real=0.07 user=0.05 sys=0.02 maxrssKiB=46384 exit=1
+artifacts/逐章复核-20261202/linux/evidence/ch32-native-deny.time:real=0.04 user=0.03 sys=0.01 maxrssKiB=45264 exit=1
+artifacts/逐章复核-20261202/linux/evidence/ch32-missing-library.time:real=0.04 user=0.03 sys=0.02 maxrssKiB=45052 exit=1
+artifacts/逐章复核-20261202/linux/evidence/ch12-direct-exhausted.time:real=45.87 user=0.12 sys=0.03 maxrssKiB=51164 exit=1
+artifacts/逐章复核-20261202/linux/evidence/ch29-fail.time:real=0.07 user=0.07 sys=0.02 maxrssKiB=49404 exit=0
+artifacts/逐章复核-20261202/linux/evidence/ch29-success.time:real=0.19 user=0.08 sys=0.02 maxrssKiB=50544 exit=0
+artifacts/逐章复核-20261202/linux/evidence/ch32-foreign-ok.time:real=0.26 user=0.27 sys=0.02 maxrssKiB=61192 exit=0
+artifacts/逐章复核-20261202/linux/evidence/ch06-loader.time:real=0.16 user=0.15 sys=0.02 maxrssKiB=50884 exit=0
+artifacts/逐章复核-20261202/linux/evidence/ch07-v1.time:real=0.04 user=0.02 sys=0.02 maxrssKiB=42084 exit=0
+artifacts/逐章复核-20261202/linux/evidence/ch21-epsilon-baseline.time:real=0.61 user=0.17 sys=0.07 maxrssKiB=112220 exit=0
+artifacts/逐章复核-20261202/linux/evidence/ch21-epsilon-exhausted.time:real=0.18 user=0.14 sys=0.03 maxrssKiB=76824 exit=3
+artifacts/逐章复核-20261202/linux/evidence/ch07-missing-method.time:real=0.04 user=0.02 sys=0.02 maxrssKiB=42008 exit=1
+artifacts/逐章复核-20261202/linux/evidence/ch32-foreign-missing-library.time:real=0.11 user=0.12 sys=0.01 maxrssKiB=50340 exit=1

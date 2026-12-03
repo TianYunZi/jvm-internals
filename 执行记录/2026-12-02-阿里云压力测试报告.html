@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="shiki-version" content="4.6.0">
+  <title>阿里云专用机压力测试报告</title>
+  <link rel="stylesheet" href="../assets/book.css">
+  <script defer src="../assets/book-reading.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到报告正文</a>
+<header class="book-header"><a href="../index.html#reports">Java 虚拟机原理 · 报告与实测</a></header>
+<div class="book-layout">
+  <nav class="toc" aria-label="报告目录">
+    <strong>报告目录</strong>
+    <ol><li><a href="#环境与测量边界">环境与测量边界</a></li>
+<li><a href="#火焰图">火焰图</a></li>
+<li><a href="#启动与提前处理缓存">启动与提前处理缓存</a></li>
+<li><a href="#分配回收与堆容量">分配、回收与堆容量</a></li>
+<li><a href="#线程并发与排队">线程并发与排队</a></li>
+<li><a href="#本地内存生命周期与控制组容量">本地内存生命周期与控制组容量</a></li>
+<li><a href="#飞行记录开销与微基准">飞行记录开销与微基准</a></li>
+<li><a href="#仍缺的压力验证">仍缺的压力验证</a></li></ol>
+  </nav>
+  <main id="main">
+<h1 id="阿里云专用机压力测试报告">阿里云专用机压力测试报告</h1>
+<p>2026 年 12 月 2 日，基于 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-001" data-code-language="text"><span>52f713c</span></code> 的已有教学入口，在阿里云专用机运行启动、分配和回收、线程、本地内存、诊断开销及微基准场景。对同一输入重复运行并记录完成量、耗时和失败。已观察到小堆的回收转移失败、两种 Shenandoah 模式的退化，以及第一版控制组在 28 兆二进制字节额度下终止进程。实际异常原文和栈另见<a href="2026-12-02-%E9%98%BF%E9%87%8C%E4%BA%91%E5%BC%82%E5%B8%B8%E4%B8%8E%E5%86%85%E5%AD%98%E8%AE%B0%E5%BD%95.html">异常与内存记录</a>。</p>
+<h2 id="环境与测量边界">环境与测量边界</h2>
+<div class="table-wrap report-table"><table>
+<thead>
+<tr>
+<th scope="col">项目</th>
+<th scope="col">实际配置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>服务器</td>
+<td><code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-002" data-code-language="bash"><span style="color:#6F42C1">ssh</span><span style="color:#032F62"> linux-aliyun</span></code>，Linux 5.10.134，x86-64，Intel Xeon Platinum，2 个逻辑处理器，约 1870 兆二进制字节（mebibyte，MiB）内存，无交换空间。首组性能轮开始时可用约 941 MiB，负载均值为 0.01、0.11、0.17。</td>
+</tr>
+<tr>
+<td>工具</td>
+<td>Eclipse Temurin Java 开发工具包（Java Development Kit，JDK）25.0.5.1+2，Apache Maven 3.10.2，Java 微基准工具（Java Microbenchmark Harness，JMH）1.37。构建用现有源码和固定依赖，外部计时用 Linux 的 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-003" data-code-language="text"><span>/usr/bin/time</span></code>。</td>
+</tr>
+<tr>
+<td>边界</td>
+<td>每个程序显式设堆上限。批次至多同时启动两个 Java 进程，线程负载的每个进程提交 64 项。压力单进程超时上限按场景 6—30 秒，整批 35—60 秒。微基准总上限 105 秒。控制组（control group，cgroup）限制只作用于对应临时任务。</td>
+</tr>
+<tr>
+<td>统计</td>
+<td>程序内耗时来自原示例，外部墙钟包含进程启动及部分工具开销。千二进制字节（kibibyte，KiB）用于系统驻留和本地内存摘要。分位数按单次进程计算，再报告多轮范围。</td>
+</tr>
+</tbody></table>
+</div>
+<p>原始材料含每组命令、进程退出、负载快照、原始计时、事件记录和产物摘要。<a href="evidence/%E9%80%90%E7%AB%A0%E5%A4%8D%E6%A0%B8-20261202/%E5%8E%9F%E5%A7%8B%E6%9D%90%E6%96%99%E7%B4%A2%E5%BC%95.html">原始材料索引</a> · <a href="evidence/%E9%80%90%E7%AB%A0%E5%A4%8D%E6%A0%B8-20261202/%E5%8E%8B%E5%8A%9B%E6%B5%8B%E8%AF%95%E6%91%98%E5%BD%95.txt">压力测试摘录</a></p>
+<h2 id="火焰图">火焰图</h2>
+<p>2026 年 12 月 3 日按既有负载补采调用栈，并从第 34、35 章的 12 月 2 日飞行记录生成两张图。共 44 张可离线打开的交互火焰图。性能数值采用下文原有计时轮，补采轮用来追踪热点与等待路径。<a href="../chapters/ch36-performance-cases/evidence/%E7%81%AB%E7%84%B0%E5%9B%BE-20261203/README.html">火焰图总览与读法</a> · <a href="evidence/%E9%80%90%E7%AB%A0%E5%A4%8D%E6%A0%B8-20261202/%E7%81%AB%E7%84%B0%E5%9B%BE%E5%8E%9F%E5%A7%8B%E8%AF%81%E6%8D%AE.html">原始采样与生成记录</a></p>
+<div class="table-wrap report-table"><table>
+<thead>
+<tr>
+<th scope="col">对照</th>
+<th scope="col">从图上查什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>启动与缓存</td>
+<td>分开读训练、装配、关闭与启用缓存的处理器栈。<a href="../chapters/ch36-performance-cases/evidence/%E7%81%AB%E7%84%B0%E5%9B%BE-20261203/startup-assembly-cpu.html">装配</a> · <a href="../chapters/ch36-performance-cases/evidence/%E7%81%AB%E7%84%B0%E5%9B%BE-20261203/startup-off-cpu.html">关闭</a> · <a href="../chapters/ch36-performance-cases/evidence/%E7%81%AB%E7%84%B0%E5%9B%BE-20261203/startup-on-cpu.html">启用</a></td>
+</tr>
+<tr>
+<td>分配和收集器</td>
+<td>查 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-004" data-code-language="text"><span>CaseWorkload.allocation</span></code> 的分配字节，再按相同堆档读各收集器的处理器栈。<a href="../chapters/ch36-performance-cases/evidence/%E7%81%AB%E7%84%B0%E5%9B%BE-20261203/array-allocate-bytes.html">新建数组</a> · <a href="../chapters/ch36-performance-cases/evidence/%E7%81%AB%E7%84%B0%E5%9B%BE-20261203/array-reuse-bytes.html">复用数组</a> · <a href="../chapters/ch36-performance-cases/evidence/%E7%81%AB%E7%84%B0%E5%9B%BE-20261203/README.html#%E5%88%86%E9%85%8D%E4%B8%8E%E5%9B%9E%E6%94%B6">收集器全组</a></td>
+</tr>
+<tr>
+<td>线程</td>
+<td>用墙钟图查看等待路径，用锁图查看竞争等待总量。<a href="../chapters/ch36-performance-cases/evidence/%E7%81%AB%E7%84%B0%E5%9B%BE-20261203/locks-locked-wall.html">锁内等待</a> · <a href="../chapters/ch36-performance-cases/evidence/%E7%81%AB%E7%84%B0%E5%9B%BE-20261203/locks-locked-blocked.html">锁竞争</a> · <a href="../chapters/ch36-performance-cases/evidence/%E7%81%AB%E7%84%B0%E5%9B%BE-20261203/README.html#%E7%BA%BF%E7%A8%8B%E5%B9%B6%E5%8F%91%E4%B8%8E%E7%AD%89%E5%BE%85">线程升档对照</a></td>
+</tr>
+<tr>
+<td>堆外内存与控制组</td>
+<td>查看相同请求量的原生分配路径，并对照第一版控制组的正常与终止前栈。<a href="../chapters/ch36-performance-cases/evidence/%E7%81%AB%E7%84%B0%E5%9B%BE-20261203/native-retained-bytes.html">统一持有</a> · <a href="../chapters/ch36-performance-cases/evidence/%E7%81%AB%E7%84%B0%E5%9B%BE-20261203/native-scoped-bytes.html">逐次关闭</a> · <a href="../chapters/ch36-performance-cases/evidence/%E7%81%AB%E7%84%B0%E5%9B%BE-20261203/cgroup-28m-external-cpu.html">28 MiB 终止前</a></td>
+</tr>
+<tr>
+<td>诊断与微基准</td>
+<td>在处理器火焰图中定位计算窗口、记录器和基准桩。<a href="../chapters/ch36-performance-cases/evidence/%E7%81%AB%E7%84%B0%E5%9B%BE-20261203/diagnostics-cpu-time.html">计算窗口</a> · <a href="../chapters/ch36-performance-cases/evidence/%E7%81%AB%E7%84%B0%E5%9B%BE-20261203/README.html#%E8%AF%8A%E6%96%AD%E4%B8%8E%E5%BE%AE%E5%9F%BA%E5%87%86">三种记录配置</a> · <a href="../chapters/ch36-performance-cases/evidence/%E7%81%AB%E7%84%B0%E5%9B%BE-20261203/jmh-work-cpu.html">微基准</a></td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="启动与提前处理缓存">启动与提前处理缓存</h2>
+<p>对应第 30、31、36.2 节。三对独立启动同一个 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-005" data-code-language="text"><span>CacheJourney add</span></code>，每进程 60,000 次固定请求，堆为 32—64 MiB。先训练、再装配，最后按关／开、开／关、关／开交替执行。系统文件缓存沿用运行环境。</p>
+<div class="table-wrap report-table"><table>
+<thead>
+<tr>
+<th scope="col">阶段或分组</th>
+<th scope="col">实际结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>提前处理（Ahead-of-Time，AOT）训练</td>
+<td>1.54 秒。写出 11,137,024 字节配置，应用输出 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-006" data-code-language="text"><span>result=1800390000</span></code>。</td>
+</tr>
+<tr>
+<td>装配</td>
+<td>1.19 秒，缓存为 11,837,440 字节。</td>
+</tr>
+<tr>
+<td>关闭缓存</td>
+<td>3/3 完成。进程内就绪时点为 427、185、166 毫秒，外部墙钟为 0.45、0.20、0.18 秒。</td>
+</tr>
+<tr>
+<td>开启缓存</td>
+<td>3/3 完成。进程内就绪时点为 65、58、87 毫秒，外部墙钟为 0.08、0.08、0.10 秒。三次均记录缓存打开和链接类可用。</td>
+</tr>
+</tbody></table>
+</div>
+<p>两组请求结果一致。关闭组第一轮与后两轮相差较大，应保留全体重复值。原入口只在结束前执行一段固定请求循环，稳定期吞吐、同等冷热条件及长期命中率缺实测。</p>
+<h2 id="分配回收与堆容量">分配、回收与堆容量</h2>
+<p>对应第 21—24、36.4 节。第一组使用第 36 章的固定 10,000 次预热和 40,000 次测量。两种模式都使用 32 MiB 堆和 Garbage-First（G1）收集器，交替三对运行。</p>
+<div class="table-wrap report-table"><table>
+<thead>
+<tr>
+<th scope="col">模式</th>
+<th scope="col">完成情况</th>
+<th scope="col">40,000 次测量耗时</th>
+<th scope="col">线程分配字节</th>
+<th scope="col">各轮年轻代暂停</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>每次新建 4096 字节数组</td>
+<td>3/3，120,000 次测量</td>
+<td>75.869—92.943 毫秒</td>
+<td>各轮 164,800,016</td>
+<td>各轮 11 次，最长一次 11.426 毫秒</td>
+</tr>
+<tr>
+<td>复用同一数组</td>
+<td>3/3，120,000 次测量</td>
+<td>5.333—5.496 毫秒</td>
+<td>320,016—320,984</td>
+<td>各轮 0 次</td>
+</tr>
+</tbody></table>
+</div>
+<p>分配统计包含结果向量，回收暂停计数包含热身。复用的前提是下游没有保留上一次数组内容。本轮只能说明当前访问和持有协议。</p>
+<p>第二组让四种配置运行同一个 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-007" data-code-language="text"><span>ConcurrentCycleJourney</span></code>。每轮 204 MiB 累计载荷，相同的对象大小、两阶段存活窗口、2 个可见处理器、2 个并行回收线程和 1 个并发回收线程。每档一个独立进程，12/12 完成。</p>
+<div class="table-wrap report-table"><table>
+<thead>
+<tr>
+<th scope="col">收集器与模式</th>
+<th scope="col">128 MiB 耗时</th>
+<th scope="col">64 MiB 耗时</th>
+<th scope="col">32 MiB 耗时</th>
+<th scope="col">实际回收边界</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>G1</td>
+<td>1.53 秒</td>
+<td>1.55 秒</td>
+<td>1.95 秒</td>
+<td>三档各有两次源程序主动请求的 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-008" data-code-language="text"><span>Pause Full (System.gc())</span></code>。32 MiB 的其中一次从 19 MiB 回到 10 MiB。</td>
+</tr>
+<tr>
+<td>Z 垃圾收集器（Z Garbage Collector，ZGC）</td>
+<td>1.59 秒</td>
+<td>1.60 秒</td>
+<td>1.58 秒</td>
+<td>所选配置未见非零分配停顿计数。</td>
+</tr>
+<tr>
+<td>Shenandoah <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-009" data-code-language="text"><span>satb</span></code></td>
+<td>1.39 秒</td>
+<td>2.25 秒</td>
+<td>1.67 秒</td>
+<td>三档分别有 0、1、4 次退化回收。64 MiB 轮的退化暂停为 27.935 毫秒。</td>
+</tr>
+<tr>
+<td>Shenandoah <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-010" data-code-language="text"><span>generational</span></code></td>
+<td>1.84 秒</td>
+<td>2.36 秒</td>
+<td>1.75 秒</td>
+<td>三档分别有 0、2、11 次退化回收。32 MiB 轮统计有 1 次完整回收。</td>
+</tr>
+</tbody></table>
+</div>
+<p>另跑第 22 章原入口的 24 MiB G1 小堆故障轮。分配空间不足，日志记录转移失败及 7 次完整整理暂停，进程因堆耗尽退出 1。第 21 章 Epsilon 使用同一固定 64 MiB 累计载荷，在 128 MiB 堆完成，在 32 MiB 堆退出 3。此处的异常轮和上表的可完成容量轮使用不同输入。<a href="2026-12-02-%E9%98%BF%E9%87%8C%E4%BA%91%E5%BC%82%E5%B8%B8%E4%B8%8E%E5%86%85%E5%AD%98%E8%AE%B0%E5%BD%95.html#%E5%A0%86%E7%9B%B4%E6%8E%A5%E5%86%85%E5%AD%98%E4%B8%8E%E7%B3%BB%E7%BB%9F%E7%BB%88%E6%AD%A2">堆错误原文和定位</a></p>
+<p>第三组固定 ZGC 的单进程堆为 64 MiB，分别串行和并行启动相同的 12 个进程。两档均 12/12 完成，每档累计载荷 2448 MiB。外部总时间为 16.44 和 8.87 秒，对应整体载荷速率为 148.9 和 276.0 MiB/秒。这一升档改变的是 <strong>同时运行的进程数</strong>。单个进程的分配节奏由源码中的 20 毫秒间隔固定，分配者的调用延迟没有测量入口。</p>
+<h2 id="线程并发与排队">线程并发与排队</h2>
+<p>对应第 25—29、36.6.1 节。本例每进程提交 64 项，每项有 10 毫秒等待。平台线程组用四工作线程，虚拟线程组用四许可。这两个模式的同一等待阶段均允许四项并发。单进程先做锁内等待和缩窄锁范围，全部 64 项完成，程序内墙钟分别约 692.24 和 31.29 毫秒。</p>
+<div class="table-wrap report-table"><table>
+<thead>
+<tr>
+<th scope="col">同时运行的进程数</th>
+<th scope="col">等待模式</th>
+<th scope="col">进程与完成任务</th>
+<th scope="col">批次墙钟</th>
+<th scope="col">完成速率</th>
+<th scope="col">各进程第 99 百分位</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>平台线程</td>
+<td>48/48，3072 项</td>
+<td>13.43 秒</td>
+<td>228.7 项/秒</td>
+<td>161.682—188.093 毫秒</td>
+</tr>
+<tr>
+<td>1</td>
+<td>虚拟线程</td>
+<td>48/48，3072 项</td>
+<td>13.48 秒</td>
+<td>227.9 项/秒</td>
+<td>164.142—170.671 毫秒</td>
+</tr>
+<tr>
+<td>2</td>
+<td>平台线程</td>
+<td>48/48，3072 项</td>
+<td>7.182 秒</td>
+<td>427.7 项/秒</td>
+<td>162.351—173.767 毫秒</td>
+</tr>
+<tr>
+<td>2</td>
+<td>虚拟线程</td>
+<td>48/48，3072 项</td>
+<td>7.498 秒</td>
+<td>409.7 项/秒</td>
+<td>166.744—188.975 毫秒</td>
+</tr>
+</tbody></table>
+</div>
+<p>四组均无进程级失败或外部超时。第一轮双进程输出交错，部分字段行失真。表中双进程数据来自每路独立写出后的补采。本例 64 个样本的第 99 百分位取同进程最大值。端到端样本包含排队和等待。代码没有单列任务开始、取消与任务级超时，目前不能分解出单任务服务时间或全局第 99 百分位。</p>
+<p>同机还复核第 28 章的单载体模式。本地回调的飞行记录显示 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-011" data-code-language="text"><span>jdk.VirtualThreadPinned</span></code> 持续 4.00 秒，原因为 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-012" data-code-language="text"><span>Native or VM frame on stack</span></code>。监视器模式本轮没有该事件，两个模式均完成。第 26 章另用进程组任务额度 15 的配置触发第三个池线程创建失败，具体错误在异常记录。</p>
+<h2 id="本地内存生命周期与控制组容量">本地内存生命周期与控制组容量</h2>
+<p>对应第 8、12、32、35.1、35.4、36.5 节。每次 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-013" data-code-language="text"><span>CaseWorkload</span></code> 均申请并触及 32 块 256 KiB，总计 8 MiB。以同一堆预算（32 MiB）交替三对运行，每进程约 8.11—8.16 秒，6/6 完成。持有窗口和关闭后的快照分别在约第 1.2 秒和第 5.7 秒采集。</p>
+<div class="table-wrap report-table"><table>
+<thead>
+<tr>
+<th scope="col">释放模式</th>
+<th scope="col">本地内存跟踪（Native Memory Tracking，NMT）中 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-014" data-code-language="text"><span>Other</span></code> 已提交</th>
+<th scope="col">驻留集大小（Resident Set Size，RSS）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>统一持有到外层结束</td>
+<td>三轮均从 8192 KiB 降到 0</td>
+<td>持有时 54,964—55,340 KiB，关闭后 48,352—51,000 KiB</td>
+</tr>
+<tr>
+<td>每次任务关闭</td>
+<td>两个快照各轮均为 0 KiB</td>
+<td>持有窗口 44,800—47,200 KiB，随后 44,860—47,296 KiB</td>
+</tr>
+</tbody></table>
+</div>
+<p>控制组第一版容量对照仍使用同一程序的统一持有模式，任务数上限 32、一个逻辑处理器额度、20 秒期限。</p>
+<div class="table-wrap report-table"><table>
+<thead>
+<tr>
+<th scope="col">组内额度</th>
+<th scope="col">实际运行</th>
+<th scope="col">同组内存和退出证据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>96 MiB</td>
+<td>1/1 完成，8.283 秒</td>
+<td>同一进程持有期组内计量为 43,442,176 字节，关闭后为 34,754,560 字节，两个采样点的 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-015" data-code-language="text"><span>memory.failcnt</span></code> 与 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-016" data-code-language="text"><span>oom_kill</span></code> 均为 0。</td>
+</tr>
+<tr>
+<td>36 MiB</td>
+<td>1/1 完成，8.263 秒</td>
+<td>启动早期实测上限 37,748,736 字节，组内早期用量 29,466,624 字节，随后正常结束。</td>
+</tr>
+<tr>
+<td>28 MiB</td>
+<td>0/1 完成，195 毫秒后被终止</td>
+<td>内核记录 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-017" data-code-language="text"><span>CONSTRAINT_MEMCG</span></code>，身份和该组的 Java 进程相同。终止前采样用量 25,604,096 字节。服务报告主进程被信号 9 终止。</td>
+</tr>
+</tbody></table>
+</div>
+<p>本轮可说明短时释放及单组额度的影响。进程端与组端账本分别解释，第二版容器事件、同一长寿命进程的泄漏趋势与持续容量仍缺实测。第 12 章在这一环境还实见 1 字节切片持有 8 MiB、释放请求后暂未清理、结束时清零。<a href="2026-12-02-%E9%98%BF%E9%87%8C%E4%BA%91%E5%BC%82%E5%B8%B8%E4%B8%8E%E5%86%85%E5%AD%98%E8%AE%B0%E5%BD%95.html#%E5%86%85%E5%AD%98%E6%8C%81%E6%9C%89%E9%87%8A%E6%94%BE%E4%B8%8E%E6%B3%84%E6%BC%8F%E5%88%A4%E6%96%AD">直接内存记录</a></p>
+<h2 id="飞行记录开销与微基准">飞行记录开销与微基准</h2>
+<p>第 33—36 章的诊断对照使用 JDK 飞行记录器（JDK Flight Recorder，JFR）。三套配置各有三轮，每轮依次运行新建数组、复用数组、平台线程、虚拟线程四个已有模式。每套共 12 个进程、240,000 次测量分配操作、384 个等待任务，均完成。每个记录上限 16 MiB。</p>
+<div class="table-wrap report-table"><table>
+<thead>
+<tr>
+<th scope="col">记录配置</th>
+<th scope="col">12 进程外部时间之和</th>
+<th scope="col">用户态与内核态处理器时间之和</th>
+<th scope="col">记录文件总字节</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>基础程序输出</td>
+<td>2.75 秒</td>
+<td>2.10 秒</td>
+<td>无记录文件</td>
+</tr>
+<tr>
+<td>默认飞行记录</td>
+<td>9.06 秒</td>
+<td>12.99 秒</td>
+<td>3,144,357</td>
+</tr>
+<tr>
+<td>分析用飞行记录</td>
+<td>8.86 秒</td>
+<td>12.85 秒</td>
+<td>3,262,042</td>
+</tr>
+</tbody></table>
+</div>
+<p>平台线程三组各进程第 99 百分位约为 161.44—164.15、162.14—162.88、162.77—163.84 毫秒。虚拟线程对应约为 166.09—171.07、164.93—168.40、165.67—172.19 毫秒。外部时间包含每次启动和记录写出。该多进程组合没有保持一个服务进程常驻。第 33 章代理只变换其自己的教学类，持续联合插桩没有等价的业务入口。</p>
+<p>第 34 章三个请求和持锁事件在 Linux 复核。第 35 章同一个五秒计算窗口运行两次。基础轮外部时间 6.08 秒，带处理器时间采样的轮次为 6.63 秒，两次正常完成。带记录轮有 498 个处理器时间样本、489 个普通执行样本和 1 个样本丢失事件，原事件的 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-018" data-code-language="text"><span>lostSamples=1</span></code>。计算模式未输出实际迭代数，无法以该窗口比较吞吐。</p>
+<p>第 36.3 节另用同一 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-019" data-code-language="text"><span>WorkBenchmark.compute</span></code> 运行两个独立进程，每进程 2 × 3 秒预热和 3 × 8 秒测量，共 6 项测量。基准墙钟 61.39 秒，退出 0，结果为 <strong>3.022 纳秒/操作</strong>，工具给出 99.9% 置信区间 2.970—3.074 纳秒/操作。该分数反映这一种短算术运算，完整迭代和工具告警随原始结果保留。</p>
+<h2 id="仍缺的压力验证">仍缺的压力验证</h2>
+<div class="table-wrap report-table"><table>
+<thead>
+<tr>
+<th scope="col">位置</th>
+<th scope="col">现有入口能测到的边界</th>
+<th scope="col">需补的记录</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第 19—24、36.4 节</td>
+<td>已跑相同单轮负载、收集器堆档及整体并行升档，记录退化、完整回收和堆耗尽。</td>
+<td>单进程阶梯分配率、软引用压力、慢安全点下的业务延迟及复现阈值。</td>
+</tr>
+<tr>
+<td>第 25—29、36.6.1 节</td>
+<td>已测四路等待、两进程并行、单载体固定和受限线程创建。</td>
+<td>更大单进程并发、任务开始与取消计数、固定负载下的业务整体分位数及持续容量。没有错误发布的既有压力入口。</td>
+</tr>
+<tr>
+<td>第 8、12、32、35、36 节</td>
+<td>已测不同释放时点和第一版组内存终止。</td>
+<td>长寿命进程多轮加载器与本地资源趋势，以及第二版的 <code class="shiki-inline" data-shiki-version="4.6.0" data-code-id="code-020" data-code-language="text"><span>memory.events</span></code> 或容器配额记录。</td>
+</tr>
+<tr>
+<td>第 30、31、36.2 节</td>
+<td>已跑交替启动、训练和装配。</td>
+<td>文件页冷热对照，启动完成后的稳定吞吐及缓存兼容性。</td>
+</tr>
+<tr>
+<td>第 33—36 节</td>
+<td>已跑同组成的短进程记录对照、处理器时间采样和较长的微基准。</td>
+<td>同一业务进程在持续混合流量下的飞行记录、插桩、日志与转储联合开销。</td>
+</tr>
+</tbody></table>
+</div>
+<p>上述追加场景需要相应环境或可配置入口。本轮保留在已执行范围内的数字及失败原文。书中已有的短时图表可链接本报告相同机制的 Linux 数据，保留各自输入和计时口径。</p>
+
+    <nav class="chapter-nav" aria-label="报告导航">
+      <a href="../index.html#reports">返回报告与实测</a>
+      <a href="2026-12-02-阿里云压力测试报告.md">查看报告原稿</a>
+    </nav>
+  </main>
+</div>
+</body>
+</html>

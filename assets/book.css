@@ -58,8 +58,9 @@ figure { margin: 2rem 0; }
 .figure-scroll { overflow: auto; background: white; border: 1px solid var(--rule); border-radius: 4px; }
 .figure-scroll img { display: block; width: 100%; min-width: 760px; height: auto; }
 .scroll-hint { margin: .75rem 0 .25rem; color: var(--muted); font-size: .85rem; }
-.scroll-hint:not([hidden]) + .command-table { margin-top: .25rem; }
-.figure-scroll:focus-visible, .command-table:focus-visible, .toc summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.scroll-hint:not([hidden]) + :is(.command-table, .report-table) { margin-top: .25rem; }
+.figure-scroll:focus-visible, .command-table:focus-visible, .report-table:focus-visible, .toc summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.report-table :is(th, td) { overflow-wrap: anywhere; }
 figcaption { color: var(--muted); font-size: .88rem; padding-top: .6rem; }
 .chapter-nav { border-top: 1px solid var(--rule); margin-top: 3rem; padding-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem 2rem; font-size: .9rem; }
 .parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 3rem; }
@@ -90,6 +91,10 @@ figcaption { color: var(--muted); font-size: .88rem; padding-top: .6rem; }
   :root { font-size: 16px; }
   .book-layout, .home { padding-left: 1rem; padding-right: 1rem; }
   th, td { padding: .5rem; min-width: 7rem; }
+}
+@media screen and (max-width: 680px) {
+  /* 给并列的原始输出和解释留出列宽，滚动留在报告表格内。 */
+  .report-table table:has(thead th:nth-child(3)) { min-width: 38rem; }
 }
 /* 打印展开横向内容，隐藏导航；保留来源及图注。 */
 @media print {
